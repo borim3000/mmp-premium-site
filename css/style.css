@@ -2705,6 +2705,35 @@ html:has(dialog[open]) {
 .site-footer__links a:hover {
   text-decoration: underline;
 }
+/* «Cookies» im Footer: sieht aus wie ein Link, öffnet das Willkommens-Pop-up nochmals */
+.footer-cookie {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.footer-cookie:hover {
+  text-decoration: underline;
+}
+.footer-cookie svg {
+  width: 18px;
+  height: 18px;
+  fill: #6b3e1f;
+  transition: transform 0.4s;
+}
+.footer-cookie .cookie {
+  fill: #d9a066;
+  stroke: #a8692f;
+  stroke-width: 1;
+}
+.footer-cookie:hover svg {
+  transform: rotate(40deg);
+}
 .site-footer__credits {
   grid-column: 1 / -1;
   color: var(--grey);

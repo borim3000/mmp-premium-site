@@ -122,7 +122,7 @@ Nutzt die gleiche `php/config.php` und das gleiche Besucher-Cookie wie das Labub
 
 ## Willkommen, Ton und Datenschutz
 
-- Das Willkommens-Pop-up kommt nur beim ersten Besuch. Nochmals sehen: im Browser die Website-Daten löschen (oder in der Konsole `localStorage.removeItem("mmp_welcome")`).
+- Das Willkommens-Pop-up kommt von selbst nur beim ersten Besuch. Danach öffnet es «Cookies» im Footer nochmals (dort ist auch der Weg zum Spatzi Clicker). Den Spatzi Clicker verlinkt ausserdem die Datenschutz-Seite.
 - Browser spielen Ton erst nach einem Klick auf der Seite ab. Der Klick im Pop-up erledigt das beim ersten Besuch; bei späteren Besuchen gibt es bis zum ersten Klick keinen Ton.
 - Ton aus gilt für alle Sounds (gespeichert unter `mmp_sound`). Neue Sounds im Code immer erst mit `soundAllowed()` prüfen.
 - `seiten/datenschutz.html` nachführen, wenn neue Cookies, Speicher oder externe Dienste dazukommen.
@@ -146,7 +146,7 @@ Ein Klick auf den Zähler oben rechts (Stern) öffnet die Übersicht aller Achie
 | Vielflieger    | seiten/flappy.html         | 10 Punkte schaffen                                                       | Vielflieger  |
 | Daumen        | Finale (Award 2026)        | Knopf «Drück eus de Duume» drücken                                       | Daumen gedrückt |
 | Klick-Cursor   | ISE MAA (Featured)         | Maus auf den tippenden Pixel-Zeiger: rastet aus, mit Ton                 | –            |
-| Spatzi Clicker | Willkommens-Pop-up         | Beim Cookie-Hinweis auf «Mehr erfahren» klicken                          | Krümelmonster |
+| Spatzi Clicker | Willkommens-Pop-up         | Beim Cookie-Hinweis auf «Mehr erfahren» klicken (Pop-up auch über «Cookies» im Footer) | Krümelmonster |
 | Millionär      | seiten/spatzi.html         | Eine Million Spatzen sammeln                                             | Spatzen-Millionär |
 | _weitere_      |                            |                                                                          |              |
 
