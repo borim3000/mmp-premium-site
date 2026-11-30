@@ -9,6 +9,112 @@
 const ROOT = new URL("../", document.currentScript.src).href;
 const asset = (path) => ROOT + path;
 
+// Kleine Hilfe für den Browser-Speicher (im privaten Fenster kann er fehlen)
+const store = {
+  get(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      /* privates Fenster: gilt nur bis zum Neuladen */
+    }
+  },
+};
+
+/* ---------- Ton an/aus ----------
+   Gilt für alle Sounds der Website (Achievements, Piepsen, Faahhhh, Klick-Cursor, Flappy Spatz,
+   Spatzi Clicker, Legacy und Gewinnseite). Gespeichert im Browser unter "mmp_sound".
+   Jeder Sound fragt vorher soundAllowed(). Umschalten: Lautsprecher oben rechts. */
+const SOUND_KEY = "mmp_sound";
+let soundOn = store.get(SOUND_KEY) !== "off";
+const soundAllowed = () => soundOn;
+
+function setSound(on) {
+  soundOn = on;
+  store.set(SOUND_KEY, on ? "on" : "off");
+  document.querySelectorAll("[data-sound-toggle]").forEach(showSoundState);
+  window.dispatchEvent(new Event("sound-change")); // laufende Sounds können stoppen
+}
+function showSoundState(button) {
+  button.setAttribute("aria-pressed", String(soundOn));
+  button.setAttribute("aria-label", soundOn ? "Ton ausschalten" : "Ton einschalten");
+  button.classList.toggle("is-off", !soundOn);
+}
+
+// Lautsprecher in die Kopfzeile, links vom Achievement-Zähler
+const SPEAKER =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 9v6h4l5 4.5V4.5L7 9z"/>' +
+  '<path class="speaker__waves" d="M15.5 8.2a5 5 0 0 1 0 7.6M18.2 5.5a9 9 0 0 1 0 13"/>' +
+  '<path class="speaker__off" d="M16 9l6 6M22 9l-6 6"/></svg>';
+document.querySelectorAll(".site-header__actions").forEach((actions) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "sound-toggle";
+  button.dataset.soundToggle = "";
+  button.innerHTML = SPEAKER;
+  showSoundState(button);
+  button.addEventListener("click", () => {
+    setSound(!soundOn);
+    if (soundOn) playPeepOnce(); // kurz hören, dass der Ton wieder an ist
+  });
+  actions.prepend(button);
+});
+
+// Kurzes Piepsen als Bestätigung (Willkommen, Ton wieder an)
+function playPeepOnce() {
+  if (!soundOn) return;
+  const peepSound = new Audio(asset("sound/peep.mp3"));
+  peepSound.volume = 0.6;
+  peepSound.play().catch(() => {});
+}
+
+/* ---------- Pixel-Mauszeiger (Klick-Cursor bei ISE MAA, Spatzi Clicker) ----------
+   Gezeichnet aus diesem Pixelraster: B = schwarz, W = weiss, G = grau (Schatten). */
+const HAND = [
+  "......BB..........",
+  ".....BWGB.........",
+  ".....BWGB.........",
+  ".....BWGB.........",
+  ".....BWGB.........",
+  ".....BWGBBB.......",
+  ".....BWGBWGBBB....",
+  ".....BWGBWGBWGBB..",
+  ".BBB.BWGBWGBWGBGB.",
+  ".BWGBBWWWWWWWGBWGB",
+  ".BGWGBWWWWWWWWWWGB",
+  "..BGGBWWWWWWWWWWGB",
+  "...BWWWWWWWWWWWWGB",
+  "...BGWWWWWWWWWWWGB",
+  "....BWWWWWWWWWWGB.",
+  "....BGWWWWWWWWWGB.",
+  ".....BWWWWWWWWGB..",
+  ".....BGWWWWWWWGB..",
+  "......BWWWWWWGB...",
+  "......BGGGGGGGB...",
+  "......BBBBBBBBB..."
+];
+
+function pixelSvg(rows) {
+  const colors = { B: "#111", W: "#fff", G: "#cfcfcf" };
+  const w = rows[0].length;
+  let rects = "";
+  rows.forEach((row, y) => {
+    // gleiche Pixel nebeneinander als ein Rechteck (weniger Elemente)
+    row.replace(/(B+|W+|G+)/g, (run, _m, x) => {
+      rects += `<rect x="${x}" y="${y}" width="${run.length}" height="1" fill="${colors[run[0]]}"/>`;
+      return run;
+    });
+  });
+  return `<svg viewBox="0 0 ${w} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+
+
 // Fortschrittsbalken über transform statt width: der Browser muss dafür nichts neu anordnen
 function setBar(el, progress) {
   if (el) el.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
@@ -79,6 +185,16 @@ const ACHIEVEMENTS = {
     done: "10 Punkte in Flappy Spatz geschafft.",
     hint: "Übung macht den Meisterflieger.",
   }, // wird in flappy.js freigeschaltet (FLAPPY_GOAL)
+  spatzi: {
+    name: "Krümelmonster",
+    done: "Hinter den Cookies den Spatzi Clicker gefunden.",
+    hint: "Manchmal lohnt es sich, «Mehr erfahren» zu klicken.",
+  }, // wird in seiten/spatzi.html freigeschaltet
+  spatzimillion: {
+    name: "Spatzen-Millionär",
+    done: "Eine Million Spatzen im Spatzi Clicker gesammelt.",
+    hint: "Klick, klick, klick … und dann noch ein paar Millionen Mal.",
+  }, // wird in spatzi.js freigeschaltet
 };
 const STORAGE_KEY = "mmp_achievements";
 
@@ -116,6 +232,7 @@ function unlock(key) {
 const achievementSound = new Audio(asset("sound/achievement.mp3"));
 achievementSound.preload = "auto";
 function playAchievementSound() {
+  if (!soundOn) return;
   const sound = achievementSound.cloneNode(); // mehrere kurz nacheinander dürfen sich überlagern
   sound.volume = 0.7;
   sound.play().catch(() => {}); // Browser blockiert Ton ohne vorherigen Klick: dann eben still
@@ -258,3 +375,72 @@ window.addEventListener("storage", (event) => {
 });
 
 updateCounter();
+
+/* ---------- Willkommen (erster Besuch) ----------
+   Kurzer Hinweis: mit Ton und am besten auf dem Laptop. Der Klick auf einen der Knöpfe
+   erlaubt dem Browser auch gleich, Ton abzuspielen (ohne Klick blockieren Browser Ton).
+   Kommt nur einmal (gespeichert unter "mmp_welcome"), auf jeder Seite mit shared.js,
+   ausser die Seite hat <body data-no-welcome> (z. B. Datenschutz).
+   Escape schliesst absichtlich nicht: es braucht einen Klick. */
+const WELCOME_KEY = "mmp_welcome";
+
+function showWelcome() {
+  const dialog = document.createElement("dialog");
+  dialog.className = "welcome";
+  dialog.setAttribute("aria-labelledby", "welcome-title");
+  dialog.innerHTML = `
+    <img class="welcome__bird" src="${asset("img/vogel.png")}" alt="" width="96" height="117" />
+    <h2 id="welcome-title">Hoi, schön bisch da!</h2>
+    <p class="welcome__lead">
+      Hier piepst, jault und klickt es an allen Ecken. Am meisten Spass macht es mit Ton.
+    </p>
+    <p class="welcome__device">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4zM2 18h20"/></svg>
+      Am schönsten auf dem Laptop oder Desktop. Auf dem Handy geht es auch, aber vieles
+      wirkt auf dem grossen Bildschirm besser.
+    </p>
+    <div class="welcome__buttons">
+      <button class="btn btn--primary" type="button" data-welcome="on">
+        ${SPEAKER} Mit Ton reinschauen
+      </button>
+      <button class="btn btn--secondary" type="button" data-welcome="off">Ohne Ton</button>
+    </div>
+    <p class="welcome__cookie">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="cookie" d="M12 2.5a9.5 9.5 0 1 0 9.4 10.9 3 3 0 0 1-3.6-3.3 3 3 0 0 1-3.5-3.6A3 3 0 0 1 12 2.5z"/>
+        <circle cx="8" cy="9" r="1.3"/><circle cx="9.5" cy="15" r="1.3"/><circle cx="15" cy="15.5" r="1.3"/><circle cx="12.5" cy="11.5" r="1"/>
+      </svg>
+      <span>
+        Wir sammeln keine Cookies: kein Tracking, keine Werbung.
+        <a href="${asset("seiten/spatzi.html")}" data-welcome-more>Mehr erfahren</a>
+      </span>
+    </p>`;
+  document.body.append(dialog);
+
+  const done = (sound) => {
+    store.set(WELCOME_KEY, "1");
+    setSound(sound);
+  };
+  dialog.querySelectorAll("[data-welcome]").forEach((button) =>
+    button.addEventListener("click", () => {
+      done(button.dataset.welcome === "on");
+      dialog.remove(); // vor close(), damit der close-Teil oben nichts mehr macht
+      dialog.close();
+      playPeepOnce(); // hört man nur mit Ton
+    })
+  );
+  dialog.querySelector("[data-welcome-more]").addEventListener("click", () => done(true));
+  dialog.addEventListener("cancel", (event) => event.preventDefault()); // kein Schliessen mit Escape
+  // Browser lassen beim zweiten Escape trotzdem schliessen: dann wie "Mit Ton", ohne Piepsen
+  dialog.addEventListener("close", () => {
+    if (!dialog.isConnected) return;
+    done(true);
+    dialog.remove();
+  });
+  dialog.showModal();
+  dialog.querySelector("[data-welcome='on']").focus();
+}
+
+if (store.get(WELCOME_KEY) !== "1" && !document.body.hasAttribute("data-no-welcome")) {
+  showWelcome();
+}

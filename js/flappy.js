@@ -69,6 +69,7 @@ mountains.addEventListener("load", () => {
 const peep = new Audio(asset("sound/peep.mp3"));
 const faah = new Audio(asset("sound/faahhhh.mp3"));
 function playSound(audio, { volume = 1, rate = 1 } = {}) {
+  if (!soundAllowed()) return; // Ton ausgeschaltet (Lautsprecher oben rechts)
   const sound = audio.cloneNode();
   sound.volume = volume;
   sound.preservesPitch = false;
@@ -79,6 +80,7 @@ function playSound(audio, { volume = 1, rate = 1 } = {}) {
 // Kurzer "Ding" für einen Punkt, mit der Web Audio API erzeugt
 let audioCtx = null;
 function ding() {
+  if (!soundAllowed()) return;
   try {
     audioCtx =
       audioCtx || new (window.AudioContext || window.webkitAudioContext)();

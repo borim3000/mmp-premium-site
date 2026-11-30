@@ -7,12 +7,8 @@
     <link rel="icon" href="../img/favicon.ico" sizes="32x32" />
     <link rel="icon" href="../img/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Schriften liegen auf unserem Server (fonts/), nicht bei Google -->
+    <link rel="stylesheet" href="../css/fonts.css" />
     <style>
       /* General Layout */
       body,
@@ -400,7 +396,14 @@
       });
 
       sidePic.addEventListener("click", () => {
-        new Audio("../sound/buttadawg.mp3").play();
+        // Ton nur, wenn er nicht ausgeschaltet ist (Lautsprecher in der Kopfzeile vom Portfolio)
+        let soundOff = false;
+        try {
+          soundOff = localStorage.getItem("mmp_sound") === "off";
+        } catch {
+          /* privates Fenster */
+        }
+        if (!soundOff) new Audio("../sound/buttadawg.mp3").play().catch(() => {});
       });
     </script>
   </body>

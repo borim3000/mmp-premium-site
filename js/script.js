@@ -203,43 +203,36 @@ document
    Er purzelt beim Hereinscrollen ins Bild (siehe "Featured: Kartenstapel" und unten fürs Handy).
    Gezeichnet wird er aus diesem Pixelraster: B = schwarz, W = weiss, G = grau (Schatten). */
 
-const HAND = [
-  "......BB..........",
-  ".....BWGB.........",
-  ".....BWGB.........",
-  ".....BWGB.........",
-  ".....BWGB.........",
-  ".....BWGBBB.......",
-  ".....BWGBWGBBB....",
-  ".....BWGBWGBWGBB..",
-  ".BBB.BWGBWGBWGBGB.",
-  ".BWGBBWWWWWWWGBWGB",
-  ".BGWGBWWWWWWWWWWGB",
-  "..BGGBWWWWWWWWWWGB",
-  "...BWWWWWWWWWWWWGB",
-  "...BGWWWWWWWWWWWGB",
-  "....BWWWWWWWWWWGB.",
-  "....BGWWWWWWWWWGB.",
-  ".....BWWWWWWWWGB..",
-  ".....BGWWWWWWWGB..",
-  "......BWWWWWWGB...",
-  "......BGGGGGGGB...",
-  "......BBBBBBBBB..."
-];
+// Pixelraster HAND und pixelSvg() stehen in shared.js (auch für den Spatzi Clicker)
 
-function pixelSvg(rows) {
-  const colors = { B: "#111", W: "#fff", G: "#cfcfcf" };
-  const w = rows[0].length;
-  let rects = "";
-  rows.forEach((row, y) => {
-    // gleiche Pixel nebeneinander als ein Rechteck (weniger Elemente)
-    row.replace(/(B+|W+|G+)/g, (run, _m, x) => {
-      rects += `<rect x="${x}" y="${y}" width="${run.length}" height="1" fill="${colors[run[0]]}"/>`;
-      return run;
-    });
-  });
-  return `<svg viewBox="0 0 ${w} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
-}
+
+/* Ton zum Ausrasten: sound/tweakerbutton.mp3, läuft in Schlaufe, solange die Maus auf dem Zeiger ist.
+   Hinweis: Manche Browser blockieren Ton, bis man einmal auf die Seite geklickt hat. Dann bleibt es
+   eben still (das lässt sich nicht umgehen). Lautstärke: VOLUME (0 bis 1). */
+const freakSound = (() => {
+  const VOLUME = 0.7;
+  const audio = new Audio(asset("sound/tweakerbutton.mp3"));
+  audio.loop = true;
+  audio.volume = VOLUME;
+
+  return {
+    start() {
+      if (!soundAllowed()) return; // Ton ausgeschaltet (Lautsprecher oben rechts)
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    },
+    stop() {
+      audio.pause();
+      audio.currentTime = 0; // nächstes Mal wieder von vorne
+    },
+  };
+})();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) freakSound.stop(); // Tab gewechselt: sofort still
+});
+window.addEventListener("sound-change", () => {
+  if (!soundAllowed()) freakSound.stop(); // Ton ausgeschaltet, während er läuft
+});
 
 const clickCursors = [];
 document.querySelectorAll(".chapter--featured [data-episode]").forEach((card) => {
@@ -258,7 +251,15 @@ document.querySelectorAll(".chapter--featured [data-episode]").forEach((card) =>
   media.after(cursor);
   const hand = cursor.querySelector(".click-cursor__hand");
   // Auf den Zeiger klicken spielt das Video ab (er liegt teils neben dem Bild)
-  hand.addEventListener("click", () => media.querySelector(".yt")?.click());
+  hand.addEventListener("click", () => {
+    freakSound.stop();
+    media.querySelector(".yt")?.click();
+  });
+  // Maus drauf: rastet aus (CSS) und macht Lärm, Maus weg: Ruhe
+  hand.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse" && cursor.classList.contains("is-tapping")) freakSound.start();
+  });
+  hand.addEventListener("pointerleave", () => freakSound.stop());
   clickCursors.push({ card, cursor, hand });
 });
 
@@ -279,6 +280,7 @@ function tumbleCursor(item) {
 }
 // Zurück nach oben gescrollt: wieder verstecken, damit er beim nächsten Mal nochmals purzelt
 function hideCursor(item) {
+  freakSound.stop();
   gsap.killTweensOf(item.hand);
   item.cursor.classList.remove("is-tapping");
   gsap.set(item.hand, { autoAlpha: reduceMotion ? 1 : 0 });
@@ -1235,8 +1237,10 @@ if (daumen) {
 
 const faah = new Audio(asset("sound/faahhhh.mp3")); // Dateiname an euren Sound anpassen
 document.querySelector("[data-faah]").addEventListener("click", () => {
-  faah.currentTime = 0;
-  faah.play().catch(() => {});
+  if (soundAllowed()) {
+    faah.currentTime = 0;
+    faah.play().catch(() => {});
+  }
   if (hasGsap && !reduceMotion) {
     gsap.fromTo(
       "main",
@@ -1254,6 +1258,7 @@ document.querySelector("[data-faah]").addEventListener("click", () => {
 const peep = new Audio(asset("sound/peep.mp3"));
 peep.preload = "auto";
 function playPeep() {
+  if (!soundAllowed()) return;
   const sound = peep.cloneNode(); // schnelle Klicks dürfen sich überlagern
   sound.preservesPitch = false; // Tempo ändert auch die Tonhöhe
   sound.playbackRate = 0.85 + Math.random() * 0.4;

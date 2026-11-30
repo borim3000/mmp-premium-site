@@ -207,6 +207,53 @@ a {
   fill: var(--gold);
 }
 
+/* Lautsprecher: Ton für die ganze Website an/aus (shared.js) */
+.sound-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.sound-toggle:hover {
+  transform: scale(1.05);
+}
+.is-solid .sound-toggle {
+  border-color: transparent;
+  background: var(--pink-soft);
+  color: var(--pink-strong);
+}
+.sound-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+.sound-toggle .speaker,
+.welcome .speaker {
+  fill: currentColor;
+}
+.sound-toggle .speaker__waves,
+.sound-toggle .speaker__off,
+.welcome .speaker__waves {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.sound-toggle .speaker__off,
+.sound-toggle.is-off .speaker__waves,
+.welcome .speaker__off {
+  display: none;
+}
+.sound-toggle.is-off .speaker__off {
+  display: inline;
+}
+
 .scroll-progress {
   position: absolute;
   left: 0;
@@ -1289,38 +1336,37 @@ html.no-swipe-back body {
   height: auto;
   filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.45));
 }
-/* Tippen in Endlosschlaufe: hin, doppelt klicken, zappeln, kurz Pause, nochmals */
+/* Tippen in Endlosschlaufe: hin, doppelt klicken, zappeln, dann gut 2 Sekunden Ruhe
+   (damit man den Text daneben noch lesen kann). Tempo: die Dauer hier ändern. */
 .click-cursor.is-tapping .click-cursor__tap {
-  animation: cursor-tap 1.5s ease-in-out infinite;
+  animation: cursor-tap 3.6s ease-in-out infinite;
 }
 .episode:hover .click-cursor.is-tapping .click-cursor__tap {
-  animation-duration: 0.75s; /* Maus in der Nähe: wird ungeduldig */
+  animation-duration: 1.8s; /* Maus in der Nähe: wird ungeduldig */
 }
 @keyframes cursor-tap {
   0%,
+  42%,
   100% {
     transform: translate(0, 0) rotate(0deg) scale(1);
   }
-  12%,
-  24%,
-  36% {
+  7%,
+  14%,
+  21% {
     transform: translate(-16%, -12%) rotate(-8deg) scale(1);
   }
-  18%,
-  30% {
+  10.5%,
+  17.5% {
     transform: translate(-16%, -12%) rotate(-8deg) scale(0.8);
   }
-  48% {
+  28% {
     transform: translate(6%, 4%) rotate(8deg);
   }
-  56% {
+  33% {
     transform: translate(-5%, 2%) rotate(-7deg);
   }
-  64% {
+  37.5% {
     transform: translate(3%, -2%) rotate(5deg);
-  }
-  72% {
-    transform: translate(0, 0) rotate(0deg);
   }
 }
 /* Klick-Striche an der Fingerspitze, bei jedem Drücken */
@@ -1333,10 +1379,10 @@ html.no-swipe-back body {
   opacity: 0;
 }
 .click-cursor.is-tapping .click-cursor__burst {
-  animation: cursor-burst 1.5s linear infinite;
+  animation: cursor-burst 3.6s linear infinite; /* gleiche Dauer wie cursor-tap */
 }
 .episode:hover .click-cursor.is-tapping .click-cursor__burst {
-  animation-duration: 0.75s;
+  animation-duration: 1.8s;
 }
 .click-cursor__burst i {
   position: absolute;
@@ -1359,21 +1405,21 @@ html.no-swipe-back body {
 }
 @keyframes cursor-burst {
   0%,
+  10%,
+  13.5%,
   17%,
-  23%,
-  29%,
-  35%,
+  20.5%,
   100% {
     opacity: 0;
     transform: scale(0.6);
   }
-  18%,
-  30% {
+  10.5%,
+  17.5% {
     opacity: 1;
     transform: scale(1);
   }
-  21%,
-  33% {
+  12%,
+  19% {
     opacity: 1;
     transform: scale(1.3);
   }
@@ -3532,6 +3578,598 @@ h2,
 
 /* ---------- Weniger Bewegung ---------- */
 
+/* ---------- Spatzi Clicker (seiten/spatzi.html, js/spatzi.js) ---------- */
+.page-spatzi {
+  background: var(--paper);
+}
+.page-spatzi .site-footer__brand {
+  cursor: default; /* hier kein Easter Egg */
+}
+/* Handy: alles untereinander. Laptop: Vogelwarte | Spatz | Vogelfutter */
+.spatzi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "back back"
+    "game game"
+    "warte futter"
+    "foot foot";
+  gap: 28px 14px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 24px) var(--gutter) 64px;
+}
+.spatzi__back {
+  grid-area: back;
+  justify-self: start;
+}
+.spatzi__game {
+  grid-area: game;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.spatzi__game h1 {
+  font: 800 clamp(2rem, 5.5vw, 3.25rem) / 1 var(--font-accent);
+  font-variation-settings: normal;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.spatzi__intro {
+  max-width: 40ch;
+  color: var(--ink-soft);
+}
+.spatzi__score {
+  display: grid;
+  gap: 4px;
+  padding: 12px 22px;
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 10px 30px rgba(33, 33, 33, 0.08);
+}
+.spatzi__count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 10px;
+}
+.spatzi__count strong {
+  font: 400 clamp(2.5rem, 7vw, 3.75rem) / 1 var(--font-display);
+  font-variation-settings: "opsz" var(--display-opsz);
+  font-variant-numeric: tabular-nums;
+  color: var(--pink-strong);
+}
+.spatzi__count span {
+  font-weight: 600;
+}
+.spatzi__rates {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+.spatzi__rates b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+/* der Spatz selbst */
+.spatzi__bird {
+  position: relative;
+  width: clamp(180px, 46vw, 300px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--pink-soft), rgba(255, 227, 240, 0));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* schnelles Tippen ohne Zoom */
+  user-select: none;
+  transition: transform 0.12s;
+}
+.spatzi__bird img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 18px rgba(33, 33, 33, 0.18));
+  animation: spatzi-idle 3s ease-in-out infinite;
+}
+.spatzi__bird:hover {
+  transform: scale(1.04);
+}
+.spatzi__bird:active {
+  transform: scale(0.94);
+}
+.spatzi__bird.is-hit img {
+  animation: spatzi-hit 0.18s ease-out, spatzi-idle 3s ease-in-out 0.18s infinite;
+}
+@keyframes spatzi-idle {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg) translateY(-4px);
+  }
+}
+@keyframes spatzi-hit {
+  40% {
+    transform: scale(0.9, 0.86) translateY(6px);
+  }
+}
+.spatzi__bird:focus-visible {
+  outline: 3px solid var(--pink-strong);
+  outline-offset: 6px;
+}
+/* tippender Pixel-Zeiger unten rechts am Spatz */
+.spatzi__hand {
+  position: absolute;
+  right: -4%;
+  bottom: 2%;
+  width: 26%;
+  transform-origin: 36% 2%;
+  animation: cursor-tap 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.spatzi__hand svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.35));
+}
+/* "+12", das beim Klicken hochfliegt */
+.spatzi__pops {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.spatzi-pop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--pink-strong);
+  font: 800 1.375rem/1 var(--font-accent);
+  text-shadow: 0 2px 0 var(--white);
+  animation: spatzi-pop 0.9s ease-out forwards;
+}
+.spatzi-pop.is-fixed {
+  position: fixed;
+  z-index: 41;
+}
+/* Handy: Leiste unten mit kleinem Spatz zum Weitertippen */
+.spatzi-mini {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 18px 6px 6px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 0 12px 30px rgba(33, 33, 33, 0.3);
+  transform: translateX(-50%);
+  animation: spatzi-mini-in 0.25s ease-out;
+}
+.spatzi-mini[hidden] {
+  display: none;
+}
+/* Meldungen über der Leiste, nicht darauf */
+@media (max-width: 999px) {
+  .page-spatzi .toasts {
+    bottom: 84px;
+  }
+}
+@media (min-width: 1000px) {
+  .spatzi-mini {
+    display: none;
+  }
+}
+@keyframes spatzi-mini-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+}
+.spatzi-mini__bird {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pink-strong);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.spatzi-mini__bird img {
+  width: 36px;
+  height: auto;
+  pointer-events: none;
+}
+.spatzi-mini__bird.is-hit img {
+  animation: spatzi-hit 0.18s ease-out;
+}
+.spatzi-mini p {
+  display: grid;
+  line-height: 1.2;
+  font-size: 0.875rem;
+}
+.spatzi-mini strong {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+.spatzi-mini small {
+  color: var(--grey);
+}
+@keyframes spatzi-pop {
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift)), -150%);
+  }
+}
+/* Laptop: drei Spalten, Mitte bleibt stehen (nach den Grundregeln, damit es sie überschreibt) */
+@media (min-width: 1000px) {
+  .spatzi {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas:
+      "back back back"
+      "warte game futter"
+      "foot foot foot";
+    gap: 32px 40px;
+    align-items: start;
+  }
+  /* Spatz bleibt beim Scrollen durch die Läden sichtbar */
+  .spatzi__game {
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+  }
+  /* alles in der Mitte muss ins Fenster passen, auch auf kleinen Laptops */
+  .spatzi__game h1 {
+    font-size: clamp(1.5rem, 2.1vw, 2.25rem); /* auf einer Zeile */
+  }
+  .spatzi__intro {
+    font-size: 0.9375rem;
+  }
+  .spatzi__bird {
+    width: clamp(160px, calc(100svh - 440px), 300px);
+  }
+}
+/* die zwei Läden */
+.spatzi-shop--warte {
+  grid-area: warte;
+}
+.spatzi-shop--futter {
+  grid-area: futter;
+}
+.spatzi-shop h2 {
+  font: 800 clamp(1.125rem, 3vw, 1.5rem) / 1.1 var(--font-accent);
+  font-variation-settings: normal;
+  text-transform: uppercase;
+  text-align: center;
+}
+.spatzi-shop__sub {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.spatzi-shop__list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.spatzi-item {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+.spatzi-item:hover:not(:disabled) {
+  background: var(--pink-soft);
+}
+.spatzi-item:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.spatzi-item:focus-visible {
+  outline: 3px solid var(--pink-strong);
+  outline-offset: 3px;
+}
+.spatzi-item:disabled {
+  border-color: var(--grey);
+  box-shadow: 0 4px 0 var(--grey);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+.spatzi-item.is-hidden {
+  background: var(--paper);
+  border-style: dashed;
+  box-shadow: none;
+}
+.spatzi-item.is-hidden .spatzi-item__effect {
+  visibility: hidden;
+}
+.spatzi-item__name {
+  font-weight: 600;
+  overflow-wrap: break-word;
+  hyphens: manual; /* getrennt wird nur an den Stellen in spatzi.js */
+}
+.spatzi-item__effect,
+.spatzi-item__price {
+  font-size: 0.8125rem;
+}
+.spatzi-item__price {
+  color: var(--pink-strong);
+  font-weight: 600;
+}
+.spatzi-item:disabled .spatzi-item__price {
+  color: var(--ink-soft);
+}
+/* wie viele man schon hat */
+.spatzi-item__owned {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  min-width: 26px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--pink-strong);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.spatzi-item__owned[hidden] {
+  display: none;
+}
+.spatzi__foot {
+  grid-area: foot;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 60ch;
+  margin: 12px auto 0;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.spatzi__foot a {
+  color: var(--pink-strong);
+  font-weight: 600;
+}
+.spatzi__reset-start {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.spatzi__reset [data-spatzi-reset-box]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Datenschutz (seiten/datenschutz.html) ---------- */
+.page-legal {
+  background: var(--paper);
+}
+.page-legal .site-footer__brand {
+  cursor: default;
+}
+.legal {
+  display: grid;
+  gap: 14px;
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 32px) var(--gutter) 72px;
+}
+.legal .flappy__back {
+  justify-self: start;
+}
+.legal h1 {
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+}
+.legal h2 {
+  margin-top: 18px;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+}
+.legal__lead {
+  font-size: 1.125rem;
+}
+.legal ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.2em;
+}
+.legal a {
+  color: var(--pink-strong);
+}
+.legal__date {
+  margin-top: 16px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+/* ---------- Willkommen beim ersten Besuch (shared.js) ---------- */
+.welcome {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100svh - 32px);
+  padding: 34px 30px 24px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(33, 33, 33, 0.3);
+  overflow-y: auto;
+}
+.welcome[open] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  animation: welcome-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.welcome::backdrop {
+  background: rgba(33, 33, 33, 0.55);
+  backdrop-filter: blur(3px);
+}
+@keyframes welcome-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+}
+.welcome__bird {
+  width: 84px;
+  height: auto;
+  margin-top: -6px;
+  animation: welcome-bird 2.4s ease-in-out infinite;
+}
+@keyframes welcome-bird {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg) translateY(-4px);
+  }
+}
+.welcome h2 {
+  font-size: clamp(2rem, 7vw, 2.5rem);
+  line-height: 1;
+}
+.welcome__lead {
+  max-width: 34ch;
+  font-size: 1.0625rem;
+}
+/* Hinweis "lieber auf dem Laptop" nur auf dem Handy und Tablet */
+.welcome__device {
+  display: none;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: 38ch;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--pink-soft);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-align: left;
+}
+@media (max-width: 899px), (pointer: coarse) {
+  .welcome__device {
+    display: flex;
+  }
+}
+.welcome__device svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  fill: none;
+  stroke: var(--pink-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.welcome__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.welcome__buttons .btn {
+  gap: 8px;
+  padding: 14px 22px;
+}
+.welcome__buttons svg {
+  width: 20px;
+  height: 20px;
+}
+.welcome__cookie {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  text-align: left;
+}
+.welcome__cookie svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  fill: #6b3e1f; /* Schoggistückli */
+  animation: welcome-cookie 6s linear infinite;
+}
+.welcome__cookie .cookie {
+  fill: #d9a066;
+  stroke: #a8692f;
+  stroke-width: 1;
+}
+@keyframes welcome-cookie {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* kleine Handys: alles etwas kompakter, damit es ohne Scrollen passt */
+@media (max-width: 599px) {
+  .welcome {
+    padding: 24px 20px 18px;
+  }
+  .welcome[open] {
+    gap: 10px;
+  }
+  .welcome__bird {
+    width: 60px;
+  }
+  .welcome h2 {
+    font-size: 1.875rem;
+  }
+  .welcome__lead,
+  .welcome__device {
+    font-size: 0.875rem;
+  }
+  .welcome__buttons .btn {
+    padding: 12px 18px;
+  }
+}
+.welcome__cookie a {
+  color: var(--pink-strong);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -3544,6 +4182,8 @@ h2,
   }
   .book__band,
   .post__sticker.is-in,
+  .spatzi__hand,
+  .spatzi__bird img,
   .click-cursor.is-tapping .click-cursor__tap,
   .click-cursor.is-tapping .click-cursor__burst,
   .click-cursor.is-tapping .click-cursor__hand:hover .click-cursor__tap,

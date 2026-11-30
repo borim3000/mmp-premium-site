@@ -29,6 +29,8 @@ _Zwei bis drei Sätze: Was ist die Seite, für wen ist sie, was erlebt man beim 
 | Stay tuned                 | Ausblick                                                                       | Satz fährt beim Scrollen durchs Bild                                                                            |
 | Labubuech                  | Gästebuch als Buch-Pop-up: mit Pfeilen blättern, 2 Minuten pro Tag schreiben   | Lesezeichen öffnet das Buch, Seiten klappen beim Blättern um                                                    |
 | Flappy Spatz (seiten/flappy.html) | Minigame mit unserem Spatz, eigene Seite                                | Canvas-Spiel: pinke Säulen, Berge ziehen als Parallaxe vorbei, lokaler Rekord, Bestenliste (Top 10) mit Datenbank |
+| Spatzi Clicker (seiten/spatzi.html) | Minigame à la Cookie Clicker, erreichbar über «Mehr erfahren» im Willkommens-Pop-up | Spatz anklicken, Vogelwarte (10 Vögel sammeln von selbst) und Vogelfutter (10× mehr pro Klick), Spielstand im Browser, Vögel sammeln auch weiter, wenn die Seite zu ist (max. 8 h) |
+| Willkommen (alle Seiten)   | Pop-up beim ersten Besuch: mit Ton, am besten auf dem Laptop, keine Tracking-Cookies | Der Klick auf «Mit Ton» oder «Ohne Ton» erlaubt dem Browser den Ton; Lautsprecher oben rechts schaltet ihn später um |
 
 ## Technologien
 
@@ -40,7 +42,8 @@ _Zwei bis drei Sätze: Was ist die Seite, für wen ist sie, was erlebt man beim 
 | Instagram-Einbettung (embed.js)                              | Bereit für weitere Beiträge, im Moment nicht im Einsatz       |
 | [canvas-confetti](https://github.com/catdad/canvas-confetti) | Konfetti auf der Gewinnseite                                  |
 | Canvas 2D und Web Audio API                                  | Spiel Flappy Spatz (js/flappy.js), Ton für Punkte             |
-| localStorage                                                 | Achievements und Flappy-Spatz-Rekord (nur im eigenen Browser) |
+| localStorage                                                 | Achievements, Flappy-Rekord, Spatzi-Spielstand, Ton an/aus (nur im eigenen Browser) |
+| Eigene Schriften (fonts/, von [Fontsource](https://fontsource.org)) | Bodoni Moda, Hanken Grotesk, Unbounded, Monoton, ohne Google Fonts |
 | PHP (PDO) und MySQL                                          | Labubuech: Einträge laden und speichern, Regeln prüfen        |
 
 ## Ordnerstruktur
@@ -52,12 +55,17 @@ seiten/
   flappy.html         Minigame Flappy Spatz (Easter Egg)
   legacy.html         Altes Gewinnspiel (Easter Egg)
   win.html            Gewinnseite (Easter Egg)
+  spatzi.html         Minigame Spatzi Clicker (Easter Egg)
+  datenschutz.html    Was die Website speichert und lädt
 css/
   style.css           Gestaltung aller Seiten (legacy.html und win.html haben ihr CSS eingebaut)
+  fonts.css           Schriften von unserem Server (statt Google Fonts)
+fonts/                Schriftdateien (woff2) und ihre Lizenz (OFL.txt)
 js/
   shared.js           Achievements, Meldungen und Hilfen für alle Seiten, dazu asset() für Pfade
   script.js           Scrollytelling und Easter Eggs des Portfolios
   flappy.js           Spiel Flappy Spatz mit Bestenliste
+  spatzi.js           Spiel Spatzi Clicker
 img/                  Bilder (img/berlin/, img/rotterdam/ für die Galerien)
 video/                Videos und Poster-Bilder (video/berlin/, video/rotterdam/, video/awards/)
 sound/                Sounds
@@ -112,6 +120,13 @@ Nutzt die gleiche `php/config.php` und das gleiche Besucher-Cookie wie das Labub
 - Einen Eintrag ausblenden (z. B. ein unpassender Name): in phpMyAdmin bei diesem Eintrag `hidden` auf `1` setzen.
 - Ohne PHP (z. B. mit Live Server) läuft das Spiel normal, die Liste zeigt «gerade nicht erreichbar».
 
+## Willkommen, Ton und Datenschutz
+
+- Das Willkommens-Pop-up kommt nur beim ersten Besuch. Nochmals sehen: im Browser die Website-Daten löschen (oder in der Konsole `localStorage.removeItem("mmp_welcome")`).
+- Browser spielen Ton erst nach einem Klick auf der Seite ab. Der Klick im Pop-up erledigt das beim ersten Besuch; bei späteren Besuchen gibt es bis zum ersten Klick keinen Ton.
+- Ton aus gilt für alle Sounds (gespeichert unter `mmp_sound`). Neue Sounds im Code immer erst mit `soundAllowed()` prüfen.
+- `seiten/datenschutz.html` nachführen, wenn neue Cookies, Speicher oder externe Dienste dazukommen.
+
 ## Easter Eggs (Liste für die Dozierenden)
 
 Ein Klick auf den Zähler oben rechts (Stern) öffnet die Übersicht aller Achievements: gefundene mit Beschreibung, offene mit einem Tipp. Gespeichert wird im Browser (localStorage). Sind alle gefunden, kann man sie dort mit «Achievements nochmal neu suchen» (mit Bestätigung) zurücksetzen. Beim Finden erscheint unten links eine Meldung und es spielt `sound/achievement.mp3`.
@@ -130,6 +145,9 @@ Ein Klick auf den Zähler oben rechts (Stern) öffnet die Übersicht aller Achie
 | Flappy Spatz   | Pinker Spatz bei Rotterdam | Innerhalb von 1,5 Sekunden fünfmal anklicken, führt zum Spiel            | Flappy Spatz |
 | Vielflieger    | seiten/flappy.html         | 10 Punkte schaffen                                                       | Vielflieger  |
 | Daumen        | Finale (Award 2026)        | Knopf «Drück eus de Duume» drücken                                       | Daumen gedrückt |
+| Klick-Cursor   | ISE MAA (Featured)         | Maus auf den tippenden Pixel-Zeiger: rastet aus, mit Ton                 | –            |
+| Spatzi Clicker | Willkommens-Pop-up         | Beim Cookie-Hinweis auf «Mehr erfahren» klicken                          | Krümelmonster |
+| Millionär      | seiten/spatzi.html         | Eine Million Spatzen sammeln                                             | Spatzen-Millionär |
 | _weitere_      |                            |                                                                          |              |
 
 ## Learnings
@@ -147,5 +165,5 @@ _Wofür ihr KI-Tools eingesetzt habt und was ihr selbst gemacht habt._
 ## Ressourcen
 
 - [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
-- [Google Fonts](https://fonts.google.com): Bodoni Moda, Hanken Grotesk, Monoton
+- Schriften: Bodoni Moda, Hanken Grotesk, Unbounded, Monoton (SIL Open Font License, Dateien von [Fontsource](https://fontsource.org), Lizenz in `fonts/OFL.txt`)
 - _weitere Tutorials, Bilder, Sounds mit Quelle_

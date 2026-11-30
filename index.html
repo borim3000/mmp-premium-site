@@ -11,13 +11,10 @@
       name="description"
       content="Der Content von MMP Premium: Cuschinar Difficil, L.I.F.T, Berlin, Multimedia Awards 2025, Rotterdam und Digezz."
     />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600;700&family=Unbounded:wght@800&family=Monoton&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Schriften liegen auf unserem Server (fonts/), nicht bei Google -->
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
@@ -42,7 +39,7 @@
               d="M12 2.5l2.9 6.2 6.8.7-5.1 4.6 1.4 6.7L12 17.3l-6 3.4 1.4-6.7-5.1-4.6 6.8-.7z"
             />
           </svg>
-          <span data-achievement-count>0/9</span>
+          <span data-achievement-count>0/11</span>
         </button>
       </div>
       <div class="scroll-progress" aria-hidden="true">
@@ -1676,6 +1673,7 @@
           >
         </li>
         <li><a href="#labubuech">Labubuech</a></li>
+        <li><a href="seiten/datenschutz.html">Datenschutz</a></li>
       </ul>
       <button class="faah" type="button" data-faah>Nicht drücken</button>
       <p class="site-footer__credits">
