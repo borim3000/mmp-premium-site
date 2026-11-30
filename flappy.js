@@ -457,6 +457,9 @@ window.addEventListener("keydown", (event) => {
 });
 canvas.addEventListener("pointerdown", (event) => {
   event.preventDefault();
+  // Wer gerade den Namen getippt hat: Feld verlassen, sonst bleibt auf dem Handy die Tastatur offen
+  if (document.activeElement instanceof HTMLInputElement)
+    document.activeElement.blur();
   flap();
 });
 
@@ -509,7 +512,7 @@ const leaderboard = (() => {
         headers: { Accept: "application/json" },
       });
     } catch {
-      throw new Error("Keine Verbindung.");
+      throw Object.assign(new Error("Keine Verbindung."), { network: true });
     }
     const json = await response.json().catch(() => null); // ohne PHP kommt kein JSON
     if (!json) throw Object.assign(new Error("offline"), { offline: true });
@@ -544,7 +547,8 @@ const leaderboard = (() => {
         })
       );
       note.hidden = data.top.length > 0;
-      note.textContent = "Noch niemand drin. Der erste Punkt reicht für Platz 1!";
+      note.textContent =
+        "Noch niemand drin. Der erste Punkt reicht für Platz 1!";
     }
     if (!online) return;
 
@@ -555,7 +559,8 @@ const leaderboard = (() => {
       const b = document.createElement("b");
       b.textContent = name;
       meLine.append("Du spielst als ", b);
-      if (me && me.rank && me.rank > 10) meLine.append(` · Platz ${me.rank} mit ${me.score} Punkten`);
+      if (me && me.rank && me.rank > 10)
+        meLine.append(` · Platz ${me.rank} mit ${me.score} Punkten`);
       meLine.append(" · ");
       const change = document.createElement("button");
       change.type = "button";
@@ -577,9 +582,12 @@ const leaderboard = (() => {
     form.hidden = !(!myName() || renaming);
     form.classList.toggle("is-record", !!pending);
     if (pending) {
-      label.textContent = `Neuer Rekord: ${pending.score} ${pending.score === 1 ? "Punkt" : "Punkte"}. Dein Name?`;
+      label.textContent = `Neuer Rekord: ${pending.score} ${
+        pending.score === 1 ? "Punkt" : "Punkte"
+      }. Dein Name?`;
       submit.textContent = "Eintragen";
-      hint.textContent = "Danach kommt jeder neue Rekord automatisch hier rein.";
+      hint.textContent =
+        "Danach kommt jeder neue Rekord automatisch hier rein.";
     } else if (renaming) {
       label.textContent = "Neuer Name";
       submit.textContent = "Speichern";
@@ -587,7 +595,8 @@ const leaderboard = (() => {
     } else {
       label.textContent = "Dein Name für die Bestenliste";
       submit.textContent = "Speichern";
-      hint.textContent = "Danach kommt jeder neue Rekord automatisch hier rein.";
+      hint.textContent =
+        "Danach kommt jeder neue Rekord automatisch hier rein.";
     }
     if (!input.value && myName()) input.value = myName();
     meLine.hidden = !myName() || !form.hidden;
@@ -600,27 +609,57 @@ const leaderboard = (() => {
 
   async function save() {
     if (!pending || saving) return;
-    const { score } = pending;
+    const job = pending; // falls während dem Speichern schon der nächste Rekord kommt
+    const { score } = job;
     saving = true;
     setLine("Wird eingetragen …", score);
     try {
-      const id = await pending.run;
-      if (!id) throw new Error("Die Runde wurde nicht gestartet. Spiel einfach nochmal.");
-      const data = await call("POST", { action: "save", run: id, score, name: myName() });
-      pending = null;
+      const id = await job.run;
+      if (!id)
+        throw new Error(
+          "Diese Runde hat der Server nicht mitbekommen (kein Internet beim Start). Sie zählt nicht für die Bestenliste."
+        );
+      const data = await call("POST", {
+        action: "save",
+        run: id,
+        score,
+        name: myName(),
+      });
+      if (pending === job) pending = null;
       render(data);
       const rank = data.me && data.me.rank;
-      setLine(rank ? `Bestenliste: Platz ${rank}` : "In der Bestenliste", score);
-      toast("Bestenliste", rank ? `Platz ${rank} mit ${score} ${score === 1 ? "Punkt" : "Punkten"}` : "Eingetragen");
+      setLine(
+        rank ? `Bestenliste: Platz ${rank}` : "In der Bestenliste",
+        score
+      );
+      toast(
+        "Bestenliste",
+        rank
+          ? `Platz ${rank} mit ${score} ${score === 1 ? "Punkt" : "Punkten"}`
+          : "Eingetragen"
+      );
     } catch (error) {
-      pending = null;
+      if (error.network) {
+        // Kein Internet: Rekord merken und später nachtragen (wieder online oder nach der nächsten Runde)
+        setLine("Offline, wird nachgetragen", score);
+        toast(
+          "Bestenliste",
+          "Keine Verbindung. Dein Rekord wird nachgetragen, sobald du wieder online bist."
+        );
+        return;
+      }
+      if (pending === job) pending = null;
       setLine("", -1);
       showForm();
       if (!error.offline) toast("Bestenliste", error.message);
     } finally {
       saving = false;
+      if (pending && pending !== job && myName()) save(); // neuer Rekord kam dazwischen
     }
   }
+  window.addEventListener("online", () => {
+    if (pending && myName()) save();
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -663,8 +702,13 @@ const leaderboard = (() => {
   api.finish = (points) => {
     setLine("", -1);
     if (!online || points < 1 || !run) return;
-    const record = points > ((me && me.score) || 0) && points > ((pending && pending.score) || 0);
-    if (!record) return;
+    const record =
+      points > ((me && me.score) || 0) &&
+      points > ((pending && pending.score) || 0);
+    if (!record) {
+      if (pending && myName()) save(); // wartender Rekord (z. B. vorhin ohne Internet) nochmal versuchen
+      return;
+    }
     pending = { run, score: points };
     run = null;
     if (myName()) save();
@@ -676,8 +720,8 @@ const leaderboard = (() => {
         box.top >= game.bottom
           ? "Name unten eintragen ↓"
           : box.left >= game.right
-            ? "Name eintragen →"
-            : "← Name eintragen";
+          ? "Name eintragen →"
+          : "← Name eintragen";
       setLine(line, points);
       showForm();
     }
@@ -687,7 +731,8 @@ const leaderboard = (() => {
   call("GET")
     .then(render)
     .catch(() => {
-      note.textContent = "Die Bestenliste ist gerade nicht erreichbar. Spielen geht trotzdem.";
+      note.textContent =
+        "Die Bestenliste ist gerade nicht erreichbar. Spielen geht trotzdem.";
     });
 
   return api;
