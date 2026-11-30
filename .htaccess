@@ -1,0 +1,5 @@
+# Alte Adressen weiterleiten: die Unterseiten liegen jetzt im Ordner seiten/
+# (damit alte Links und geteilte Adressen weiter funktionieren)
+Redirect 301 /flappy.html /seiten/flappy.html
+Redirect 301 /legacy.html /seiten/legacy.html
+Redirect 301 /win.html /seiten/win.html

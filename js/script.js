@@ -168,6 +168,7 @@ function showYouTubePreview(media) {
   label.textContent = title;
   button.append(play, label);
   button.addEventListener("click", () => {
+    media.closest("[data-episode]")?.classList.add("is-playing"); // Klick-Cursor verschwindet
     const iframe = document.createElement("iframe");
     iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
     iframe.title = title;
@@ -176,6 +177,7 @@ function showYouTubePreview(media) {
     media.replaceChildren(iframe);
   });
   media.replaceChildren(button);
+  media.closest("[data-episode]")?.classList.remove("is-playing");
 }
 
 // Laufendes Video stoppen, indem wieder das Vorschaubild gezeigt wird
@@ -194,6 +196,94 @@ const ytObserver = new IntersectionObserver((entries) => {
 document
   .querySelectorAll("[data-youtube]")
   .forEach((media) => ytObserver.observe(media));
+
+/* ---------- Klick-Cursor bei ISE MAA (Featured) ----------
+   Statt dem pinken Play-Knopf (der das Logo verdeckt) tippt ein Pixel-Mauszeiger
+   unten rechts aufs Vorschaubild, immer wieder, bis man endlich klickt.
+   Er purzelt beim Hereinscrollen ins Bild (siehe "Featured: Kartenstapel" und unten fürs Handy).
+   Gezeichnet wird er aus diesem Pixelraster: B = schwarz, W = weiss, G = grau (Schatten). */
+
+const HAND = [
+  "......BB..........",
+  ".....BWGB.........",
+  ".....BWGB.........",
+  ".....BWGB.........",
+  ".....BWGB.........",
+  ".....BWGBBB.......",
+  ".....BWGBWGBBB....",
+  ".....BWGBWGBWGBB..",
+  ".BBB.BWGBWGBWGBGB.",
+  ".BWGBBWWWWWWWGBWGB",
+  ".BGWGBWWWWWWWWWWGB",
+  "..BGGBWWWWWWWWWWGB",
+  "...BWWWWWWWWWWWWGB",
+  "...BGWWWWWWWWWWWGB",
+  "....BWWWWWWWWWWGB.",
+  "....BGWWWWWWWWWGB.",
+  ".....BWWWWWWWWGB..",
+  ".....BGWWWWWWWGB..",
+  "......BWWWWWWGB...",
+  "......BGGGGGGGB...",
+  "......BBBBBBBBB..."
+];
+
+function pixelSvg(rows) {
+  const colors = { B: "#111", W: "#fff", G: "#cfcfcf" };
+  const w = rows[0].length;
+  let rects = "";
+  rows.forEach((row, y) => {
+    // gleiche Pixel nebeneinander als ein Rechteck (weniger Elemente)
+    row.replace(/(B+|W+|G+)/g, (run, _m, x) => {
+      rects += `<rect x="${x}" y="${y}" width="${run.length}" height="1" fill="${colors[run[0]]}"/>`;
+      return run;
+    });
+  });
+  return `<svg viewBox="0 0 ${w} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+
+const clickCursors = [];
+document.querySelectorAll(".chapter--featured [data-episode]").forEach((card) => {
+  const media = card.querySelector("[data-youtube]");
+  if (!media || !isYouTubeId(media.dataset.youtube)) return; // nur Folgen, die schon online sind
+  const cursor = document.createElement("div");
+  cursor.className = "click-cursor";
+  cursor.setAttribute("aria-hidden", "true"); // der Knopf darunter hat schon "abspielen" als Namen
+  cursor.innerHTML = `
+    <span class="click-cursor__hand">
+      <span class="click-cursor__tap">
+        <span class="click-cursor__burst"><i></i><i></i><i></i></span>
+        ${pixelSvg(HAND)}
+      </span>
+    </span>`;
+  media.after(cursor);
+  const hand = cursor.querySelector(".click-cursor__hand");
+  // Auf den Zeiger klicken spielt das Video ab (er liegt teils neben dem Bild)
+  hand.addEventListener("click", () => media.querySelector(".yt")?.click());
+  clickCursors.push({ card, cursor, hand });
+});
+
+// Hereinpurzeln: von oben rechts, wild drehend, landet mit ein paar Hüpfern, dann gehts los mit Tippen
+function tumbleCursor(item) {
+  const { cursor, hand } = item;
+  if (reduceMotion) {
+    cursor.classList.add("is-tapping");
+    return;
+  }
+  cursor.classList.remove("is-tapping");
+  gsap.killTweensOf(hand);
+  gsap
+    .timeline({ onComplete: () => cursor.classList.add("is-tapping") })
+    .set(hand, { autoAlpha: 1 })
+    .fromTo(hand, { x: () => window.innerWidth * 0.35, y: () => -window.innerHeight * 0.9 }, { x: 0, y: 0, duration: 0.9, ease: "bounce.out" }, 0)
+    .fromTo(hand, { rotation: 900, scale: 2.4 }, { rotation: 0, scale: 1, duration: 0.75, ease: "power3.out" }, 0);
+}
+// Zurück nach oben gescrollt: wieder verstecken, damit er beim nächsten Mal nochmals purzelt
+function hideCursor(item) {
+  gsap.killTweensOf(item.hand);
+  item.cursor.classList.remove("is-tapping");
+  gsap.set(item.hand, { autoAlpha: reduceMotion ? 1 : 0 });
+}
+clickCursors.forEach(hideCursor);
 
 /* ---------- Vorhang vor Featured ----------
    Zwei pinke Vorhänge, oben festgemacht. Beim Scrollen geht zuerst unten in der Mitte
@@ -718,6 +808,20 @@ if (hasGsap && !reduceMotion) {
       }
       tl.to({}, { duration: HOLD });
 
+      // Klick-Cursor purzelt herein, sobald der Vorhang fast ganz offen ist
+      clickCursors
+        .filter((item) => section.contains(item.card))
+        .forEach((item) =>
+          ScrollTrigger.create({
+            trigger: sticky.spacer,
+            // kurz bevor die erste Folge einrastet (nicht genau dort, sonst verschwindet er beim Einrasten wieder)
+            start: () => `top ${(0.15 - wait) * STEP * 100}%`,
+            onEnter: () => tumbleCursor(item),
+            onLeaveBack: () => hideCursor(item),
+            invalidateOnRefresh: true,
+          })
+        );
+
       // Klick auf eine Folge: zu ihr scrollen
       const navClicks = navs.map((nav, i) => {
         const onClick = () => {
@@ -758,6 +862,16 @@ if (hasGsap && !reduceMotion) {
         },
       });
     });
+    // Klick-Cursor purzelt herein, wenn die Folge gut sichtbar ist
+    clickCursors.forEach((item) =>
+      ScrollTrigger.create({
+        trigger: item.card,
+        start: "top 60%",
+        onEnter: () => tumbleCursor(item),
+        onLeaveBack: () => hideCursor(item),
+        refreshPriority: order(item.card),
+      })
+    );
   });
 
   // Vorhang: beginnt CURTAIN.early Bildschirmhöhen vor dem Anhalten aufzugehen

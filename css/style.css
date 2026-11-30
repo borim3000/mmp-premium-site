@@ -1252,6 +1252,145 @@ html.no-swipe-back body {
 .chapter--featured .yt__title {
   display: none; /* Titel steht schon unter dem Video */
 }
+
+/* ISE MAA: kein pinker Play-Knopf (er verdeckte das Logo). Stattdessen tippt ein
+   Pixel-Mauszeiger unten rechts aufs Bild (aufgebaut in script.js, "Klick-Cursor").
+   Über dem Bild wird auch der echte Mauszeiger zur Pixel-Hand. */
+.chapter--featured .yt__play {
+  display: none;
+}
+.chapter--featured .yt {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 21' width='36' height='42' shape-rendering='crispEdges'%3E%3Crect x='6' y='0' width='2' height='1' fill='%23111'/%3E%3Crect x='5' y='1' width='1' height='1' fill='%23111'/%3E%3Crect x='8' y='1' width='1' height='1' fill='%23111'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%23111'/%3E%3Crect x='8' y='2' width='1' height='1' fill='%23111'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%23111'/%3E%3Crect x='8' y='3' width='1' height='1' fill='%23111'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%23111'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%23111'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23111'/%3E%3Crect x='8' y='5' width='3' height='1' fill='%23111'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%23111'/%3E%3Crect x='8' y='6' width='1' height='1' fill='%23111'/%3E%3Crect x='11' y='6' width='3' height='1' fill='%23111'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23111'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%23111'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23111'/%3E%3Crect x='14' y='7' width='2' height='1' fill='%23111'/%3E%3Crect x='1' y='8' width='3' height='1' fill='%23111'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%23111'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%23111'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23111'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%23111'/%3E%3Crect x='16' y='8' width='1' height='1' fill='%23111'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%23111'/%3E%3Crect x='4' y='9' width='2' height='1' fill='%23111'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%23111'/%3E%3Crect x='17' y='9' width='1' height='1' fill='%23111'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%23111'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%23111'/%3E%3Crect x='17' y='10' width='1' height='1' fill='%23111'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%23111'/%3E%3Crect x='5' y='11' width='1' height='1' fill='%23111'/%3E%3Crect x='17' y='11' width='1' height='1' fill='%23111'/%3E%3Crect x='3' y='12' width='1' height='1' fill='%23111'/%3E%3Crect x='17' y='12' width='1' height='1' fill='%23111'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%23111'/%3E%3Crect x='17' y='13' width='1' height='1' fill='%23111'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%23111'/%3E%3Crect x='16' y='14' width='1' height='1' fill='%23111'/%3E%3Crect x='4' y='15' width='1' height='1' fill='%23111'/%3E%3Crect x='16' y='15' width='1' height='1' fill='%23111'/%3E%3Crect x='5' y='16' width='1' height='1' fill='%23111'/%3E%3Crect x='15' y='16' width='1' height='1' fill='%23111'/%3E%3Crect x='5' y='17' width='1' height='1' fill='%23111'/%3E%3Crect x='15' y='17' width='1' height='1' fill='%23111'/%3E%3Crect x='6' y='18' width='1' height='1' fill='%23111'/%3E%3Crect x='14' y='18' width='1' height='1' fill='%23111'/%3E%3Crect x='6' y='19' width='1' height='1' fill='%23111'/%3E%3Crect x='14' y='19' width='1' height='1' fill='%23111'/%3E%3Crect x='6' y='20' width='9' height='1' fill='%23111'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23fff'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%23fff'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%23fff'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%23fff'/%3E%3Crect x='9' y='8' width='1' height='1' fill='%23fff'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='9' width='7' height='1' fill='%23fff'/%3E%3Crect x='15' y='9' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='10' width='10' height='1' fill='%23fff'/%3E%3Crect x='6' y='11' width='10' height='1' fill='%23fff'/%3E%3Crect x='4' y='12' width='12' height='1' fill='%23fff'/%3E%3Crect x='5' y='13' width='11' height='1' fill='%23fff'/%3E%3Crect x='5' y='14' width='10' height='1' fill='%23fff'/%3E%3Crect x='6' y='15' width='9' height='1' fill='%23fff'/%3E%3Crect x='6' y='16' width='8' height='1' fill='%23fff'/%3E%3Crect x='7' y='17' width='7' height='1' fill='%23fff'/%3E%3Crect x='7' y='18' width='6' height='1' fill='%23fff'/%3E%3Crect x='7' y='1' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='10' y='6' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='10' y='8' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='15' y='8' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='16' y='9' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='16' y='10' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='3' y='11' width='2' height='1' fill='%23cfcfcf'/%3E%3Crect x='16' y='11' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='16' y='12' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='16' y='13' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='15' y='14' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='5' y='15' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='15' y='15' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='14' y='16' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='6' y='17' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='14' y='17' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='13' y='18' width='1' height='1' fill='%23cfcfcf'/%3E%3Crect x='7' y='19' width='7' height='1' fill='%23cfcfcf'/%3E%3C/svg%3E") 13 1, pointer;
+}
+/* Fläche genau über dem Vorschaubild (.episode hat 12px Innenabstand, Bild ist 16:9) */
+.click-cursor {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.click-cursor__hand {
+  position: absolute;
+  left: 84%;
+  top: 70%;
+  width: clamp(64px, 15%, 150px);
+  pointer-events: auto; /* draufklicken spielt das Video ab */
+  cursor: pointer;
+}
+.click-cursor__tap {
+  position: relative;
+  display: block;
+  transform-origin: 36% 2%; /* Fingerspitze */
+}
+.click-cursor__tap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.45));
+}
+/* Tippen in Endlosschlaufe: hin, doppelt klicken, zappeln, kurz Pause, nochmals */
+.click-cursor.is-tapping .click-cursor__tap {
+  animation: cursor-tap 1.5s ease-in-out infinite;
+}
+.episode:hover .click-cursor.is-tapping .click-cursor__tap {
+  animation-duration: 0.75s; /* Maus in der Nähe: wird ungeduldig */
+}
+@keyframes cursor-tap {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  12%,
+  24%,
+  36% {
+    transform: translate(-16%, -12%) rotate(-8deg) scale(1);
+  }
+  18%,
+  30% {
+    transform: translate(-16%, -12%) rotate(-8deg) scale(0.8);
+  }
+  48% {
+    transform: translate(6%, 4%) rotate(8deg);
+  }
+  56% {
+    transform: translate(-5%, 2%) rotate(-7deg);
+  }
+  64% {
+    transform: translate(3%, -2%) rotate(5deg);
+  }
+  72% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+/* Klick-Striche an der Fingerspitze, bei jedem Drücken */
+.click-cursor__burst {
+  position: absolute;
+  left: 36%;
+  top: 2%;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+.click-cursor.is-tapping .click-cursor__burst {
+  animation: cursor-burst 1.5s linear infinite;
+}
+.episode:hover .click-cursor.is-tapping .click-cursor__burst {
+  animation-duration: 0.75s;
+}
+.click-cursor__burst i {
+  position: absolute;
+  left: -3px;
+  bottom: 0;
+  width: 6px;
+  height: 18px;
+  background: #ffe600;
+  box-shadow: 0 0 0 2px #111;
+  transform-origin: 50% 100%;
+}
+.click-cursor__burst i:nth-child(1) {
+  transform: rotate(-90deg) translateY(-14px);
+}
+.click-cursor__burst i:nth-child(2) {
+  transform: rotate(-45deg) translateY(-14px);
+}
+.click-cursor__burst i:nth-child(3) {
+  transform: rotate(0deg) translateY(-14px);
+}
+@keyframes cursor-burst {
+  0%,
+  17%,
+  23%,
+  29%,
+  35%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  18%,
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  21%,
+  33% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+/* Läuft das Video oder liegt die Karte hinten im Stapel: Zeiger weg */
+.episode.is-playing .click-cursor {
+  display: none;
+}
+.episodes__stack.is-stacked .episode:not(.is-front) .click-cursor {
+  opacity: 0;
+}
+.episodes__stack.is-stacked .episode:not(.is-front) .click-cursor__hand {
+  pointer-events: none;
+}
 /* Abdunkeln der Karten hinten im Stapel, gesteuert über --dim (script.js) */
 .episode::after {
   content: "";
@@ -3343,7 +3482,9 @@ h2,
     animation-duration: 0.01ms !important;
   }
   .book__band,
-  .post__sticker.is-in {
+  .post__sticker.is-in,
+  .click-cursor.is-tapping .click-cursor__tap,
+  .click-cursor.is-tapping .click-cursor__burst {
     animation: none;
   }
   .outro__line {
