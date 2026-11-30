@@ -188,7 +188,7 @@ const ACHIEVEMENTS = {
   spatzi: {
     name: "Krümelmonster",
     done: "Hinter den Cookies den Spatzi Clicker gefunden.",
-    hint: "Manchmal lohnt es sich, «Mehr erfahren» zu klicken.",
+    hint: "Schau mal, was hinter den Cookies steckt.",
   }, // wird in seiten/spatzi.html freigeschaltet
   spatzimillion: {
     name: "Spatzen-Millionär",
@@ -381,10 +381,17 @@ updateCounter();
    erlaubt dem Browser auch gleich, Ton abzuspielen (ohne Klick blockieren Browser Ton).
    Kommt nur einmal (gespeichert unter "mmp_welcome"), auf jeder Seite mit shared.js,
    ausser die Seite hat <body data-no-welcome> (z. B. Datenschutz).
+   Nochmals öffnen: «Cookies» im Footer (data-welcome-open), dort ist auch der Weg zum Spatzi Clicker.
    Escape schliesst absichtlich nicht: es braucht einen Klick. */
 const WELCOME_KEY = "mmp_welcome";
+const COOKIE =
+  '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+  '<path class="cookie" d="M12 2.5a9.5 9.5 0 1 0 9.4 10.9 3 3 0 0 1-3.6-3.3 3 3 0 0 1-3.5-3.6A3 3 0 0 1 12 2.5z"/>' +
+  '<circle cx="8" cy="9" r="1.3"/><circle cx="9.5" cy="15" r="1.3"/><circle cx="15" cy="15.5" r="1.3"/><circle cx="12.5" cy="11.5" r="1"/></svg>';
 
-function showWelcome() {
+// manual: über «Cookies» im Footer geöffnet. Dann bleibt die bisherige Ton-Wahl, wenn man nicht wählt.
+function showWelcome({ manual = false } = {}) {
+  if (document.querySelector("dialog.welcome")) return;
   const dialog = document.createElement("dialog");
   dialog.className = "welcome";
   dialog.setAttribute("aria-labelledby", "welcome-title");
@@ -406,10 +413,7 @@ function showWelcome() {
       <button class="btn btn--secondary" type="button" data-welcome="off">Ohne Ton</button>
     </div>
     <p class="welcome__cookie">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path class="cookie" d="M12 2.5a9.5 9.5 0 1 0 9.4 10.9 3 3 0 0 1-3.6-3.3 3 3 0 0 1-3.5-3.6A3 3 0 0 1 12 2.5z"/>
-        <circle cx="8" cy="9" r="1.3"/><circle cx="9.5" cy="15" r="1.3"/><circle cx="15" cy="15.5" r="1.3"/><circle cx="12.5" cy="11.5" r="1"/>
-      </svg>
+      ${COOKIE}
       <span>
         Wir sammeln keine Cookies: kein Tracking, keine Werbung.
         <a href="${asset("seiten/spatzi.html")}" data-welcome-more>Mehr erfahren</a>
@@ -429,12 +433,12 @@ function showWelcome() {
       playPeepOnce(); // hört man nur mit Ton
     })
   );
-  dialog.querySelector("[data-welcome-more]").addEventListener("click", () => done(true));
+  dialog.querySelector("[data-welcome-more]").addEventListener("click", () => done(manual ? soundOn : true));
   dialog.addEventListener("cancel", (event) => event.preventDefault()); // kein Schliessen mit Escape
   // Browser lassen beim zweiten Escape trotzdem schliessen: dann wie "Mit Ton", ohne Piepsen
   dialog.addEventListener("close", () => {
     if (!dialog.isConnected) return;
-    done(true);
+    done(manual ? soundOn : true);
     dialog.remove();
   });
   dialog.showModal();
@@ -444,3 +448,9 @@ function showWelcome() {
 if (store.get(WELCOME_KEY) !== "1" && !document.body.hasAttribute("data-no-welcome")) {
   showWelcome();
 }
+
+// «Cookies» im Footer: Pop-up nochmals zeigen (mit Cookie-Symbol davor)
+document.querySelectorAll("[data-welcome-open]").forEach((button) => {
+  button.insertAdjacentHTML("afterbegin", COOKIE);
+  button.addEventListener("click", () => showWelcome({ manual: true }));
+});
