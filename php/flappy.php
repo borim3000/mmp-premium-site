@@ -79,7 +79,7 @@ $pdo = new PDO(
     ]
 );
 
-// Tabelle anlegen, falls es sie noch nicht gibt (gleich wie php/flappy.sql)
+// Tabelle anlegen, falls es sie noch nicht gibt
 $pdo->exec(
     "CREATE TABLE IF NOT EXISTS `$table` (
         `visitor` CHAR(64) NOT NULL,

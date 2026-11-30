@@ -7,7 +7,7 @@
 
    Nutzt die gleiche config.php wie das Labubuech (db_host, db_name, db_user, db_pass, salt).
    Tabellenname: 'table_daumen' in config.php, sonst "daumen".
-   Die Tabelle wird beim ersten Aufruf automatisch angelegt (gleich wie php/daumen.sql).
+   Die Tabelle wird beim ersten Aufruf automatisch angelegt.
    Testen: php/daumen.php im Browser öffnen -> {"count":0,"pressed":false}
    Läuft mit PHP 7.3 oder neuer.
    ========================================================= */
@@ -62,7 +62,7 @@ $pdo = new PDO(
     ]
 );
 
-// Tabelle anlegen, falls es sie noch nicht gibt (dann braucht es php/daumen.sql nicht)
+// Tabelle anlegen, falls es sie noch nicht gibt
 $pdo->exec(
     "CREATE TABLE IF NOT EXISTS `$table` (
         `visitor` CHAR(64) NOT NULL,

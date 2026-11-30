@@ -28,7 +28,7 @@ _Zwei bis drei Sätze: Was ist die Seite, für wen ist sie, was erlebt man beim 
 | Finale: Multimedia Award 2026 | Nominiert mit Cuschinar Difficil, Film, Video & Animation; 17.12.2026, THE HALL Dübendorf | Gepinnt: Umschlag öffnet sich, Karte kommt heraus; Countdown; Knopf «Drück eus de Duume» mit Zähler (php/daumen.php) |
 | Stay tuned                 | Ausblick                                                                       | Satz fährt beim Scrollen durchs Bild                                                                            |
 | Labubuech                  | Gästebuch als Buch-Pop-up: mit Pfeilen blättern, 2 Minuten pro Tag schreiben   | Lesezeichen öffnet das Buch, Seiten klappen beim Blättern um                                                    |
-| Flappy Spatz (flappy.html) | Minigame mit unserem Spatz, eigene Seite                                       | Canvas-Spiel: pinke Säulen, Berge ziehen als Parallaxe vorbei, lokaler Rekord, Bestenliste (Top 10) mit Datenbank |
+| Flappy Spatz (seiten/flappy.html) | Minigame mit unserem Spatz, eigene Seite                                | Canvas-Spiel: pinke Säulen, Berge ziehen als Parallaxe vorbei, lokaler Rekord, Bestenliste (Top 10) mit Datenbank |
 
 ## Technologien
 
@@ -39,38 +39,47 @@ _Zwei bis drei Sätze: Was ist die Seite, für wen ist sie, was erlebt man beim 
 | YouTube-Einbettung (youtube-nocookie)                        | Featured, Berlin, Awards und Digezz                           |
 | Instagram-Einbettung (embed.js)                              | Bereit für weitere Beiträge, im Moment nicht im Einsatz       |
 | [canvas-confetti](https://github.com/catdad/canvas-confetti) | Konfetti auf der Gewinnseite                                  |
-| Canvas 2D und Web Audio API                                  | Spiel Flappy Spatz (flappy.js), Ton für Punkte                |
+| Canvas 2D und Web Audio API                                  | Spiel Flappy Spatz (js/flappy.js), Ton für Punkte             |
 | localStorage                                                 | Achievements und Flappy-Spatz-Rekord (nur im eigenen Browser) |
 | PHP (PDO) und MySQL                                          | Labubuech: Einträge laden und speichern, Regeln prüfen        |
 
 ## Ordnerstruktur
 
 ```
-index.html      Portfolio
-legacy.html     Altes Gewinnspiel (Easter Egg)
-win.html        Gewinnseite (Easter Egg)
-flappy.html     Minigame Flappy Spatz (Easter Egg)
-style.css       Gestaltung
-script.js       Scrollytelling und Easter Eggs des Portfolios
-shared.js       Achievements, Meldungen und Hilfen für alle Seiten
-flappy.js       Spiel Flappy Spatz
-img/            Bilder
-video/          Videos und Poster-Bilder
-sound/          Sounds
-php/            Labubuech: labubuech.php, config.example.php, labubuech.sql
-                Daumen-Zähler (Finale): daumen.php, daumen.sql
-                Flappy-Bestenliste: flappy.php
+index.html            Portfolio (Startseite, bleibt im Hauptordner)
+.htaccess             leitet alte Adressen (z. B. /flappy.html) auf seiten/ weiter
+seiten/
+  flappy.html         Minigame Flappy Spatz (Easter Egg)
+  legacy.html         Altes Gewinnspiel (Easter Egg)
+  win.html            Gewinnseite (Easter Egg)
+css/
+  style.css           Gestaltung aller Seiten (legacy.html und win.html haben ihr CSS eingebaut)
+js/
+  shared.js           Achievements, Meldungen und Hilfen für alle Seiten, dazu asset() für Pfade
+  script.js           Scrollytelling und Easter Eggs des Portfolios
+  flappy.js           Spiel Flappy Spatz mit Bestenliste
+img/                  Bilder (img/berlin/, img/rotterdam/ für die Galerien)
+video/                Videos und Poster-Bilder (video/berlin/, video/rotterdam/, video/awards/)
+sound/                Sounds
+php/
+  config.example.php  Vorlage für config.php (Zugangsdaten, nicht im Repo)
+  labubuech.php       Labubuech, Tabelle: labubuech.sql
+  daumen.php          Daumen-Zähler im Finale (legt seine Tabelle selbst an)
+  flappy.php          Flappy-Bestenliste (legt ihre Tabelle selbst an)
 ```
+
+Pfade in JavaScript immer mit `asset("img/…")` schreiben (aus `js/shared.js`). So stimmen sie auf der Startseite und in `seiten/` gleich.
 
 ## Lokal starten
 
-_Beschreiben, wie man die Seite öffnet, z. B. mit der VS-Code-Erweiterung «Live Server» oder `php -S localhost:8000`._
+- Ohne Datenbank: Ordner in VS Code öffnen, `index.html` mit der Erweiterung «Live Server» starten. Labubuech, Daumen-Zahl und Bestenliste zeigen dann «nicht erreichbar», alles andere läuft.
+- Mit PHP: im Hauptordner `php -S localhost:8000` und `http://localhost:8000` öffnen. Für Labubuech und Co. braucht es zusätzlich eine MySQL-Datenbank und `php/config.php`.
 
 ## Labubuech (PHP und Datenbank)
 
 Das Labubuech braucht einen Server mit PHP und MySQL. Auf GitHub Pages oder mit Live Server zeigt das Buch «Gerade nicht erreichbar».
 
-1. Tabelle anlegen: `php/labubuech.sql` (in phpMyAdmin unter «SQL» einfügen), falls sie noch nicht existiert.
+1. Tabelle anlegen: Inhalt von `php/labubuech.sql` in phpMyAdmin unter «SQL» einfügen (gibt es die Tabelle schon, passiert nichts).
 2. `php/config.example.php` kopieren, die Kopie `php/config.php` nennen und Zugangsdaten, Tabellenname und einen langen Zufallstext als `salt` eintragen. `config.php` steht in der `.gitignore` und kommt nicht ins Repo.
 3. Alle Dateien auf den Server laden, auch `php/config.php`.
 
@@ -86,8 +95,7 @@ Einen Eintrag ausblenden: in phpMyAdmin bei diesem Eintrag `hidden` auf `1` setz
 
 Nutzt die gleiche `php/config.php` und das gleiche Besucher-Cookie wie das Labubuech.
 
-1. Tabelle anlegen: `php/daumen.sql` in phpMyAdmin unter «SQL» einfügen.
-2. Fertig. Heisst die Tabelle anders, in `config.php` zusätzlich `'table_daumen' => 'name'` eintragen.
+Die Tabelle `daumen` legt `php/daumen.php` beim ersten Aufruf selbst an. Soll sie anders heissen, in `config.php` zusätzlich `'table_daumen' => 'name'` eintragen.
 
 Jeder Browser zählt einmal. Ohne PHP (z. B. mit Live Server) funktioniert der Knopf trotzdem, nur ohne Zahl.
 
@@ -116,11 +124,11 @@ Ein Klick auf den Zähler oben rechts (Stern) öffnet die Übersicht aller Achie
 | Inside Joke    | Bildunterschriften         | Gepunktet unterstrichenes Wort antippen oder darüberfahren               | Insider      |
 | Ganz unten     | Ende der Seite             | Bis zum Footer scrollen                                                  | Ganz unten   |
 | Legacy         | Footer                     | Dreimal auf den Schriftzug «MMP PREMIUM» klicken, öffnet einen neuen Tab | Legacy       |
-| Jackpot        | legacy.html                | «Gewinnspiel hier drücken», Gewinnchance 1 %                             | Jackpot      |
-| Buttadawg      | legacy.html                | Bild rechts: darüberfahren und anklicken                                 | –            |
+| Jackpot        | seiten/legacy.html         | «Gewinnspiel hier drücken», Gewinnchance 1 %                             | Jackpot      |
+| Buttadawg      | seiten/legacy.html         | Bild rechts: darüberfahren und anklicken                                 | –            |
 | Labubuech      | Hero links und am Ende     | Am pinken Lesezeichen ziehen (Klick auf den Deckel lässt es wackeln)     | –            |
 | Flappy Spatz   | Pinker Spatz bei Rotterdam | Innerhalb von 1,5 Sekunden fünfmal anklicken, führt zum Spiel            | Flappy Spatz |
-| Vielflieger    | flappy.html                | 10 Punkte schaffen                                                       | Vielflieger  |
+| Vielflieger    | seiten/flappy.html         | 10 Punkte schaffen                                                       | Vielflieger  |
 | Daumen        | Finale (Award 2026)        | Knopf «Drück eus de Duume» drücken                                       | Daumen gedrückt |
 | _weitere_      |                            |                                                                          |              |
 

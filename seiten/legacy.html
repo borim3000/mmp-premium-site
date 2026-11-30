@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MMP PREMIUM</title>
-    <link rel="icon" href="img/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="img/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link rel="icon" href="../img/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../img/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -252,8 +252,8 @@
       <h1 class="flashy-title">MMP PREMIUM</h1>
       <video
         class="ismu"
-        src="video/big-ismus.mp4"
-        poster="video/big-ismus-poster.jpg"
+        src="../video/big-ismus.mp4"
+        poster="../video/big-ismus-poster.jpg"
         autoplay
         loop
         muted
@@ -266,7 +266,7 @@
 
     <!-- Side clickable picture -->
     <div class="side-pic" id="sidePic">
-      <img src="img/buttadawg-still.png" alt="click me" />
+      <img src="../img/buttadawg-still.png" alt="click me" />
     </div>
 
     <!-- Button at the bottom -->
@@ -386,8 +386,8 @@
       const sidePic = document.getElementById("sidePic");
       const sidePicImg = sidePic.querySelector("img");
 
-      const staticSrc = "img/buttadawg-still.png"; // static preview frame
-      const animSrc = "img/buttadawg.gif";
+      const staticSrc = "../img/buttadawg-still.png"; // static preview frame
+      const animSrc = "../img/buttadawg.gif";
 
       sidePicImg.src = staticSrc;
 
@@ -400,7 +400,7 @@
       });
 
       sidePic.addEventListener("click", () => {
-        new Audio("sound/buttadawg.mp3").play();
+        new Audio("../sound/buttadawg.mp3").play();
       });
     </script>
   </body>

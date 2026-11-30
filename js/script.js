@@ -1030,13 +1030,13 @@ if (countdown) {
 }
 
 /* ---------- Finale: Daumen drücken ----------
-   Zählt pro Browser einmal (php/daumen.php, Tabelle siehe php/daumen.sql).
+   Zählt pro Browser einmal (php/daumen.php, die Tabelle legt die PHP-Datei selbst an).
    Ohne PHP (z. B. lokal) funktioniert der Knopf trotzdem, nur ohne Zahl.
    Schaltet das Achievement "Daumen gedrückt" frei. */
 
 const daumen = document.querySelector("[data-daumen]");
 if (daumen) {
-  const API = "php/daumen.php";
+  const API = asset("php/daumen.php");
   const btn = daumen.querySelector("[data-daumen-btn]");
   const label = daumen.querySelector("[data-daumen-label]");
   const countText = daumen.querySelector("[data-daumen-count]");
@@ -1119,7 +1119,7 @@ if (daumen) {
 
 /* ---------- Easter Egg: Faahhhh-Button ---------- */
 
-const faah = new Audio("sound/faahhhh.mp3"); // Dateiname an euren Sound anpassen
+const faah = new Audio(asset("sound/faahhhh.mp3")); // Dateiname an euren Sound anpassen
 document.querySelector("[data-faah]").addEventListener("click", () => {
   faah.currentTime = 0;
   faah.play().catch(() => {});
@@ -1137,7 +1137,7 @@ document.querySelector("[data-faah]").addEventListener("click", () => {
 
 // Piepen bei jedem Klick auf einen Vogel. Jedes Piepen ist etwas anders hoch.
 // Eigenen Sound verwenden: sound/peep.mp3 ersetzen.
-const peep = new Audio("sound/peep.mp3");
+const peep = new Audio(asset("sound/peep.mp3"));
 peep.preload = "auto";
 function playPeep() {
   const sound = peep.cloneNode(); // schnelle Klicks dürfen sich überlagern
@@ -1284,8 +1284,8 @@ legacyTrigger.addEventListener("click", () => {
   unlock("legacy");
   // In einem neuen Tab öffnen (direkt im Klick, sonst blockt der Browser das Pop-up).
   // Ist das Pop-up trotzdem blockiert, im gleichen Tab weiter.
-  const tab = window.open("legacy.html", "_blank");
-  if (!tab) window.location.href = "legacy.html";
+  const tab = window.open(asset("seiten/legacy.html"), "_blank");
+  if (!tab) window.location.href = asset("seiten/legacy.html");
 });
 
 /* ---------- Achievement: bis ganz unten gescrollt ---------- */
@@ -1317,7 +1317,7 @@ new IntersectionObserver((entries) => {
    Ohne PHP (z. B. GitHub Pages oder Live Server) zeigt das Buch "gerade nicht erreichbar".
    ========================================================= */
 
-const BOOK_API = "php/labubuech.php";
+const BOOK_API = asset("php/labubuech.php");
 const BOOK_SECONDS = 120;
 
 const bookDialog = document.querySelector("[data-book-dialog]");
@@ -1486,7 +1486,7 @@ function buildPages() {
   // Einleitung: Titel, kurzer Satz, drei Regeln, Hinweis auf die Schreibseite
   const intro = makePage("intro");
   intro.innerHTML = `
-    <img class="book-intro__bird" src="img/vogel.png" alt="" width="140" height="170" />
+    <img class="book-intro__bird" src="${asset("img/vogel.png")}" alt="" width="140" height="170" />
     <p class="book-intro__kicker">Gästebuch</p>
     <h3>Labubuech</h3>
     <p class="book-intro__lead">Schreib uns etwas Liebes, Lustiges oder Spatziges.</p>
@@ -1505,7 +1505,7 @@ function buildPages() {
   // Doppelseite: Einleitung muss links liegen. Bei ungerader Anzahl Einträge vorne eine leere Seite.
   if (twoPages.matches && list.length % 2 === 1) {
     const blank = makePage("blank");
-    blank.innerHTML = `<img src="img/vogel.png" alt="" width="90" height="110" />`;
+    blank.innerHTML = `<img src="${asset("img/vogel.png")}" alt="" width="90" height="110" />`;
     list.unshift(blank);
   }
   list.push(intro, buildWritePage());

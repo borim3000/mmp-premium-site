@@ -1,8 +1,13 @@
 /* =========================================================
-   MMP Premium – Gemeinsam für alle Seiten (index.html und flappy.html)
+   MMP Premium – Gemeinsam für alle Seiten (index.html und seiten/flappy.html)
    Achievements mit Zähler und Übersicht, Meldungen, kleine Hilfen.
-   Wird vor dem seiteneigenen Skript geladen (script.js oder flappy.js).
+   Wird vor dem seiteneigenen Skript geladen (js/script.js oder js/flappy.js).
    ========================================================= */
+
+// Pfad zum Hauptordner der Website, egal ob die Seite selbst im Hauptordner liegt (index.html)
+// oder im Ordner seiten/ (flappy.html). Bilder, Töne und PHP immer damit holen: asset("sound/peep.mp3")
+const ROOT = new URL("../", document.currentScript.src).href;
+const asset = (path) => ROOT + path;
 
 // Fortschrittsbalken über transform statt width: der Browser muss dafür nichts neu anordnen
 function setBar(el, progress) {
@@ -63,12 +68,12 @@ const ACHIEVEMENTS = {
     name: "Jackpot",
     done: "Mit einem Prozent Chance gewonnen.",
     hint: "Dafür braucht es Glück. Viel Glück.",
-  }, // wird in win.html freigeschaltet
+  }, // wird in seiten/win.html freigeschaltet
   flappy: {
     name: "Flappy Spatz",
     done: "Den pinken Spatz gefunden und abgehoben.",
     hint: "Nicht jeder Spatz ist aus Gold.",
-  }, // wird in flappy.html freigeschaltet
+  }, // wird in seiten/flappy.html freigeschaltet
   flappy10: {
     name: "Vielflieger",
     done: "10 Punkte in Flappy Spatz geschafft.",
@@ -108,7 +113,7 @@ function unlock(key) {
 }
 
 // Ton beim Finden
-const achievementSound = new Audio("sound/achievement.mp3");
+const achievementSound = new Audio(asset("sound/achievement.mp3"));
 achievementSound.preload = "auto";
 function playAchievementSound() {
   const sound = achievementSound.cloneNode(); // mehrere kurz nacheinander dürfen sich überlagern

@@ -46,9 +46,9 @@ function loadImage(src) {
   img.src = src;
   return img;
 }
-const birdFly = loadImage("img/vogel-fliegt.png");
-const birdCrash = loadImage("img/vogel-chillt.png");
-const mountains = loadImage("img/berge_clean_v2.jpg");
+const birdFly = loadImage(asset("img/vogel-fliegt.png"));
+const birdCrash = loadImage(asset("img/vogel-chillt.png"));
+const mountains = loadImage(asset("img/berge_clean_v2.jpg"));
 
 // Berge vorbereiten: einmal normal, einmal gespiegelt nebeneinander, so läuft der Hintergrund endlos
 let background = null;
@@ -66,8 +66,8 @@ mountains.addEventListener("load", () => {
   bg.restore();
 });
 
-const peep = new Audio("sound/peep.mp3");
-const faah = new Audio("sound/faahhhh.mp3");
+const peep = new Audio(asset("sound/peep.mp3"));
+const faah = new Audio(asset("sound/faahhhh.mp3"));
 function playSound(audio, { volume = 1, rate = 1 } = {}) {
   const sound = audio.cloneNode();
   sound.volume = volume;
@@ -475,7 +475,7 @@ document.addEventListener("visibilitychange", () => {
    Ohne PHP (z. B. Live Server) läuft das Spiel normal, die Liste zeigt nur einen Hinweis. */
 
 const leaderboard = (() => {
-  const API = "php/flappy.php";
+  const API = asset("php/flappy.php");
   const NAME_KEY = "mmp_flappy_name";
   const list = document.querySelector("[data-board-list]");
   const note = document.querySelector("[data-board-note]");
