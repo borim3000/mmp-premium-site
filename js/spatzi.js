@@ -43,7 +43,7 @@ const OFFLINE_MAX = 8; // Stunden, die nachgezählt werden
 const SAVE_KEY = "mmp_spatzi";
 const MILLION = 1e6;
 const BOOST = {
-  times: 5, // so viel mal mehr Spatzen
+  times: 10, // so viel mal mehr Spatzen
   seconds: 30, // so lange dauert der Regenbogen-Rausch
   every: [60, 180], // Sekunden bis zum nächsten Wurm (zufällig dazwischen, nur wenn die Seite offen ist)
   stays: 13, // so lange kann man ihn anklicken
@@ -245,6 +245,7 @@ const miniBird = document.querySelector("[data-spatzi-mini-bird]");
 const miniCount = document.querySelector("[data-spatzi-mini-count]");
 const miniSps = document.querySelector("[data-spatzi-mini-sps]");
 miniBird.addEventListener("click", (event) => hit(miniBird, event));
+miniSps.parentElement.dataset.boost = `×${BOOST.times}`; // "· ×10" während dem Regenbogen-Rausch (CSS)
 // zeigen, sobald der grosse Zähler nicht mehr zu sehen ist (nur schmale Bildschirme, siehe CSS)
 new IntersectionObserver(([entry]) => {
   mini.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0;
@@ -358,27 +359,94 @@ gameResetBox.querySelector("[data-spatzi-reset-yes]").addEventListener("click", 
 const rainbow = document.querySelector("[data-spatzi-rainbow]");
 const boostBox = document.querySelector("[data-spatzi-boost]");
 const boostTime = document.querySelector("[data-spatzi-boost-time]");
-const RAINBOW = ["#ff3b3b", "#ff8a00", "#ffd400", "#2bd96b", "#00b3ff", "#7a5cff", "#ff007b"];
+document.querySelector("[data-spatzi-boost-times]").textContent = `×${BOOST.times}`;
 const randomWait = () => BOOST.every[0] + Math.random() * (BOOST.every[1] - BOOST.every[0]);
 let nextWorm = new URLSearchParams(location.search).has("regenbogen") ? 2 : randomWait();
 let worm = null;
 let boostTimer = 0;
 
-// Pixel-Wurm: 7 farbige Glieder mit schwarzem Rand, dazu ein Kopf mit Auge.
-// Jedes Glied wackelt etwas später als das vorherige, so sieht es nach Kriechen aus.
+/* Der Wurm: ein durchsichtiger, gezuckerter Regenbogen-Gummiwurm aus einem Stück.
+   SPINE ist seine Mittellinie (dicker Kopf links, dünner Schwanz rechts, der sich hochringelt).
+   Jedes Bild wird sie leicht gewellt, und drawWorm() rechnet daraus Umriss, Rillen,
+   Glanz und Zuckerkörner neu. So biegt sich der ganze Körper wie Gummi. */
+const SPINE = [[38, 112], [78, 88], [124, 78], [170, 94], [212, 116], [256, 120], [290, 100], [306, 70], [306, 40]];
+const GUMMI = ["#ff5baa", "#ff9a4d", "#ffe14d", "#5ee89a", "#4dd6ff", "#9b7bff", "#ff5baa"];
+const RINGS = 12;
+// Zuckerkörner: [Stelle entlang dem Wurm 0–1, quer dazu -0.4–0.4, Drehung]
+const SUGAR = Array.from({ length: 44 }, () => [0.03 + Math.random() * 0.9, (Math.random() - 0.5) * 0.8, Math.random() * 90]);
+const stillMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
 function wormSvg() {
-  let parts = "";
-  RAINBOW.forEach((color, i) => {
-    const x = 1 + i * 4;
-    parts += `<g class="worm__part" style="animation-delay:${-i * 0.12}s">
-      <rect x="${x - 1}" y="5" width="6" height="6" fill="#111"/><rect x="${x}" y="6" width="4" height="4" fill="${color}"/></g>`;
+  const stops = GUMMI.map((color, i) => `<stop offset="${(i / (GUMMI.length - 1)).toFixed(2)}" stop-color="${color}"/>`).join("");
+  return `<svg viewBox="0 0 340 160" aria-hidden="true">
+    <defs><linearGradient id="gummi-farben" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="0" spreadMethod="repeat">${stops}</linearGradient></defs>
+    <path class="gummi__body" fill="url(#gummi-farben)" fill-opacity="0.92"/>
+    <path class="gummi__frost" fill="#fff" opacity="0.16"/>
+    <g class="gummi__rings" fill="none" stroke="#fff" stroke-opacity="0.32" stroke-width="1.6" stroke-linecap="round">${"<path/>".repeat(RINGS)}</g>
+    <path class="gummi__shine-soft" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="7" stroke-linecap="round"/>
+    <path class="gummi__shine" fill="none" stroke="#fff" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/>
+    <g class="gummi__sugar" fill="#fff">${'<rect x="-1.6" y="-1.6" width="3.2" height="3.2" rx="0.6"/>'.repeat(SUGAR.length)}</g>
+  </svg>`;
+}
+
+// Mittellinie zum Zeitpunkt t (Sekunden), fein unterteilt (Catmull-Rom-Kurve durch die SPINE-Punkte)
+function wormLine(t) {
+  const p = SPINE.map(([x, y], i) => {
+    if (i === 0) return [x, y + Math.sin(t * 4) * 3];
+    if (i < 7) return [x, y + Math.sin(t * 4 - i * 0.8) * 8];
+    return [x + Math.sin(t * 3 - i) * 6, y + Math.sin(t * 4 - i * 0.8) * 3];
   });
-  const hx = 1 + RAINBOW.length * 4;
-  parts += `<g class="worm__part" style="animation-delay:${-RAINBOW.length * 0.12}s">
-    <rect x="${hx - 1}" y="3" width="8" height="8" fill="#111"/><rect x="${hx}" y="4" width="6" height="6" fill="#ff007b"/>
-    <rect x="${hx + 3}" y="5" width="2" height="2" fill="#fff"/><rect x="${hx + 4}" y="5" width="1" height="1" fill="#111"/>
-    <rect x="${hx + 1}" y="8" width="1" height="1" fill="#ff9ccb"/></g>`;
-  return `<svg viewBox="0 0 ${hx + 8} 13" shape-rendering="crispEdges" aria-hidden="true">${parts}</svg>`;
+  const line = [];
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c;
+    for (let s = 0; s < 10; s++) {
+      const u = s / 10, u2 = u * u, u3 = u2 * u;
+      line.push([0, 1].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u3)));
+    }
+  }
+  line.push(p[p.length - 1]);
+  return line;
+}
+
+function drawWorm(el, t) {
+  const c = wormLine(t);
+  const n = c.length - 1;
+  const width = (k) => { const f = k / n; return 40 - 20 * f - (f > 0.85 ? (f - 0.85) * 40 : 0); };
+  const normal = c.map((_, k) => {
+    const a = c[Math.max(0, k - 1)], b = c[Math.min(n, k + 1)];
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+    return [-dy / l, dx / l];
+  });
+  const at = (k, across) => [c[k][0] + normal[k][0] * width(k) * across, c[k][1] + normal[k][1] * width(k) * across];
+  const pt = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+  const L = c.map((_, k) => at(k, 0.5)); // die eine Seite
+  const R = c.map((_, k) => at(k, -0.5)); // die andere
+  const capHead = width(0) / 2, capTail = width(n) / 2;
+  const body = `M${L.map(pt).join(" L")} A${capTail} ${capTail} 0 0 0 ${pt(R[n])} L${[...R].reverse().map(pt).join(" L")} A${capHead} ${capHead} 0 0 0 ${pt(L[0])}Z`;
+  el.querySelector(".gummi__body").setAttribute("d", body);
+  el.querySelector(".gummi__frost").setAttribute("d", body);
+  // weiche Rillen quer über den Körper, leicht nach vorn gebogen
+  el.querySelectorAll(".gummi__rings path").forEach((ring, i) => {
+    const k = Math.round(6 + (i * (n - 12)) / RINGS);
+    const k2 = Math.min(n, k + 1);
+    const bend = [c[k][0] + (c[k2][0] - c[k][0]) * 2.4, c[k][1] + (c[k2][1] - c[k][1]) * 2.4];
+    ring.setAttribute("d", `M${pt(L[k])} Q${pt(bend)} ${pt(R[k])}`);
+  });
+  const along = (from, to, across) => `M${c.slice(from, to).map((_, i) => pt(at(i + from, across))).join(" L")}`;
+  el.querySelector(".gummi__shine-soft").setAttribute("d", along(3, n - 6, -0.22));
+  el.querySelector(".gummi__shine").setAttribute("d", along(6, n - 14, -0.3));
+  el.querySelectorAll(".gummi__sugar rect").forEach((grain, i) => {
+    const [where, across, turn] = SUGAR[i];
+    grain.setAttribute("transform", `translate(${pt(at(Math.round(where * n), across))}) rotate(${turn.toFixed(0)})`);
+  });
+  // Farben fliessen langsam durch den Körper
+  el.querySelector("#gummi-farben").setAttribute("gradientTransform", `translate(${((t * 45) % 200).toFixed(1)} 0)`);
+}
+
+function animateWorm(now) {
+  if (!worm) return;
+  drawWorm(worm, now / 1000);
+  requestAnimationFrame(animateWorm);
 }
 
 // zählt nur, während die Seite offen ist (tick läuft im Hintergrund nicht)
@@ -397,11 +465,13 @@ function showWorm() {
   // irgendwo im sichtbaren Bereich, nicht unter der Kopfzeile oder der Handy-Leiste
   const top = 90;
   const bottom = innerHeight - (innerWidth < 1000 ? 190 : 120);
-  worm.style.left = `${12 + Math.random() * Math.max(0, innerWidth - 170)}px`;
+  worm.style.left = `${12 + Math.random() * Math.max(0, innerWidth - 220)}px`;
   worm.style.top = `${top + Math.random() * Math.max(0, bottom - top)}px`;
   if (Math.random() < 0.5) worm.classList.add("is-flipped"); // kriecht mal nach links, mal nach rechts
   worm.addEventListener("click", catchWorm, { once: true });
   document.body.append(worm);
+  drawWorm(worm, 0);
+  if (!stillMotion.matches) requestAnimationFrame(animateWorm); // bei "weniger Bewegung" bleibt er still
   status.textContent = "Ein Regenbogenwurm ist aufgetaucht!";
   const own = worm;
   setTimeout(() => own === worm && own.classList.add("is-leaving"), (BOOST.stays - 3) * 1000); // blinkt: gleich weg
@@ -416,12 +486,31 @@ function removeWorm() {
 
 function catchWorm() {
   const caught = worm;
+  burst(caught);
   caught.classList.add("is-caught");
   caught.disabled = true;
   setTimeout(() => caught.remove(), 500);
   worm = null;
   nextWorm = randomWait();
   startBoost();
+}
+
+// Wurm zerplatzt in bunte Zuckerfunken
+function burst(el) {
+  const box = el.getBoundingClientRect();
+  for (let i = 0; i < 14; i++) {
+    const spark = document.createElement("span");
+    const angle = (i / 14) * Math.PI * 2 + Math.random() * 0.4;
+    const far = 50 + Math.random() * 60;
+    spark.className = "worm-spark";
+    spark.style.left = `${box.left + box.width / 2}px`;
+    spark.style.top = `${box.top + box.height / 2}px`;
+    spark.style.background = GUMMI[i % (GUMMI.length - 1)];
+    spark.style.setProperty("--dx", `${Math.cos(angle) * far}px`);
+    spark.style.setProperty("--dy", `${Math.sin(angle) * far}px`);
+    document.body.append(spark);
+    setTimeout(() => spark.remove(), 700);
+  }
 }
 
 function startBoost() {

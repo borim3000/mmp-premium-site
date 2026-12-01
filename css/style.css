@@ -3996,19 +3996,24 @@ h2,
 }
 
 /* ---------- Spatzi Clicker: Regenbogenwurm und Regenbogen-Rausch ---------- */
-/* der Wurm: Pixel-Glieder wackeln nacheinander, dazu kriecht er hin und her */
+/* der Wurm: Gummiwurm aus einem Stück (die Form rechnet spatzi.js), dazu kriecht er hin und her */
 .spatzi-worm {
   position: fixed;
   z-index: 45;
-  width: 150px;
-  padding: 18px 10px;
+  width: 200px;
+  padding: 6px;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 0, 123, 0.25) 60%, rgba(255, 0, 123, 0));
+  background: radial-gradient(closest-side, rgba(255, 227, 240, 0.9), rgba(255, 227, 240, 0));
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   animation: worm-in 0.4s ease-out, worm-crawl 4s ease-in-out 0.4s infinite alternate;
+}
+@media (max-width: 599px) {
+  .spatzi-worm {
+    width: 160px;
+  }
 }
 .spatzi-worm.is-flipped {
   --flip: -1;
@@ -4022,14 +4027,12 @@ h2,
   width: 100%;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.25));
-}
-.worm__part {
-  animation: worm-wave 0.84s steps(2, jump-none) infinite alternate;
+  /* Leuchten und weicher Schatten aufs ganze Bild (Filter auf einzelnen SVG-Teilen kann Safari nicht) */
+  filter: drop-shadow(0 0 6px rgba(255, 91, 170, 0.75)) drop-shadow(0 6px 8px rgba(33, 33, 33, 0.18));
 }
 .spatzi-worm:hover .spatzi-worm__body,
 .spatzi-worm:focus-visible .spatzi-worm__body {
-  scale: 1.12;
+  scale: 1.08;
 }
 .spatzi-worm:focus-visible {
   outline: 3px solid var(--pink-strong);
@@ -4042,11 +4045,23 @@ h2,
   pointer-events: none;
 }
 .spatzi-worm.is-caught .spatzi-worm__body {
-  animation: worm-caught 0.5s ease-out forwards;
+  animation: worm-caught 0.4s ease-out forwards;
 }
-@keyframes worm-wave {
+/* bunte Zuckerfunken beim Fangen */
+.worm-spark {
+  position: fixed;
+  z-index: 46;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: worm-spark 0.7s ease-out forwards;
+}
+@keyframes worm-spark {
   to {
-    transform: translateY(-2px);
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(200deg) scale(0.3);
   }
 }
 @keyframes worm-in {
@@ -4068,8 +4083,7 @@ h2,
 @keyframes worm-caught {
   to {
     opacity: 0;
-    scale: 1.8;
-    rotate: -8deg;
+    scale: 1.4;
   }
 }
 
@@ -4134,12 +4148,12 @@ h2,
 .is-rainbow .spatzi__rates b {
   color: var(--pink-strong);
 }
-/* Handy-Leiste: kleiner Spatz wechselt auch die Farbe, dazu "×5" */
+/* Handy-Leiste: kleiner Spatz wechselt auch die Farbe, dazu "×10" (Zahl aus spatzi.js) */
 .is-rainbow .spatzi-mini__bird {
   animation: rainbow-hue 1.6s linear infinite;
 }
 .is-rainbow .spatzi-mini small::after {
-  content: " · ×5";
+  content: " · " attr(data-boost);
   color: var(--pink);
   font-weight: 700;
 }
@@ -4192,7 +4206,7 @@ h2,
 }
 @media (prefers-reduced-motion: reduce) {
   .spatzi-worm,
-  .worm__part,
+  .worm-spark,
   .spatzi-rainbow::before,
   .page-spatzi.is-rainbow::after,
   .is-rainbow .spatzi__bird,
