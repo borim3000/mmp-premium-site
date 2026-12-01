@@ -66,6 +66,10 @@
 
           <!-- Zähler: bleibt auf dem Handy oben stehen -->
           <div class="spatzi__score">
+            <!-- nur während dem Regenbogen-Rausch sichtbar -->
+            <p class="spatzi__boost" data-spatzi-boost hidden>
+              Regenbogen-Rausch ×5 · noch <span data-spatzi-boost-time>30</span> s
+            </p>
             <p class="spatzi__count">
               <strong data-spatzi-count>0</strong>
               <span data-spatzi-unit>Spatzen</span>
@@ -129,6 +133,9 @@
           <small><span data-spatzi-mini-sps>0</span> pro Sekunde</small>
         </p>
       </div>
+
+      <!-- Regenbogen-Rausch: farbiger Hintergrund und pinker Rahmen (Wurm und Animation: spatzi.js) -->
+      <div class="spatzi-rainbow" data-spatzi-rainbow aria-hidden="true" hidden></div>
 
       <!-- Für Screenreader: was gekauft wurde -->
       <p class="visually-hidden" data-spatzi-status aria-live="polite"></p>

@@ -4027,6 +4027,212 @@ h2,
   gap: 8px;
 }
 
+/* ---------- Spatzi Clicker: Regenbogenwurm und Regenbogen-Rausch ---------- */
+/* der Wurm: Pixel-Glieder wackeln nacheinander, dazu kriecht er hin und her */
+.spatzi-worm {
+  position: fixed;
+  z-index: 45;
+  width: 150px;
+  padding: 18px 10px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 0, 123, 0.25) 60%, rgba(255, 0, 123, 0));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  animation: worm-in 0.4s ease-out, worm-crawl 4s ease-in-out 0.4s infinite alternate;
+}
+.spatzi-worm.is-flipped {
+  --flip: -1;
+}
+.spatzi-worm__body {
+  display: block;
+  transform: scaleX(var(--flip, 1));
+}
+.spatzi-worm svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.25));
+}
+.worm__part {
+  animation: worm-wave 0.84s steps(2, jump-none) infinite alternate;
+}
+.spatzi-worm:hover .spatzi-worm__body,
+.spatzi-worm:focus-visible .spatzi-worm__body {
+  scale: 1.12;
+}
+.spatzi-worm:focus-visible {
+  outline: 3px solid var(--pink-strong);
+  outline-offset: 2px;
+}
+.spatzi-worm.is-leaving svg {
+  animation: worm-blink 0.5s steps(2, jump-none) infinite;
+}
+.spatzi-worm.is-caught {
+  pointer-events: none;
+}
+.spatzi-worm.is-caught .spatzi-worm__body {
+  animation: worm-caught 0.5s ease-out forwards;
+}
+@keyframes worm-wave {
+  to {
+    transform: translateY(-2px);
+  }
+}
+@keyframes worm-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes worm-crawl {
+  to {
+    transform: translateX(calc(var(--flip, 1) * 40px));
+  }
+}
+@keyframes worm-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes worm-caught {
+  to {
+    opacity: 0;
+    scale: 1.8;
+    rotate: -8deg;
+  }
+}
+
+/* Rausch: Regenbogen dreht sich hinter dem Inhalt, der Rand pulsiert pink.
+   Nur transform und opacity werden animiert, das schafft auch Safari flüssig. */
+.spatzi-rainbow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.spatzi-rainbow[hidden] {
+  display: none;
+}
+.spatzi-rainbow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  background: conic-gradient(#ff007b, #ff8a00, #ffd400, #2bd96b, #00b3ff, #7a5cff, #ff007b);
+  opacity: 0.22;
+  animation: rainbow-spin 6s linear infinite;
+  will-change: transform;
+}
+/* pinker Rahmen über allem (ausser Kopfzeile, Wurm und Meldungen) */
+.page-spatzi.is-rainbow::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 6px var(--pink), inset 0 0 60px rgba(255, 0, 123, 0.55);
+  animation: rainbow-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes rainbow-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes rainbow-pulse {
+  from {
+    opacity: 0.35;
+  }
+}
+/* der Spatz wechselt die Farbe */
+.is-rainbow .spatzi__bird {
+  animation: rainbow-hue 1.6s linear infinite;
+}
+@keyframes rainbow-hue {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+.is-rainbow .spatzi__score,
+.is-rainbow .spatzi-mini {
+  box-shadow: 0 0 0 3px var(--pink), 0 10px 40px rgba(255, 0, 123, 0.45);
+}
+.is-rainbow .spatzi__rates b {
+  color: var(--pink-strong);
+}
+/* Handy-Leiste: kleiner Spatz wechselt auch die Farbe, dazu "×5" */
+.is-rainbow .spatzi-mini__bird {
+  animation: rainbow-hue 1.6s linear infinite;
+}
+.is-rainbow .spatzi-mini small::after {
+  content: " · ×5";
+  color: var(--pink);
+  font-weight: 700;
+}
+/* Schild über dem Zähler, mit Balken für die Restzeit */
+.spatzi__score {
+  position: relative;
+}
+.spatzi__boost {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  overflow: hidden;
+  padding: 4px 14px 6px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--white);
+  font: 800 0.75rem/1.2 var(--font-accent);
+  white-space: nowrap;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%);
+}
+.spatzi__boost[hidden] {
+  display: none;
+}
+.spatzi__boost::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--white);
+  transform-origin: left;
+}
+.spatzi__boost.is-running::after {
+  animation: boost-left var(--boost-time, 30s) linear forwards;
+}
+@keyframes boost-left {
+  to {
+    transform: scaleX(0);
+  }
+}
+.spatzi-pop.is-rainbow {
+  background: linear-gradient(90deg, #ff007b, #ff8a00, #ffd400, #2bd96b, #00b3ff, #7a5cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  font-size: 1.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spatzi-worm,
+  .worm__part,
+  .spatzi-rainbow::before,
+  .page-spatzi.is-rainbow::after,
+  .is-rainbow .spatzi__bird,
+  .is-rainbow .spatzi-mini__bird {
+    animation: none;
+  }
+}
+
 /* ---------- Datenschutz (seiten/datenschutz.html) ---------- */
 .page-legal {
   background: var(--paper);

@@ -7,6 +7,9 @@
    Spielstand im Browser unter "mmp_spatzi". Auch wenn die Seite zu ist, sammeln die
    Vögel weiter (höchstens OFFLINE_MAX Stunden).
    Achievements: "spatzi" beim Öffnen, "spatzimillion" ab einer Million gesammelten Spatzen.
+   Regenbogenwurm (wie das goldene Cookie): taucht ab und zu irgendwo auf. Wer ihn anklickt,
+   bekommt BOOST.seconds lang BOOST.times so viele Spatzen pro Klick und pro Sekunde.
+   Zum Vorführen: spatzi.html?regenbogen lässt ihn nach 2 Sekunden auftauchen.
    ========================================================= */
 
 // Vogelwarte: Name, Grundpreis, Spatzen pro Sekunde pro Vogel
@@ -39,6 +42,12 @@ const GROWTH = { warte: 1.15, futter: 1.2 }; // so viel teurer wird jedes weiter
 const OFFLINE_MAX = 8; // Stunden, die nachgezählt werden
 const SAVE_KEY = "mmp_spatzi";
 const MILLION = 1e6;
+const BOOST = {
+  times: 5, // so viel mal mehr Spatzen
+  seconds: 30, // so lange dauert der Regenbogen-Rausch
+  every: [60, 180], // Sekunden bis zum nächsten Wurm (zufällig dazwischen, nur wenn die Seite offen ist)
+  stays: 13, // so lange kann man ihn anklicken
+};
 
 /* ---------- Spielstand ---------- */
 
@@ -75,6 +84,10 @@ const price = (shop, i) => {
   const base = (shop === "warte" ? WARTE : FUTTER)[i][1];
   return Math.ceil(base * GROWTH[shop] ** state[shop][i]);
 };
+
+// 5 während dem Regenbogen-Rausch, sonst 1
+let boostUntil = 0;
+const boost = () => (performance.now() < boostUntil ? BOOST.times : 1);
 
 function earn(amount) {
   state.spatzen += amount;
@@ -186,7 +199,7 @@ const pops = document.querySelector("[data-spatzi-pops]");
 bird.addEventListener("click", (event) => hit(bird, event));
 
 function hit(target, event) {
-  const amount = perClick();
+  const amount = perClick() * boost();
   earn(amount);
   state.clicks += 1;
   // Zahl fliegt dort hoch, wo geklickt wurde (bei Tastatur: Mitte vom Spatz)
@@ -194,7 +207,7 @@ function hit(target, event) {
   const x = event.clientX || box.left + box.width / 2;
   const y = event.clientY || box.top + box.height / 2;
   const pop = document.createElement("span");
-  pop.className = "spatzi-pop";
+  pop.className = boost() > 1 ? "spatzi-pop is-rainbow" : "spatzi-pop";
   pop.textContent = `+${fmt(amount)}`;
   if (target === bird) {
     const area = pops.getBoundingClientRect();
@@ -272,9 +285,9 @@ function render(force = false) {
     totalEl.textContent = number;
     totalUnitEl.textContent = [...rest, Math.floor(state.total) === 1 ? "Spatz" : "Spatzen"].join(" ");
   }
-  spsEl.textContent = fmt(perSecond(), { decimals: true });
+  spsEl.textContent = fmt(perSecond() * boost(), { decimals: true });
   miniSps.textContent = spsEl.textContent;
-  clickEl.textContent = fmt(perClick());
+  clickEl.textContent = fmt(perClick() * boost());
   // Läden nicht jedes Bild neu prüfen, 5-mal pro Sekunde reicht
   const now = performance.now();
   if (force || now - lastShop > 200) {
@@ -290,7 +303,8 @@ function tick(now) {
   const dt = Math.min(1, (now - last) / 1000); // Tab war weg: das holt "offline" unten nach
   last = now;
   const sps = perSecond();
-  if (sps > 0) earn(sps * dt);
+  if (sps > 0) earn(sps * dt * boost());
+  wormClock(dt);
   render();
   requestAnimationFrame(tick);
 }
@@ -338,6 +352,110 @@ gameResetBox.querySelector("[data-spatzi-reset-yes]").addEventListener("click", 
   render(true);
   toast("Zurückgesetzt", "Alles auf null. Viel Spass beim Klicken!");
 });
+
+/* ---------- Regenbogenwurm und Regenbogen-Rausch ---------- */
+
+const rainbow = document.querySelector("[data-spatzi-rainbow]");
+const boostBox = document.querySelector("[data-spatzi-boost]");
+const boostTime = document.querySelector("[data-spatzi-boost-time]");
+const RAINBOW = ["#ff3b3b", "#ff8a00", "#ffd400", "#2bd96b", "#00b3ff", "#7a5cff", "#ff007b"];
+const randomWait = () => BOOST.every[0] + Math.random() * (BOOST.every[1] - BOOST.every[0]);
+let nextWorm = new URLSearchParams(location.search).has("regenbogen") ? 2 : randomWait();
+let worm = null;
+let boostTimer = 0;
+
+// Pixel-Wurm: 7 farbige Glieder mit schwarzem Rand, dazu ein Kopf mit Auge.
+// Jedes Glied wackelt etwas später als das vorherige, so sieht es nach Kriechen aus.
+function wormSvg() {
+  let parts = "";
+  RAINBOW.forEach((color, i) => {
+    const x = 1 + i * 4;
+    parts += `<g class="worm__part" style="animation-delay:${-i * 0.12}s">
+      <rect x="${x - 1}" y="5" width="6" height="6" fill="#111"/><rect x="${x}" y="6" width="4" height="4" fill="${color}"/></g>`;
+  });
+  const hx = 1 + RAINBOW.length * 4;
+  parts += `<g class="worm__part" style="animation-delay:${-RAINBOW.length * 0.12}s">
+    <rect x="${hx - 1}" y="3" width="8" height="8" fill="#111"/><rect x="${hx}" y="4" width="6" height="6" fill="#ff007b"/>
+    <rect x="${hx + 3}" y="5" width="2" height="2" fill="#fff"/><rect x="${hx + 4}" y="5" width="1" height="1" fill="#111"/>
+    <rect x="${hx + 1}" y="8" width="1" height="1" fill="#ff9ccb"/></g>`;
+  return `<svg viewBox="0 0 ${hx + 8} 13" shape-rendering="crispEdges" aria-hidden="true">${parts}</svg>`;
+}
+
+// zählt nur, während die Seite offen ist (tick läuft im Hintergrund nicht)
+function wormClock(dt) {
+  if (worm) return;
+  nextWorm -= dt;
+  if (nextWorm <= 0) showWorm();
+}
+
+function showWorm() {
+  worm = document.createElement("button");
+  worm.type = "button";
+  worm.className = "spatzi-worm";
+  worm.setAttribute("aria-label", `Regenbogenwurm anklicken: ${BOOST.seconds} Sekunden lang ${BOOST.times}-mal so viele Spatzen`);
+  worm.innerHTML = `<span class="spatzi-worm__body">${wormSvg()}</span>`;
+  // irgendwo im sichtbaren Bereich, nicht unter der Kopfzeile oder der Handy-Leiste
+  const top = 90;
+  const bottom = innerHeight - (innerWidth < 1000 ? 190 : 120);
+  worm.style.left = `${12 + Math.random() * Math.max(0, innerWidth - 170)}px`;
+  worm.style.top = `${top + Math.random() * Math.max(0, bottom - top)}px`;
+  if (Math.random() < 0.5) worm.classList.add("is-flipped"); // kriecht mal nach links, mal nach rechts
+  worm.addEventListener("click", catchWorm, { once: true });
+  document.body.append(worm);
+  status.textContent = "Ein Regenbogenwurm ist aufgetaucht!";
+  const own = worm;
+  setTimeout(() => own === worm && own.classList.add("is-leaving"), (BOOST.stays - 3) * 1000); // blinkt: gleich weg
+  setTimeout(() => own === worm && removeWorm(), BOOST.stays * 1000);
+}
+
+function removeWorm() {
+  worm?.remove();
+  worm = null;
+  nextWorm = randomWait();
+}
+
+function catchWorm() {
+  const caught = worm;
+  caught.classList.add("is-caught");
+  caught.disabled = true;
+  setTimeout(() => caught.remove(), 500);
+  worm = null;
+  nextWorm = randomWait();
+  startBoost();
+}
+
+function startBoost() {
+  boostUntil = performance.now() + BOOST.seconds * 1000;
+  document.body.classList.add("is-rainbow");
+  rainbow.hidden = false;
+  boostBox.hidden = false;
+  boostBox.style.setProperty("--boost-time", `${BOOST.seconds}s`);
+  // Balken neu starten, falls schon ein Rausch lief
+  boostBox.classList.remove("is-running");
+  void boostBox.offsetWidth;
+  boostBox.classList.add("is-running");
+  // drei Pieps, immer höher
+  [1, 1.26, 1.5].forEach((rate, i) => setTimeout(() => sfx.play("sound/peep.mp3", { volume: 0.5, rate }), i * 110));
+  toast("Regenbogenwurm!", `${BOOST.seconds} Sekunden lang zählt alles ${BOOST.times}-mal.`);
+  status.textContent = `Regenbogen-Rausch: ${BOOST.seconds} Sekunden lang ${BOOST.times}-mal so viele Spatzen.`;
+  render(true);
+  clearInterval(boostTimer);
+  const update = () => {
+    const left = Math.ceil((boostUntil - performance.now()) / 1000);
+    if (left > 0) {
+      boostTime.textContent = left;
+      return;
+    }
+    clearInterval(boostTimer);
+    document.body.classList.remove("is-rainbow");
+    rainbow.hidden = true;
+    boostBox.hidden = true;
+    boostBox.classList.remove("is-running");
+    render(true);
+  };
+  update();
+  boostTimer = setInterval(update, 250);
+}
 
 /* ---------- Start ---------- */
 
