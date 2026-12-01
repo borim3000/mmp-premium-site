@@ -150,7 +150,7 @@ Ein Klick auf den Zähler oben rechts (Stern) öffnet die Übersicht aller Achie
 | Klick-Cursor   | ISE MAA (Featured)         | Maus auf den tippenden Pixel-Zeiger: rastet aus, mit Ton                                             | –                 |
 | Spatzi Clicker | Willkommens-Pop-up         | Beim Cookie-Hinweis auf «Mehr erfahren» klicken (Pop-up auch über «Cookies» im Footer)               | Krümelmonster     |
 | Millionär      | seiten/spatzi.html         | Eine Million Spatzen sammeln                                                                         | Spatzen-Millionär |
-| Regenbogenwurm | seiten/spatzi.html         | Taucht alle 1–3 Minuten auf: anklicken, 30 Sekunden lang zählt alles 10-mal (`?regenbogen` = sofort) | –                 |
+| Regenbogenwurm | seiten/spatzi.html         | Taucht alle 1–3 Minuten auf: anklicken, 30 Sekunden lang zählt alles 10-mal (`?regenbogen` = sofort) | Regenbogenjäger   |
 | Spatzolingo    | Berlin, Spatzenlingo-Karte | «Teste dein Spatzenlingo» und die Lektion mit mindestens einem Herz schaffen                         | Lingo-Spatz       |
 | _weitere_      |                            |                                                                                                      |                   |
 

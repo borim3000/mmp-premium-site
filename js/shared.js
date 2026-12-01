@@ -304,6 +304,11 @@ const ACHIEVEMENTS = {
     done: "Eine Million Spatzen im Spatzi Clicker gesammelt.",
     hint: "Klick, klick, klick … und dann noch ein paar Millionen Mal.",
   }, // wird in spatzi.js freigeschaltet
+  regenbogen: {
+    name: "Regenbogenjäger",
+    done: "Einen Regenbogenwurm gefangen.",
+    hint: "Im Spatzi Clicker kriecht ab und zu etwas Buntes vorbei.",
+  }, // wird in spatzi.js freigeschaltet (catchWorm)
   lingo: {
     name: "Lingo-Spatz",
     done: "Das Spatzenlingo-Zertifikat geholt.",

@@ -39,7 +39,7 @@
               d="M12 2.5l2.9 6.2 6.8.7-5.1 4.6 1.4 6.7L12 17.3l-6 3.4 1.4-6.7-5.1-4.6 6.8-.7z"
             />
           </svg>
-          <span data-achievement-count>0/11</span>
+          <span data-achievement-count>0/12</span>
         </button>
       </div>
     </header>
@@ -67,7 +67,22 @@
 
           <!-- Zähler: bleibt auf dem Handy oben stehen -->
           <div class="spatzi__score">
-            <!-- nur während dem Regenbogen-Rausch sichtbar -->
+            <!-- nur während dem Regenbogen-Rausch sichtbar: Schild oben und
+                 Rahmen rundherum, der in 30 Sekunden abläuft (Form rechnet spatzi.js) -->
+            <svg class="spatzi__ring" data-spatzi-ring aria-hidden="true">
+              <defs>
+                <linearGradient id="ring-farben" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ff007b" />
+                  <stop offset="0.2" stop-color="#ff8a00" />
+                  <stop offset="0.4" stop-color="#ffd400" />
+                  <stop offset="0.6" stop-color="#2bd96b" />
+                  <stop offset="0.8" stop-color="#00b3ff" />
+                  <stop offset="1" stop-color="#7a5cff" />
+                </linearGradient>
+              </defs>
+              <path class="spatzi__ring-track" pathLength="100" />
+              <path class="spatzi__ring-time" pathLength="100" />
+            </svg>
             <p class="spatzi__boost" data-spatzi-boost hidden>
               Regenbogen-Rausch <span data-spatzi-boost-times>×10</span> · noch
               <span data-spatzi-boost-time>30</span> s

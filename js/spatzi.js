@@ -389,6 +389,8 @@ gameResetBox
 
 const rainbow = document.querySelector("[data-spatzi-rainbow]");
 const boostBox = document.querySelector("[data-spatzi-boost]");
+const ring = document.querySelector("[data-spatzi-ring]");
+const ringTime = ring.querySelector(".spatzi__ring-time");
 const boostTime = document.querySelector("[data-spatzi-boost-time]");
 document.querySelector(
   "[data-spatzi-boost-times]"
@@ -605,6 +607,7 @@ function removeWorm() {
 
 function catchWorm() {
   const caught = worm;
+  unlock("regenbogen");
   burst(caught);
   caught.classList.add("is-caught");
   caught.disabled = true;
@@ -632,16 +635,30 @@ function burst(el) {
   }
 }
 
+// Rahmen um den Zähler: abgerundetes Rechteck, beginnt oben in der Mitte (unter dem Schild)
+const RING_GAP = 6; // Abstand zum Zähler
+function sizeRing() {
+  const box = ring.parentElement.getBoundingClientRect();
+  const w = box.width + RING_GAP * 2;
+  const h = box.height + RING_GAP * 2;
+  const s = 2.5; // halbe Strichbreite, damit nichts abgeschnitten wird
+  const r = 24;
+  ring.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const d = `M${w / 2} ${s} H${w - r} A${r - s} ${r - s} 0 0 1 ${w - s} ${r} V${
+    h - r
+  } A${r - s} ${r - s} 0 0 1 ${w - r} ${h - s} H${r} A${r - s} ${
+    r - s
+  } 0 0 1 ${s} ${h - r} V${r} A${r - s} ${r - s} 0 0 1 ${r} ${s} Z`;
+  ring.querySelectorAll("path").forEach((path) => path.setAttribute("d", d));
+}
+new ResizeObserver(sizeRing).observe(ring.parentElement);
+
 function startBoost() {
   boostUntil = performance.now() + BOOST.seconds * 1000;
   document.body.classList.add("is-rainbow");
   rainbow.hidden = false;
   boostBox.hidden = false;
-  boostBox.style.setProperty("--boost-time", `${BOOST.seconds}s`);
-  // Balken neu starten, falls schon ein Rausch lief
-  boostBox.classList.remove("is-running");
-  void boostBox.offsetWidth;
-  boostBox.classList.add("is-running");
+  sizeRing();
   // drei Pieps, immer höher
   [1, 1.26, 1.5].forEach((rate, i) =>
     setTimeout(() => sfx.play("sound/peep.mp3", { volume: 0.5, rate }), i * 110)
@@ -654,7 +671,12 @@ function startBoost() {
   render(true);
   clearInterval(boostTimer);
   const update = () => {
-    const left = Math.ceil((boostUntil - performance.now()) / 1000);
+    const rest = (boostUntil - performance.now()) / 1000;
+    const left = Math.ceil(rest);
+    // Rahmen läuft ab: 0 = ganz, 100 = weg
+    ringTime.style.strokeDashoffset = String(
+      100 - Math.max(0, rest / BOOST.seconds) * 100
+    );
     if (left > 0) {
       boostTime.textContent = left;
       return;
@@ -663,7 +685,6 @@ function startBoost() {
     document.body.classList.remove("is-rainbow");
     rainbow.hidden = true;
     boostBox.hidden = true;
-    boostBox.classList.remove("is-running");
     render(true);
   };
   update();

@@ -4262,7 +4262,9 @@ h2,
     filter: hue-rotate(360deg);
   }
 }
-.is-rainbow .spatzi__score,
+.is-rainbow .spatzi__score {
+  box-shadow: 0 10px 40px rgba(255, 0, 123, 0.45); /* Rahmen: .spatzi__ring */
+}
 .is-rainbow .spatzi-mini {
   box-shadow: 0 0 0 3px var(--pink), 0 10px 40px rgba(255, 0, 123, 0.45);
 }
@@ -4278,16 +4280,44 @@ h2,
   color: var(--pink);
   font-weight: 700;
 }
-/* Schild über dem Zähler, mit Balken für die Restzeit */
+/* Schild über dem Zähler; die Restzeit läuft als Regenbogen-Rahmen rundherum ab */
 .spatzi__score {
   position: relative;
+}
+.spatzi__ring {
+  display: none;
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  overflow: visible;
+  pointer-events: none;
+}
+.is-rainbow .spatzi__ring {
+  display: block;
+}
+.spatzi__ring path {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.spatzi__ring-track {
+  stroke: var(--pink-soft);
+}
+.spatzi__ring-time {
+  stroke: url(#ring-farben);
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.25s linear;
+  filter: drop-shadow(0 0 4px rgba(255, 0, 123, 0.5));
 }
 .spatzi__boost {
   position: absolute;
   top: 0;
   left: 50%;
-  overflow: hidden;
-  padding: 4px 14px 6px;
+  z-index: 1;
+  padding: 4px 14px;
   border-radius: 999px;
   background: var(--pink);
   color: var(--white);
@@ -4298,24 +4328,6 @@ h2,
 }
 .spatzi__boost[hidden] {
   display: none;
-}
-.spatzi__boost::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: var(--white);
-  transform-origin: left;
-}
-.spatzi__boost.is-running::after {
-  animation: boost-left var(--boost-time, 30s) linear forwards;
-}
-@keyframes boost-left {
-  to {
-    transform: scaleX(0);
-  }
 }
 .spatzi-pop.is-rainbow {
   background: linear-gradient(
