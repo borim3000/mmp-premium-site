@@ -1256,7 +1256,7 @@ document.querySelector("[data-faah]").addEventListener("click", () => {
 // Piepen bei jedem Klick auf einen Vogel. Jedes Piepen ist etwas anders hoch.
 // Eigenen Sound verwenden: sound/peep.mp3 ersetzen.
 function playPeep() {
-  sfx.play("sound/peep.mp3", { volume: 0.6, rate: 0.85 + Math.random() * 0.4 }); // sfx: shared.js
+  sfx.play("sound/peep.mp3", { volume: 0.6, rate: 0.94 + Math.random() * 0.14 }); // sfx: shared.js, leicht andere Tonhöhe
 }
 
 const eggDialog = document.querySelector("[data-egg-dialog]");

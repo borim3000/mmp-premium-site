@@ -171,7 +171,7 @@ function buy(shop, i, name) {
   if (state.spatzen < cost) return;
   state.spatzen -= cost;
   state[shop][i] += 1;
-  playPeep(1.5);
+  playPeep(1.15); // Kauf: etwas höher als ein normaler Klick
   status.textContent = `${name} gekauft. Jetzt ${state[shop][i]}.`;
   updateShop();
   render(true);
@@ -222,7 +222,7 @@ let lastPeep = 0;
 function playPeep(pitch = 1) {
   if (performance.now() - lastPeep < 60) return;
   lastPeep = performance.now();
-  sfx.play("sound/peep.mp3", { volume: 0.5, rate: pitch * (0.85 + Math.random() * 0.4) });
+  sfx.play("sound/peep.mp3", { volume: 0.5, rate: pitch * (0.94 + Math.random() * 0.14) });
 }
 
 /* ---------- Handy: kleine Leiste unten ---------- */

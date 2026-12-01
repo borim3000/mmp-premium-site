@@ -3692,7 +3692,11 @@ h2,
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(closest-side, var(--pink-soft), rgba(255, 227, 240, 0));
+  background: radial-gradient(
+    closest-side,
+    var(--pink-soft),
+    rgba(255, 227, 240, 0)
+  );
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation; /* schnelles Tippen ohne Zoom */
@@ -3717,7 +3721,8 @@ h2,
   transform: scale(0.94);
 }
 .spatzi__bird.is-hit img {
-  animation: spatzi-hit 0.18s ease-out, spatzi-idle 3s ease-in-out 0.18s infinite;
+  animation: spatzi-hit 0.18s ease-out,
+    spatzi-idle 3s ease-in-out 0.18s infinite;
 }
 @keyframes spatzi-idle {
   0%,

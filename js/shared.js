@@ -70,18 +70,32 @@ document.querySelectorAll(".site-header__actions").forEach((actions) => {
    Piepsen, Achievement-Ton und die Sounds in den Spielen. Jede Datei wird einmal geladen und
    im Speicher gehalten, dann kostet jedes Abspielen fast nichts. Vorher wurde für jeden Piepser
    ein neues <audio> erzeugt: Safari lädt die Datei dann jedes Mal neu, das liess die Spiele ruckeln.
-   Gebrauch: sfx.play("sound/peep.mp3", { volume: 0.6, rate: 1.2 }). Fragt selbst soundAllowed().
-   Lange Sounds mit Steuerung (Faahhhh, Tweaker) laufen weiter über <audio>. */
+   Gebrauch: sfx.play("sound/peep.mp3", { volume: 0.6, rate: 1.05 }). Fragt selbst soundAllowed().
+   Lange Sounds mit Steuerung (Faahhhh, Tweaker) laufen weiter über <audio>.
+   Gegen komische Töne beim Dauerklicken: höchstens VOICES gleiche Sounds gleichzeitig
+   (der älteste wird kurz ausgeblendet), und ein Begrenzer am Schluss, damit es nie übersteuert. */
 const sfx = (() => {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const VOICES = 3;
   let ctx = null;
+  let out = null; // alles läuft hier durch: Begrenzer -> Lautsprecher
+  const playing = new Map(); // Pfad -> laufende Sounds, älteste zuerst
   const files = new Map(); // Pfad -> Promise mit den Rohdaten
   const buffers = new Map(); // Pfad -> fertig dekodierter Ton
 
   // Safari (vor allem iPhone) gibt Ton erst frei, wenn der Kontext in einem Klick/Tipp gestartet wird
   function unlock() {
     if (!AudioCtx) return;
-    if (!ctx) ctx = new AudioCtx();
+    if (!ctx) {
+      ctx = new AudioCtx();
+      out = ctx.createDynamicsCompressor();
+      out.threshold.value = -12;
+      out.knee.value = 6;
+      out.ratio.value = 12;
+      out.attack.value = 0.002;
+      out.release.value = 0.15;
+      out.connect(ctx.destination);
+    }
     if (ctx.state !== "running") ctx.resume().catch(() => {});
   }
   ["pointerdown", "touchend", "keydown", "click"].forEach((type) =>
@@ -111,14 +125,31 @@ const sfx = (() => {
     if (decoded) buffers.set(path, decoded);
     return decoded;
   }
-  function start(decoded, volume, rate) {
+  function start(path, decoded, volume, rate) {
+    const t = ctx.currentTime;
+    const voices = playing.get(path) || [];
+    // zu viele gleichzeitig: den ältesten sanft ausblenden (hart abschneiden knackt)
+    while (voices.length >= VOICES) {
+      const old = voices.shift();
+      old.gain.gain.cancelScheduledValues(t);
+      old.gain.gain.setValueAtTime(old.gain.gain.value, t);
+      old.gain.gain.linearRampToValueAtTime(0, t + 0.03);
+      old.source.stop(t + 0.035);
+    }
     const source = ctx.createBufferSource();
     const gain = ctx.createGain();
     source.buffer = decoded;
     source.playbackRate.value = rate; // schneller = höher
     gain.gain.value = volume;
-    source.connect(gain).connect(ctx.destination);
-    source.start();
+    source.connect(gain).connect(out);
+    const voice = { source, gain };
+    voices.push(voice);
+    playing.set(path, voices);
+    source.onended = () => {
+      const i = voices.indexOf(voice);
+      if (i >= 0) voices.splice(i, 1);
+    };
+    source.start(t);
   }
   function play(path, { volume = 1, rate = 1 } = {}) {
     if (!soundOn || !AudioCtx) return;
@@ -126,8 +157,8 @@ const sfx = (() => {
     if (!ctx || ctx.state === "closed") return;
     const go = () => {
       const ready = buffers.get(path);
-      if (ready) start(ready, volume, rate);
-      else buffer(path).then((decoded) => decoded && start(decoded, volume, rate)); // erstes Mal: kurz dekodieren
+      if (ready) start(path, ready, volume, rate);
+      else buffer(path).then((decoded) => decoded && start(path, decoded, volume, rate)); // erstes Mal: kurz dekodieren
     };
     if (ctx.state === "running") go();
     else {

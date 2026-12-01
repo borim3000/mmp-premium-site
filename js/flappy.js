@@ -170,7 +170,7 @@ function flap() {
     state = "play";
   }
   bird.vy = PHYSICS.flap;
-  playSound(peep, { volume: 0.35, rate: 0.9 + Math.random() * 0.3 });
+  playSound(peep, { volume: 0.35, rate: 0.96 + Math.random() * 0.1 });
 }
 
 function crash() {
