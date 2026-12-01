@@ -1752,9 +1752,10 @@ html.no-swipe-back body {
 }
 .awards {
   display: grid;
-  grid-template-columns: minmax(0, 560px) auto;
-  justify-content: start; /* Text bündig mit dem Titel, Video gleich daneben statt ganz rechts */
-  gap: 40px clamp(48px, 8vw, 140px);
+  /* Text | Video | Ticket über die ganze Breite */
+  grid-template-columns: minmax(0, 480px) auto minmax(0, 340px);
+  justify-content: space-between;
+  gap: 40px clamp(32px, 4vw, 72px);
   align-items: center;
 }
 .awards__text {
@@ -1787,17 +1788,112 @@ html.no-swipe-back body {
   border-left: 3px solid var(--pink);
   font: italic 400 1.25rem / 1.3 var(--font-display);
 }
-/* Verweis aufs Finale ganz unten */
-.awards__next {
-  color: var(--pink-strong);
+/* Ticket mit Ausblick auf 2026 */
+.awards__ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 0 18px 40px rgba(33, 33, 33, 0.18);
+}
+/* zwei halbrunde Kerben an der Abriss-Linie */
+.awards__ticket::before,
+.awards__ticket::after {
+  content: "";
+  position: absolute;
+  left: 53px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--white);
+}
+.awards__ticket::before {
+  top: -11px;
+}
+.awards__ticket::after {
+  bottom: -11px;
+}
+.ticket__stub {
+  display: grid;
+  place-items: center;
+  border-left: 2px dashed rgba(219, 171, 50, 0.6); /* wegen der Drehung erscheint sie rechts */
+  color: var(--gold);
+  font: 800 1.375rem/1 var(--font-accent);
+  font-variation-settings: normal;
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.ticket__main {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 26px 24px;
+}
+.ticket__kicker {
+  color: var(--gold);
+  font: 800 0.75rem/1.2 var(--font-accent);
+  font-variation-settings: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.ticket__title {
+  font: 400 2rem/1.05 var(--font-display);
+  font-variation-settings: "opsz" var(--display-opsz);
+}
+.ticket__text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9375rem;
+}
+.ticket__facts {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0;
+}
+.ticket__facts dt {
+  color: var(--gold-soft);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ticket__facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.ticket__link {
+  margin-top: 4px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
   font-weight: 700;
-  text-underline-offset: 4px;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background 0.2s;
 }
-.awards__next::after {
-  content: " ↓";
+.ticket__link:hover,
+.ticket__link:focus-visible {
+  background: var(--white);
 }
-.awards__next:hover {
-  color: var(--pink);
+.bird--ticket {
+  width: 96px;
+  right: 18px;
+  top: -104px;
+}
+/* mittelbreite Bildschirme: Ticket unter den Text */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .awards {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 130px; /* Platz für den Spatz auf dem Ticket */
+  }
+  .awards__reel {
+    grid-row: span 2;
+  }
+  .awards__ticket {
+    max-width: 440px;
+  }
 }
 .awards__reel {
   width: clamp(240px, 24vw, 340px);
@@ -3497,6 +3593,11 @@ h2,
   .awards__reel {
     justify-self: center;
     width: min(100%, 300px);
+  }
+  .awards__ticket {
+    justify-self: center;
+    width: min(100%, 440px);
+    margin-top: 70px; /* Platz für den Spatz */
   }
 
   .finale {
