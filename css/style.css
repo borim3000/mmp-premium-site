@@ -23,7 +23,11 @@
   --display-weight: 300; /* Stärke der grossen Bodoni-Schrift, 400 = ganz dünn */
   --display-opsz: 30; /* Kontrast der grossen Bodoni-Schrift: kleiner = kräftigere Haarlinien, 96 = Original */
 
-  --gutter: clamp(20px, 5.5vw, 80px);
+  /* Seitenrand. Auf sehr breiten Bildschirmen (4K, Ultrawide) wächst er mit,
+     damit der Inhalt höchstens --content-max breit wird und in der Mitte bleibt.
+     Hintergründe gehen trotzdem bis an den Rand. */
+  --content-max: 1680px;
+  --gutter: max(clamp(20px, 5.5vw, 80px), (100vw - var(--content-max)) / 2);
   --header-h: 72px;
   --radius: 16px;
 }
@@ -1734,42 +1738,6 @@ html.no-swipe-back body {
   scroll-snap-type: none;
 }
 
-/* Inside Jokes (Easter Egg) */
-.joke {
-  position: relative;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline dotted var(--pink);
-  text-underline-offset: 3px;
-  cursor: help;
-}
-.joke::after {
-  content: attr(data-joke);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 8px);
-  z-index: 5;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 240px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: var(--white);
-  font-size: 0.8125rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s;
-}
-.joke:hover::after,
-.joke:focus-visible::after,
-.joke.is-open::after {
-  opacity: 1;
-}
-
 /* ---------- 03 Multimedia Awards ---------- */
 
 .chapter--awards .chapter__pin {
@@ -1780,8 +1748,8 @@ html.no-swipe-back body {
 .awards {
   display: grid;
   grid-template-columns: minmax(0, 560px) auto;
-  justify-content: space-between;
-  gap: 40px clamp(32px, 5vw, 72px);
+  justify-content: start; /* Text bündig mit dem Titel, Video gleich daneben statt ganz rechts */
+  gap: 40px clamp(48px, 8vw, 140px);
   align-items: center;
 }
 .awards__text {

@@ -257,11 +257,6 @@ const ACHIEVEMENTS = {
     done: "Den Vogel so lange genervt, bis er etwas zeigt.",
     hint: "Der goldene Vogel mag Aufmerksamkeit.",
   },
-  insidejoke: {
-    name: "Insider",
-    done: "Einen Inside Joke entdeckt.",
-    hint: "Nicht jedes unterstrichene Wort ist harmlos.",
-  },
   daumen: {
     name: "Daumen gedrückt",
     done: "Für Cuschinar Difficil die Daumen gedrückt.",
@@ -307,7 +302,9 @@ const STORAGE_KEY = "mmp_achievements";
 
 function loadUnlocked() {
   try {
-    return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []);
+    // nur Achievements, die es noch gibt (alte, z. B. "insidejoke", fallen weg, sonst stimmt der Zähler nicht)
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    return new Set(saved.filter((key) => key in ACHIEVEMENTS));
   } catch {
     return new Set();
   }

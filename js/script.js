@@ -1370,16 +1370,6 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
   show();
 });
 
-/* ---------- Easter Egg: Inside Jokes ---------- */
-
-document.querySelectorAll(".joke").forEach((joke) => {
-  joke.addEventListener("click", () => {
-    joke.classList.toggle("is-open");
-    unlock("insidejoke");
-  });
-  joke.addEventListener("mouseenter", () => unlock("insidejoke"));
-});
-
 /* ---------- Easter Egg: 3x auf den Footer-Schriftzug = Legacy ---------- */
 
 const legacyTrigger = document.querySelector("[data-legacy]");
