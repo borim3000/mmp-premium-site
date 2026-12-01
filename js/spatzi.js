@@ -78,8 +78,10 @@ function save() {
   store.set(SAVE_KEY, JSON.stringify(state));
 }
 
-const perSecond = () => WARTE.reduce((sum, [, , sps], i) => sum + sps * state.warte[i], 0);
-const perClick = () => 1 + FUTTER.reduce((sum, [, , add], i) => sum + add * state.futter[i], 0);
+const perSecond = () =>
+  WARTE.reduce((sum, [, , sps], i) => sum + sps * state.warte[i], 0);
+const perClick = () =>
+  1 + FUTTER.reduce((sum, [, , add], i) => sum + add * state.futter[i], 0);
 const price = (shop, i) => {
   const base = (shop === "warte" ? WARTE : FUTTER)[i][1];
   return Math.ceil(base * GROWTH[shop] ** state[shop][i]);
@@ -111,7 +113,10 @@ function fmt(n, { long = false, decimals = false } = {}) {
   for (const [size, plural, singular, short] of BIG) {
     if (n >= size) {
       const value = Math.floor((n / size) * 100) / 100; // abrunden, sonst steht "1 Million", bevor man sie hat
-      const text = oneDecimal.format(value) === "1" ? "1" : value.toFixed(2).replace(/\.?0+$/, "");
+      const text =
+        oneDecimal.format(value) === "1"
+          ? "1"
+          : value.toFixed(2).replace(/\.?0+$/, "");
       return `${text} ${long ? (text === "1" ? singular : plural) : short}`;
     }
   }
@@ -136,7 +141,9 @@ function buildShop(shop, items) {
       <span class="spatzi-item__price"></span>
       <span class="spatzi-item__owned" aria-hidden="true"></span>`;
     button.querySelector(".spatzi-item__effect").textContent =
-      shop === "warte" ? `+${fmt(value, { decimals: true })} pro Sekunde` : `+${fmt(value)} pro Klick`;
+      shop === "warte"
+        ? `+${fmt(value, { decimals: true })} pro Sekunde`
+        : `+${fmt(value)} pro Klick`;
     button.addEventListener("click", () => buy(shop, i, name));
     li.append(button);
     list.append(li);
@@ -160,15 +167,21 @@ function updateShop() {
       const owned = state[shop][i];
       button.disabled = !known || state.spatzen < cost;
       button.classList.toggle("is-hidden", !known);
-      button.querySelector(".spatzi-item__name").textContent = known ? items[i][0] : "???";
-      button.querySelector(".spatzi-item__price").textContent = known ? `${fmt(cost)} Spatzen` : "";
+      button.querySelector(".spatzi-item__name").textContent = known
+        ? items[i][0]
+        : "???";
+      button.querySelector(".spatzi-item__price").textContent = known
+        ? `${fmt(cost)} Spatzen`
+        : "";
       const badge = button.querySelector(".spatzi-item__owned");
       badge.textContent = owned;
       badge.hidden = owned === 0;
       button.setAttribute(
         "aria-label",
         known
-          ? `${items[i][0]} kaufen für ${fmt(cost, { long: true })} Spatzen, ${button.querySelector(".spatzi-item__effect").textContent}, schon ${owned}`
+          ? `${items[i][0]} kaufen für ${fmt(cost, { long: true })} Spatzen, ${
+              button.querySelector(".spatzi-item__effect").textContent
+            }, schon ${owned}`
           : "Noch unbekannt"
       );
     });
@@ -235,7 +248,10 @@ let lastPeep = 0;
 function playPeep(pitch = 1) {
   if (performance.now() - lastPeep < 60) return;
   lastPeep = performance.now();
-  sfx.play("sound/peep.mp3", { volume: 0.5, rate: pitch * (0.94 + Math.random() * 0.14) });
+  sfx.play("sound/peep.mp3", {
+    volume: 0.5,
+    rate: pitch * (0.94 + Math.random() * 0.14),
+  });
 }
 
 /* ---------- Handy: kleine Leiste unten ---------- */
@@ -274,8 +290,13 @@ function render(force = false) {
     // "1.52 Millionen Spatzen": Zahl gross, Rest klein
     const [number, ...rest] = text.split(" ");
     countEl.textContent = number;
-    unitEl.textContent = [...rest, Math.floor(state.spatzen) === 1 ? "Spatz" : "Spatzen"].join(" ");
-    document.title = `${fmt(state.spatzen)} ${Math.floor(state.spatzen) === 1 ? "Spatz" : "Spatzen"} – Spatzi Clicker`;
+    unitEl.textContent = [
+      ...rest,
+      Math.floor(state.spatzen) === 1 ? "Spatz" : "Spatzen",
+    ].join(" ");
+    document.title = `${fmt(state.spatzen)} ${
+      Math.floor(state.spatzen) === 1 ? "Spatz" : "Spatzen"
+    } – Spatzi Clicker`;
     miniCount.textContent = fmt(state.spatzen);
   }
   // alle je gesammelten Spatzen, auch die schon ausgegebenen
@@ -284,7 +305,10 @@ function render(force = false) {
     shownTotal = total;
     const [number, ...rest] = total.split(" ");
     totalEl.textContent = number;
-    totalUnitEl.textContent = [...rest, Math.floor(state.total) === 1 ? "Spatz" : "Spatzen"].join(" ");
+    totalUnitEl.textContent = [
+      ...rest,
+      Math.floor(state.total) === 1 ? "Spatz" : "Spatzen",
+    ].join(" ");
   }
   spsEl.textContent = fmt(perSecond() * boost(), { decimals: true });
   miniSps.textContent = spsEl.textContent;
@@ -317,7 +341,10 @@ function catchUp() {
   if (away < 5 || sps <= 0) return;
   const amount = sps * Math.min(away, OFFLINE_MAX * 3600);
   earn(amount);
-  toast("Während du weg warst", `Deine Vögel haben ${fmt(amount, { long: true })} Spatzen gesammelt.`);
+  toast(
+    "Während du weg warst",
+    `Deine Vögel haben ${fmt(amount, { long: true })} Spatzen gesammelt.`
+  );
 }
 
 document.addEventListener("visibilitychange", () => {
@@ -340,28 +367,37 @@ gameResetStart.addEventListener("click", () => {
   gameResetBox.hidden = false;
   gameResetBox.querySelector("[data-spatzi-reset-no]").focus();
 });
-gameResetBox.querySelector("[data-spatzi-reset-no]").addEventListener("click", () => {
-  gameResetBox.hidden = true;
-  gameResetStart.hidden = false;
-  gameResetStart.focus();
-});
-gameResetBox.querySelector("[data-spatzi-reset-yes]").addEventListener("click", () => {
-  state = fresh();
-  save();
-  gameResetBox.hidden = true;
-  gameResetStart.hidden = false;
-  render(true);
-  toast("Zurückgesetzt", "Alles auf null. Viel Spass beim Klicken!");
-});
+gameResetBox
+  .querySelector("[data-spatzi-reset-no]")
+  .addEventListener("click", () => {
+    gameResetBox.hidden = true;
+    gameResetStart.hidden = false;
+    gameResetStart.focus();
+  });
+gameResetBox
+  .querySelector("[data-spatzi-reset-yes]")
+  .addEventListener("click", () => {
+    state = fresh();
+    save();
+    gameResetBox.hidden = true;
+    gameResetStart.hidden = false;
+    render(true);
+    toast("Zurückgesetzt", "Alles auf null. Viel Spass beim Klicken!");
+  });
 
 /* ---------- Regenbogenwurm und Regenbogen-Rausch ---------- */
 
 const rainbow = document.querySelector("[data-spatzi-rainbow]");
 const boostBox = document.querySelector("[data-spatzi-boost]");
 const boostTime = document.querySelector("[data-spatzi-boost-time]");
-document.querySelector("[data-spatzi-boost-times]").textContent = `×${BOOST.times}`;
-const randomWait = () => BOOST.every[0] + Math.random() * (BOOST.every[1] - BOOST.every[0]);
-let nextWorm = new URLSearchParams(location.search).has("regenbogen") ? 2 : randomWait();
+document.querySelector(
+  "[data-spatzi-boost-times]"
+).textContent = `×${BOOST.times}`;
+const randomWait = () =>
+  BOOST.every[0] + Math.random() * (BOOST.every[1] - BOOST.every[0]);
+let nextWorm = new URLSearchParams(location.search).has("regenbogen")
+  ? 2
+  : randomWait();
 let worm = null;
 let boostTimer = 0;
 
@@ -369,23 +405,54 @@ let boostTimer = 0;
    SPINE ist seine Mittellinie (dicker Kopf links, dünner Schwanz rechts, der sich hochringelt).
    Jedes Bild wird sie leicht gewellt, und drawWorm() rechnet daraus Umriss, Rillen,
    Glanz und Zuckerkörner neu. So biegt sich der ganze Körper wie Gummi. */
-const SPINE = [[38, 112], [78, 88], [124, 78], [170, 94], [212, 116], [256, 120], [290, 100], [306, 70], [306, 40]];
-const GUMMI = ["#ff5baa", "#ff9a4d", "#ffe14d", "#5ee89a", "#4dd6ff", "#9b7bff", "#ff5baa"];
+const SPINE = [
+  [38, 112],
+  [78, 88],
+  [124, 78],
+  [170, 94],
+  [212, 116],
+  [256, 120],
+  [290, 100],
+  [306, 70],
+  [306, 40],
+];
+const GUMMI = [
+  "#ff5baa",
+  "#ff9a4d",
+  "#ffe14d",
+  "#5ee89a",
+  "#4dd6ff",
+  "#9b7bff",
+  "#ff5baa",
+];
 const RINGS = 12;
 // Zuckerkörner: [Stelle entlang dem Wurm 0–1, quer dazu -0.4–0.4, Drehung]
-const SUGAR = Array.from({ length: 44 }, () => [0.03 + Math.random() * 0.9, (Math.random() - 0.5) * 0.8, Math.random() * 90]);
+const SUGAR = Array.from({ length: 44 }, () => [
+  0.03 + Math.random() * 0.9,
+  (Math.random() - 0.5) * 0.8,
+  Math.random() * 90,
+]);
 const stillMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function wormSvg() {
-  const stops = GUMMI.map((color, i) => `<stop offset="${(i / (GUMMI.length - 1)).toFixed(2)}" stop-color="${color}"/>`).join("");
+  const stops = GUMMI.map(
+    (color, i) =>
+      `<stop offset="${(i / (GUMMI.length - 1)).toFixed(
+        2
+      )}" stop-color="${color}"/>`
+  ).join("");
   return `<svg viewBox="0 0 340 160" aria-hidden="true">
     <defs><linearGradient id="gummi-farben" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="0" spreadMethod="repeat">${stops}</linearGradient></defs>
     <path class="gummi__body" fill="url(#gummi-farben)" fill-opacity="0.92"/>
     <path class="gummi__frost" fill="#fff" opacity="0.16"/>
-    <g class="gummi__rings" fill="none" stroke="#fff" stroke-opacity="0.32" stroke-width="1.6" stroke-linecap="round">${"<path/>".repeat(RINGS)}</g>
+    <g class="gummi__rings" fill="none" stroke="#fff" stroke-opacity="0.32" stroke-width="1.6" stroke-linecap="round">${"<path/>".repeat(
+      RINGS
+    )}</g>
     <path class="gummi__shine-soft" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="7" stroke-linecap="round"/>
     <path class="gummi__shine" fill="none" stroke="#fff" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/>
-    <g class="gummi__sugar" fill="#fff">${'<rect x="-1.6" y="-1.6" width="3.2" height="3.2" rx="0.6"/>'.repeat(SUGAR.length)}</g>
+    <g class="gummi__sugar" fill="#fff">${'<rect x="-1.6" y="-1.6" width="3.2" height="3.2" rx="0.6"/>'.repeat(
+      SUGAR.length
+    )}</g>
   </svg>`;
 }
 
@@ -398,10 +465,24 @@ function wormLine(t) {
   });
   const line = [];
   for (let i = 0; i < p.length - 1; i++) {
-    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c;
+    const a = p[i - 1] || p[i],
+      b = p[i],
+      c = p[i + 1],
+      d = p[i + 2] || c;
     for (let s = 0; s < 10; s++) {
-      const u = s / 10, u2 = u * u, u3 = u2 * u;
-      line.push([0, 1].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u3)));
+      const u = s / 10,
+        u2 = u * u,
+        u3 = u2 * u;
+      line.push(
+        [0, 1].map(
+          (j) =>
+            0.5 *
+            (2 * b[j] +
+              (c[j] - a[j]) * u +
+              (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u2 +
+              (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u3)
+        )
+      );
     }
   }
   line.push(p[p.length - 1]);
@@ -411,36 +492,68 @@ function wormLine(t) {
 function drawWorm(el, t) {
   const c = wormLine(t);
   const n = c.length - 1;
-  const width = (k) => { const f = k / n; return 40 - 20 * f - (f > 0.85 ? (f - 0.85) * 40 : 0); };
+  const width = (k) => {
+    const f = k / n;
+    return 40 - 20 * f - (f > 0.85 ? (f - 0.85) * 40 : 0);
+  };
   const normal = c.map((_, k) => {
-    const a = c[Math.max(0, k - 1)], b = c[Math.min(n, k + 1)];
-    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+    const a = c[Math.max(0, k - 1)],
+      b = c[Math.min(n, k + 1)];
+    const dx = b[0] - a[0],
+      dy = b[1] - a[1],
+      l = Math.hypot(dx, dy) || 1;
     return [-dy / l, dx / l];
   });
-  const at = (k, across) => [c[k][0] + normal[k][0] * width(k) * across, c[k][1] + normal[k][1] * width(k) * across];
+  const at = (k, across) => [
+    c[k][0] + normal[k][0] * width(k) * across,
+    c[k][1] + normal[k][1] * width(k) * across,
+  ];
   const pt = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
   const L = c.map((_, k) => at(k, 0.5)); // die eine Seite
   const R = c.map((_, k) => at(k, -0.5)); // die andere
-  const capHead = width(0) / 2, capTail = width(n) / 2;
-  const body = `M${L.map(pt).join(" L")} A${capTail} ${capTail} 0 0 0 ${pt(R[n])} L${[...R].reverse().map(pt).join(" L")} A${capHead} ${capHead} 0 0 0 ${pt(L[0])}Z`;
+  const capHead = width(0) / 2,
+    capTail = width(n) / 2;
+  const body = `M${L.map(pt).join(" L")} A${capTail} ${capTail} 0 0 0 ${pt(
+    R[n]
+  )} L${[...R].reverse().map(pt).join(" L")} A${capHead} ${capHead} 0 0 0 ${pt(
+    L[0]
+  )}Z`;
   el.querySelector(".gummi__body").setAttribute("d", body);
   el.querySelector(".gummi__frost").setAttribute("d", body);
   // weiche Rillen quer über den Körper, leicht nach vorn gebogen
   el.querySelectorAll(".gummi__rings path").forEach((ring, i) => {
     const k = Math.round(6 + (i * (n - 12)) / RINGS);
     const k2 = Math.min(n, k + 1);
-    const bend = [c[k][0] + (c[k2][0] - c[k][0]) * 2.4, c[k][1] + (c[k2][1] - c[k][1]) * 2.4];
+    const bend = [
+      c[k][0] + (c[k2][0] - c[k][0]) * 2.4,
+      c[k][1] + (c[k2][1] - c[k][1]) * 2.4,
+    ];
     ring.setAttribute("d", `M${pt(L[k])} Q${pt(bend)} ${pt(R[k])}`);
   });
-  const along = (from, to, across) => `M${c.slice(from, to).map((_, i) => pt(at(i + from, across))).join(" L")}`;
-  el.querySelector(".gummi__shine-soft").setAttribute("d", along(3, n - 6, -0.22));
+  const along = (from, to, across) =>
+    `M${c
+      .slice(from, to)
+      .map((_, i) => pt(at(i + from, across)))
+      .join(" L")}`;
+  el.querySelector(".gummi__shine-soft").setAttribute(
+    "d",
+    along(3, n - 6, -0.22)
+  );
   el.querySelector(".gummi__shine").setAttribute("d", along(6, n - 14, -0.3));
   el.querySelectorAll(".gummi__sugar rect").forEach((grain, i) => {
     const [where, across, turn] = SUGAR[i];
-    grain.setAttribute("transform", `translate(${pt(at(Math.round(where * n), across))}) rotate(${turn.toFixed(0)})`);
+    grain.setAttribute(
+      "transform",
+      `translate(${pt(
+        at(Math.round(where * n), across)
+      )}) rotate(${turn.toFixed(0)})`
+    );
   });
   // Farben fliessen langsam durch den Körper
-  el.querySelector("#gummi-farben").setAttribute("gradientTransform", `translate(${((t * 45) % 200).toFixed(1)} 0)`);
+  el.querySelector("#gummi-farben").setAttribute(
+    "gradientTransform",
+    `translate(${((t * 45) % 200).toFixed(1)} 0)`
+  );
 }
 
 function animateWorm(now) {
@@ -460,7 +573,10 @@ function showWorm() {
   worm = document.createElement("button");
   worm.type = "button";
   worm.className = "spatzi-worm";
-  worm.setAttribute("aria-label", `Regenbogenwurm anklicken: ${BOOST.seconds} Sekunden lang ${BOOST.times}-mal so viele Spatzen`);
+  worm.setAttribute(
+    "aria-label",
+    `Regenbogenwurm anklicken: ${BOOST.seconds} Sekunden lang ${BOOST.times}-mal so viele Spatzen`
+  );
   worm.innerHTML = `<span class="spatzi-worm__body">${wormSvg()}</span>`;
   // irgendwo im sichtbaren Bereich, nicht unter der Kopfzeile oder der Handy-Leiste
   const top = 90;
@@ -474,7 +590,10 @@ function showWorm() {
   if (!stillMotion.matches) requestAnimationFrame(animateWorm); // bei "weniger Bewegung" bleibt er still
   status.textContent = "Ein Regenbogenwurm ist aufgetaucht!";
   const own = worm;
-  setTimeout(() => own === worm && own.classList.add("is-leaving"), (BOOST.stays - 3) * 1000); // blinkt: gleich weg
+  setTimeout(
+    () => own === worm && own.classList.add("is-leaving"),
+    (BOOST.stays - 3) * 1000
+  ); // blinkt: gleich weg
   setTimeout(() => own === worm && removeWorm(), BOOST.stays * 1000);
 }
 
@@ -524,8 +643,13 @@ function startBoost() {
   void boostBox.offsetWidth;
   boostBox.classList.add("is-running");
   // drei Pieps, immer höher
-  [1, 1.26, 1.5].forEach((rate, i) => setTimeout(() => sfx.play("sound/peep.mp3", { volume: 0.5, rate }), i * 110));
-  toast("Regenbogenwurm!", `${BOOST.seconds} Sekunden lang zählt alles ${BOOST.times}-mal.`);
+  [1, 1.26, 1.5].forEach((rate, i) =>
+    setTimeout(() => sfx.play("sound/peep.mp3", { volume: 0.5, rate }), i * 110)
+  );
+  toast(
+    "Regenbogenwurm!",
+    `${BOOST.seconds} Sekunden lang zählt alles ${BOOST.times}-mal.`
+  );
   status.textContent = `Regenbogen-Rausch: ${BOOST.seconds} Sekunden lang ${BOOST.times}-mal so viele Spatzen.`;
   render(true);
   clearInterval(boostTimer);

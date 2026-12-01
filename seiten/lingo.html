@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spatzolingo – MMP Premium</title>
+    <link rel="icon" href="../img/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../img/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+    <meta
+      name="description"
+      content="Spatzolingo: Lern unser Spatzenlingo aus Berlin in drei Runden. Das Wort-Minigame von MMP Premium."
+    />
+    <!-- Schriften liegen auf unserem Server (fonts/), nicht bei Google -->
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="page-lingo">
+    <!-- ============ KOPFZEILE (gleich wie im Portfolio, ohne Scroll-Fortschritt) ============ -->
+    <header class="site-header is-solid">
+      <a
+        class="brand"
+        href="../index.html"
+        aria-label="MMP Premium, zurück zum Portfolio"
+      >
+        <img src="../img/vogel.png" alt="" width="36" height="44" />
+        <span>MMP PREMIUM</span>
+      </a>
+      <div class="site-header__actions">
+        <button
+          class="achievements"
+          type="button"
+          data-achievements-open
+          aria-haspopup="dialog"
+          aria-label="Achievements anzeigen"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2.5l2.9 6.2 6.8.7-5.1 4.6 1.4 6.7L12 17.3l-6 3.4 1.4-6.7-5.1-4.6 6.8-.7z"
+            />
+          </svg>
+          <span data-achievement-count>0/11</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ SPATZOLINGO ============ -->
+    <!-- Spiel: js/lingo.js. Wörter, falsche Antworten und Sätze stehen dort oben in WOERTER und SAETZE. -->
+    <main class="lingo-page">
+      <a class="flappy__back" href="../index.html#berlin">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+        Zurück nach Berlin
+      </a>
+
+      <section class="lingo-game" aria-labelledby="lingo-title">
+        <!-- Leiste während der Lektion: Herzen, Fortschritt, Zeit -->
+        <div class="lingo-bar" data-lingo-bar hidden>
+          <p class="lingo-hearts" data-lingo-hearts></p>
+          <div class="lingo-progress" aria-hidden="true">
+            <span data-lingo-progress></span>
+          </div>
+          <p class="lingo-time" aria-label="Zeit">
+            <span data-lingo-time>0:00</span>
+          </p>
+        </div>
+
+        <!-- Start -->
+        <div class="lingo-screen lingo-screen--start" data-screen="start">
+          <p class="lingo-kicker">Minigame · Spatzenlingo</p>
+          <h1 id="lingo-title">Spatzolingo</h1>
+          <p class="lingo-intro">
+            In Berlin entstand unser eigenes Lingo. Klingt einfach, wenn man
+            Englisch kann? Für echt nicht. Drei Runden, drei Herzen, und die
+            Zeit läuft.
+          </p>
+          <ol class="lingo-rounds">
+            <li><b>Verbinden</b> Wort und Spatzenlingo zusammenbringen</li>
+            <li><b>Nur Spatzen wissen's</b> nur eine Übersetzung ist echt</li>
+            <li><b>Satzbau</b> ganze Sätze aus Kärtchen legen</li>
+          </ol>
+          <button class="btn btn--primary" type="button" data-lingo-start>
+            Lektion starten
+          </button>
+          <p class="lingo-best" data-lingo-best hidden></p>
+        </div>
+
+        <!-- Runde 1: Verbinden -->
+        <div class="lingo-screen" data-screen="match" hidden>
+          <p class="lingo-kicker">Runde 1 von 3</p>
+          <h2>Verbinden</h2>
+          <p class="lingo-task">
+            Tipp ein Wort an und dann seine Übersetzung. Falsch kostet 5
+            Sekunden.
+          </p>
+          <div class="lingo-match">
+            <ul data-match="en" aria-label="Wörter"></ul>
+            <ul data-match="sp" aria-label="Spatzenlingo"></ul>
+          </div>
+        </div>
+
+        <!-- Runde 2: eine von vier -->
+        <div class="lingo-screen" data-screen="quiz" hidden>
+          <p class="lingo-kicker">
+            Runde 2 von 3 · <span data-quiz-count></span>
+          </p>
+          <h2>Nur Spatzen wissen's</h2>
+          <p class="lingo-task">Was heisst das auf Spatzenlingo?</p>
+          <p class="lingo-word" data-quiz-word></p>
+          <div class="lingo-options" data-quiz-options></div>
+        </div>
+
+        <!-- Runde 3: Satzbau -->
+        <div class="lingo-screen" data-screen="build" hidden>
+          <p class="lingo-kicker">
+            Runde 3 von 3 · <span data-build-count></span>
+          </p>
+          <h2>Satzbau</h2>
+          <p class="lingo-task">
+            Übersetz den Satz ins Spatzenlingo. Antippen legt ein Kärtchen hin,
+            nochmal antippen nimmt es weg.
+          </p>
+          <p class="lingo-word lingo-word--sentence" data-build-sentence></p>
+          <div
+            class="lingo-answer"
+            data-build-answer
+            aria-label="Deine Antwort"
+          ></div>
+          <div class="lingo-tiles" data-build-tiles aria-label="Kärtchen"></div>
+          <button
+            class="btn btn--primary"
+            type="button"
+            data-build-check
+            disabled
+          >
+            Prüfen
+          </button>
+        </div>
+
+        <!-- Rückmeldung nach jeder Antwort in Runde 2 und 3 -->
+        <div class="lingo-feedback" data-lingo-feedback hidden>
+          <div>
+            <p class="lingo-feedback__title" data-feedback-title></p>
+            <p class="lingo-feedback__text" data-feedback-text></p>
+          </div>
+          <button class="btn" type="button" data-feedback-next>Weiter</button>
+        </div>
+
+        <!-- Keine Herzen mehr -->
+        <div class="lingo-screen lingo-screen--start" data-screen="lost" hidden>
+          <p class="lingo-kicker">Lektion vorbei</p>
+          <h2>Keine Herzen mehr</h2>
+          <p class="lingo-intro">
+            Für echt? Schau dir die Spatzenlingo-Karte in Berlin nochmal an und
+            versuch's gleich wieder.
+          </p>
+          <button class="btn btn--primary" type="button" data-lingo-start>
+            Nochmal versuchen
+          </button>
+        </div>
+
+        <!-- Geschafft: Zertifikat -->
+        <div class="lingo-screen" data-screen="done" hidden>
+          <article class="lingo-cert" aria-labelledby="cert-title">
+            <img
+              class="lingo-cert__seal"
+              src="../img/vogel.png"
+              alt=""
+              width="72"
+              height="88"
+            />
+            <p class="lingo-kicker">MMP Premium · Berlin</p>
+            <h2 id="cert-title">Spatzenlingo-Zertifikat</h2>
+            <p>Hiermit bestätigen wir, dass</p>
+            <label class="lingo-cert__name">
+              <span class="visually-hidden">Dein Name fürs Zertifikat</span>
+              <input
+                type="text"
+                maxlength="24"
+                placeholder="Dein Name"
+                autocomplete="nickname"
+                data-cert-name
+              />
+            </label>
+            <p>Spatzenlingo spricht. Niveau:</p>
+            <p class="lingo-cert__level" data-cert-level></p>
+            <dl class="lingo-cert__stats">
+              <div>
+                <dt>Zeit</dt>
+                <dd data-cert-time></dd>
+              </div>
+              <div>
+                <dt>Herzen</dt>
+                <dd data-cert-hearts></dd>
+              </div>
+              <div>
+                <dt>Fehler</dt>
+                <dd data-cert-errors></dd>
+              </div>
+            </dl>
+            <p class="lingo-cert__sign">Naim &amp; Robin, Spatzen</p>
+          </article>
+          <p class="lingo-best" data-cert-best></p>
+          <div class="lingo-actions">
+            <button class="btn btn--primary" type="button" data-lingo-start>
+              Nochmal spielen
+            </button>
+            <a class="btn btn--secondary" href="../index.html#berlin"
+              >Zurück nach Berlin</a
+            >
+          </div>
+        </div>
+
+        <!-- Für Screenreader: was gerade passiert ist -->
+        <p class="visually-hidden" data-lingo-status aria-live="polite"></p>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <p class="site-footer__brand">MMP PREMIUM</p>
+      <ul class="site-footer__links">
+        <li>
+          <a
+            href="https://www.instagram.com/mmp_premium"
+            target="_blank"
+            rel="noopener"
+            >Instagram @mmp_premium</a
+          >
+        </li>
+        <li><a href="../index.html">Zurück zum Portfolio</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li>
+          <button class="footer-cookie" type="button" data-welcome-open>
+            Cookies
+          </button>
+        </li>
+      </ul>
+      <p class="site-footer__credits">
+        Naim de Amri und Robin Uliten. Interaktive Medien 5, FH Graubünden,
+        HS26.
+      </p>
+    </footer>
+
+    <!-- Achievements-Übersicht (Klick auf den Zähler oben rechts). Die Liste baut shared.js. -->
+    <dialog
+      class="achievements-dialog"
+      data-achievements-dialog
+      aria-labelledby="achievements-title"
+    >
+      <header class="achievements-dialog__head">
+        <h2 id="achievements-title">Achievements</h2>
+        <form method="dialog">
+          <button
+            class="achievements-dialog__close close-x"
+            aria-label="Achievements schliessen"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </form>
+      </header>
+      <p class="achievements-dialog__count" data-achievements-summary></p>
+      <div class="progress progress--gold">
+        <span data-achievements-progress></span>
+      </div>
+      <ul class="achievement-list" data-achievements-list></ul>
+
+      <!-- Erscheint erst, wenn alle gefunden sind. Zurücksetzen mit kurzer Bestätigung. -->
+      <div class="achievements-reset" data-achievements-reset hidden>
+        <button
+          class="achievements-reset__start"
+          type="button"
+          data-reset-start
+        >
+          Achievements nochmal neu suchen
+        </button>
+        <div class="achievements-reset__confirm" data-reset-confirm-box hidden>
+          <p>Alle Achievements werden zurückgesetzt. Wosch ds würk Spatz?</p>
+          <div class="achievements-reset__buttons">
+            <button class="btn btn--primary" type="button" data-reset-confirm>
+              Ja, neu suchen
+            </button>
+            <button class="btn btn--secondary" type="button" data-reset-cancel>
+              Abbrechen
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Meldungen, z. B. "Achievement gefunden" -->
+    <div class="toasts" data-toasts aria-live="polite"></div>
+
+    <script src="../js/shared.js"></script>
+    <script src="../js/lingo.js"></script>
+  </body>
+</html>

@@ -43,7 +43,10 @@ function setSound(on) {
 }
 function showSoundState(button) {
   button.setAttribute("aria-pressed", String(soundOn));
-  button.setAttribute("aria-label", soundOn ? "Ton ausschalten" : "Ton einschalten");
+  button.setAttribute(
+    "aria-label",
+    soundOn ? "Ton ausschalten" : "Ton einschalten"
+  );
   button.classList.toggle("is-off", !soundOn);
 }
 
@@ -158,7 +161,10 @@ const sfx = (() => {
     const go = () => {
       const ready = buffers.get(path);
       if (ready) start(path, ready, volume, rate);
-      else buffer(path).then((decoded) => decoded && start(path, decoded, volume, rate)); // erstes Mal: kurz dekodieren
+      else
+        buffer(path).then(
+          (decoded) => decoded && start(path, decoded, volume, rate)
+        ); // erstes Mal: kurz dekodieren
     };
     if (ctx.state === "running") go();
     else {
@@ -204,7 +210,7 @@ const HAND = [
   ".....BGWWWWWWWGB..",
   "......BWWWWWWGB...",
   "......BGGGGGGGB...",
-  "......BBBBBBBBB..."
+  "......BBBBBBBBB...",
 ];
 
 function pixelSvg(rows) {
@@ -214,13 +220,14 @@ function pixelSvg(rows) {
   rows.forEach((row, y) => {
     // gleiche Pixel nebeneinander als ein Rechteck (weniger Elemente)
     row.replace(/(B+|W+|G+)/g, (run, _m, x) => {
-      rects += `<rect x="${x}" y="${y}" width="${run.length}" height="1" fill="${colors[run[0]]}"/>`;
+      rects += `<rect x="${x}" y="${y}" width="${
+        run.length
+      }" height="1" fill="${colors[run[0]]}"/>`;
       return run;
     });
   });
   return `<svg viewBox="0 0 ${w} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
 }
-
 
 // Fortschrittsbalken über transform statt width: der Browser muss dafür nichts neu anordnen
 function setBar(el, progress) {
@@ -297,6 +304,11 @@ const ACHIEVEMENTS = {
     done: "Eine Million Spatzen im Spatzi Clicker gesammelt.",
     hint: "Klick, klick, klick … und dann noch ein paar Millionen Mal.",
   }, // wird in spatzi.js freigeschaltet
+  lingo: {
+    name: "Lingo-Spatz",
+    done: "Das Spatzenlingo-Zertifikat geholt.",
+    hint: "In Berlin entstand eine eigene Sprache. Sprichst du sie?",
+  }, // wird in lingo.js freigeschaltet
 };
 const STORAGE_KEY = "mmp_achievements";
 
@@ -495,7 +507,9 @@ function showWelcome({ manual = false } = {}) {
   dialog.className = "welcome";
   dialog.setAttribute("aria-labelledby", "welcome-title");
   dialog.innerHTML = `
-    <img class="welcome__bird" src="${asset("img/vogel.png")}" alt="" width="96" height="117" />
+    <img class="welcome__bird" src="${asset(
+      "img/vogel.png"
+    )}" alt="" width="96" height="117" />
     <h2 id="welcome-title">Hoi, schön bisch da!</h2>
     <p class="welcome__lead">
       Hier piepst, jault und klickt es an allen Ecken. Am meisten Spass macht es mit Ton.
@@ -515,7 +529,9 @@ function showWelcome({ manual = false } = {}) {
       ${COOKIE}
       <span>
         Wir sammeln keine Cookies: kein Tracking, keine Werbung.
-        <a href="${asset("seiten/spatzi.html")}" data-welcome-more>Mehr erfahren</a>
+        <a href="${asset(
+          "seiten/spatzi.html"
+        )}" data-welcome-more>Mehr erfahren</a>
       </span>
     </p>`;
   document.body.append(dialog);
@@ -532,7 +548,9 @@ function showWelcome({ manual = false } = {}) {
       playPeepOnce(); // hört man nur mit Ton
     })
   );
-  dialog.querySelector("[data-welcome-more]").addEventListener("click", () => done(manual ? soundOn : true));
+  dialog
+    .querySelector("[data-welcome-more]")
+    .addEventListener("click", () => done(manual ? soundOn : true));
   dialog.addEventListener("cancel", (event) => event.preventDefault()); // kein Schliessen mit Escape
   // Browser lassen beim zweiten Escape trotzdem schliessen: dann wie "Mit Ton", ohne Piepsen
   dialog.addEventListener("close", () => {
@@ -544,7 +562,10 @@ function showWelcome({ manual = false } = {}) {
   dialog.querySelector("[data-welcome='on']").focus();
 }
 
-if (store.get(WELCOME_KEY) !== "1" && !document.body.hasAttribute("data-no-welcome")) {
+if (
+  store.get(WELCOME_KEY) !== "1" &&
+  !document.body.hasAttribute("data-no-welcome")
+) {
   showWelcome();
 }
 

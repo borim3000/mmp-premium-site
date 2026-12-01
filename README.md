@@ -16,35 +16,36 @@ _Zwei bis drei Sätze: Was ist die Seite, für wen ist sie, was erlebt man beim 
 
 ## Aufbau der Seite
 
-| Abschnitt                  | Inhalt                                                                         | Scrollytelling                                                                                                  |
-| -------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| Hero                       | Bergbild, Content Portfolio, zugeklapptes Labubuech                            | Parallax, Vogel wechselt zum Flugbild und fliegt ein Stück weg                                                  |
-| Featured                   | ISE MAA, unser neues Format in 3 Folgen auf YouTube                            | Pinker Vorhang geht auf, dann gepinnt: Folgen legen sich als Kartenstapel übereinander, Folgen-Navigation links |
-| 01 L.I.F.T                 | Hopecore-Edit als eigenes MP4                                                  | Eigener Player in Pink (Play, Zeitleiste, Ton, Vollbild); stoppt beim Wegscrollen                               |
-| 02 Berlin                  | Blockwoche, Recaps, Umfrage, Carousels, BTS, Spatzenlingo und das Projektvideo | Gepinnt, Galerie fährt seitwärts; Reels als Schlaufe (Klick öffnet Instagram), Carousels zum Blättern           |
-| 03 Multimedia Awards 2025  | Dabei als Gäste: Recap + Voxpop als Reel (video/awards/)                       | Pokal, Text und Reel fliegen beim Hineinscrollen ein; Link führt zum Finale                                      |
-| 04 Rotterdam               | Trailer, 2 Recaps und 3 Carousels (Beachdays, Kochen für 20 Personen)        | Gepinnt, Galerie fährt seitwärts; Reels als Schlaufe (Klick öffnet Instagram), Carousels zum Blättern; pinker Spatz → Flappy Spatz |
-| 05 Digezz                  | Cuschinar Difficil, 6 Folgen auf YouTube, mit Illustration pro Gericht         | Gepinnt, Folgen fahren seitwärts, Illustrationen springen auf die Karten, Video stoppt beim Wegscrollen         |
-| Finale: Multimedia Award 2026 | Nominiert mit Cuschinar Difficil, Film, Video & Animation; 17.12.2026, THE HALL Dübendorf | Gepinnt: Umschlag öffnet sich, Karte kommt heraus; Countdown; Knopf «Drück eus de Duume» mit Zähler (php/daumen.php) |
-| Stay tuned                 | Ausblick                                                                       | Satz fährt beim Scrollen durchs Bild                                                                            |
-| Labubuech                  | Gästebuch als Buch-Pop-up: mit Pfeilen blättern, 2 Minuten pro Tag schreiben   | Lesezeichen öffnet das Buch, Seiten klappen beim Blättern um                                                    |
-| Flappy Spatz (seiten/flappy.html) | Minigame mit unserem Spatz, eigene Seite                                | Canvas-Spiel: pinke Säulen, Berge ziehen als Parallaxe vorbei, lokaler Rekord, Bestenliste (Top 10) mit Datenbank |
-| Spatzi Clicker (seiten/spatzi.html) | Minigame à la Cookie Clicker, erreichbar über «Mehr erfahren» im Willkommens-Pop-up | Spatz anklicken, Vogelwarte (10 Vögel sammeln von selbst) und Vogelfutter (10× mehr pro Klick), Spielstand im Browser, Vögel sammeln auch weiter, wenn die Seite zu ist (max. 8 h) |
-| Willkommen (alle Seiten)   | Pop-up beim ersten Besuch: mit Ton, am besten auf dem Laptop, keine Tracking-Cookies | Der Klick auf «Mit Ton» oder «Ohne Ton» erlaubt dem Browser den Ton; Lautsprecher oben rechts schaltet ihn später um |
+| Abschnitt                           | Inhalt                                                                                    | Scrollytelling                                                                                                                                                                     |
+| ----------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero                                | Bergbild, Content Portfolio, zugeklapptes Labubuech                                       | Parallax, Vogel wechselt zum Flugbild und fliegt ein Stück weg                                                                                                                     |
+| Featured                            | ISE MAA, unser neues Format in 3 Folgen auf YouTube                                       | Pinker Vorhang geht auf, dann gepinnt: Folgen legen sich als Kartenstapel übereinander, Folgen-Navigation links                                                                    |
+| 01 L.I.F.T                          | Hopecore-Edit als eigenes MP4                                                             | Eigener Player in Pink (Play, Zeitleiste, Ton, Vollbild); stoppt beim Wegscrollen                                                                                                  |
+| 02 Berlin                           | Blockwoche, Recaps, Umfrage, Carousels, BTS, Spatzenlingo und das Projektvideo            | Gepinnt, Galerie fährt seitwärts; Reels als Schlaufe (Klick öffnet Instagram), Carousels zum Blättern                                                                              |
+| 03 Multimedia Awards 2025           | Dabei als Gäste: Recap + Voxpop als Reel (video/awards/)                                  | Pokal, Text und Reel fliegen beim Hineinscrollen ein; Link führt zum Finale                                                                                                        |
+| 04 Rotterdam                        | Trailer, 2 Recaps und 3 Carousels (Beachdays, Kochen für 20 Personen)                     | Gepinnt, Galerie fährt seitwärts; Reels als Schlaufe (Klick öffnet Instagram), Carousels zum Blättern; pinker Spatz → Flappy Spatz                                                 |
+| 05 Digezz                           | Cuschinar Difficil, 6 Folgen auf YouTube, mit Illustration pro Gericht                    | Gepinnt, Folgen fahren seitwärts, Illustrationen springen auf die Karten, Video stoppt beim Wegscrollen                                                                            |
+| Finale: Multimedia Award 2026       | Nominiert mit Cuschinar Difficil, Film, Video & Animation; 17.12.2026, THE HALL Dübendorf | Gepinnt: Umschlag öffnet sich, Karte kommt heraus; Countdown; Knopf «Drück eus de Duume» mit Zähler (php/daumen.php)                                                               |
+| Stay tuned                          | Ausblick                                                                                  | Satz fährt beim Scrollen durchs Bild                                                                                                                                               |
+| Labubuech                           | Gästebuch als Buch-Pop-up: mit Pfeilen blättern, 2 Minuten pro Tag schreiben              | Lesezeichen öffnet das Buch, Seiten klappen beim Blättern um                                                                                                                       |
+| Flappy Spatz (seiten/flappy.html)   | Minigame mit unserem Spatz, eigene Seite                                                  | Canvas-Spiel: pinke Säulen, Berge ziehen als Parallaxe vorbei, lokaler Rekord, Bestenliste (Top 10) mit Datenbank                                                                  |
+| Spatzi Clicker (seiten/spatzi.html) | Minigame à la Cookie Clicker, erreichbar über «Mehr erfahren» im Willkommens-Pop-up       | Spatz anklicken, Vogelwarte (10 Vögel sammeln von selbst) und Vogelfutter (10× mehr pro Klick), Spielstand im Browser, Vögel sammeln auch weiter, wenn die Seite zu ist (max. 8 h) |
+| Spatzolingo (seiten/lingo.html)     | Minigame zu unserem Spatzenlingo, Link auf der Spatzenlingo-Karte im Berlin-Kapitel       | 3 Runden: Verbinden, «Nur Spatzen wissen's» (eine von vier Übersetzungen ist echt), Satzbau mit Kärtchen; 3 Herzen, Zeit, Zertifikat mit Name, Bestzeit im Browser                 |
+| Willkommen (alle Seiten)            | Pop-up beim ersten Besuch: mit Ton, am besten auf dem Laptop, keine Tracking-Cookies      | Der Klick auf «Mit Ton» oder «Ohne Ton» erlaubt dem Browser den Ton; Lautsprecher oben rechts schaltet ihn später um                                                               |
 
 ## Technologien
 
-| Technologie                                                  | Wofür                                                         |
-| ------------------------------------------------------------ | ------------------------------------------------------------- |
-| HTML, CSS, JavaScript                                        | ganze Seite                                                   |
-| [GSAP](https://gsap.com) und ScrollTrigger                   | Scrollytelling                                                |
-| YouTube-Einbettung (youtube-nocookie)                        | Featured, Berlin, Awards und Digezz                           |
-| Instagram-Einbettung (embed.js)                              | Bereit für weitere Beiträge, im Moment nicht im Einsatz       |
-| [canvas-confetti](https://github.com/catdad/canvas-confetti) | Konfetti auf der Gewinnseite                                  |
-| Canvas 2D und Web Audio API                                  | Spiel Flappy Spatz (js/flappy.js), Ton für Punkte             |
-| localStorage                                                 | Achievements, Flappy-Rekord, Spatzi-Spielstand, Ton an/aus (nur im eigenen Browser) |
-| Eigene Schriften (fonts/, von [Fontsource](https://fontsource.org)) | Bodoni Moda, Hanken Grotesk, Unbounded, Monoton, ohne Google Fonts |
-| PHP (PDO) und MySQL                                          | Labubuech: Einträge laden und speichern, Regeln prüfen        |
+| Technologie                                                         | Wofür                                                                                                     |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| HTML, CSS, JavaScript                                               | ganze Seite                                                                                               |
+| [GSAP](https://gsap.com) und ScrollTrigger                          | Scrollytelling                                                                                            |
+| YouTube-Einbettung (youtube-nocookie)                               | Featured, Berlin, Awards und Digezz                                                                       |
+| Instagram-Einbettung (embed.js)                                     | Bereit für weitere Beiträge, im Moment nicht im Einsatz                                                   |
+| [canvas-confetti](https://github.com/catdad/canvas-confetti)        | Konfetti auf der Gewinnseite                                                                              |
+| Canvas 2D und Web Audio API                                         | Spiel Flappy Spatz (js/flappy.js), Ton für Punkte                                                         |
+| localStorage                                                        | Achievements, Flappy-Rekord, Spatzi-Spielstand, Spatzolingo-Bestzeit, Ton an/aus (nur im eigenen Browser) |
+| Eigene Schriften (fonts/, von [Fontsource](https://fontsource.org)) | Bodoni Moda, Hanken Grotesk, Unbounded, Monoton, ohne Google Fonts                                        |
+| PHP (PDO) und MySQL                                                 | Labubuech: Einträge laden und speichern, Regeln prüfen                                                    |
 
 ## Ordnerstruktur
 
@@ -56,6 +57,7 @@ seiten/
   legacy.html         Altes Gewinnspiel (Easter Egg)
   win.html            Gewinnseite (Easter Egg)
   spatzi.html         Minigame Spatzi Clicker (Easter Egg)
+  lingo.html          Minigame Spatzolingo
   datenschutz.html    Was die Website speichert und lädt
 css/
   style.css           Gestaltung aller Seiten (legacy.html und win.html haben ihr CSS eingebaut)
@@ -66,6 +68,7 @@ js/
   script.js           Scrollytelling und Easter Eggs des Portfolios
   flappy.js           Spiel Flappy Spatz mit Bestenliste
   spatzi.js           Spiel Spatzi Clicker
+  lingo.js            Spiel Spatzolingo (Wörter, falsche Antworten und Sätze stehen oben in der Datei)
 img/                  Bilder (img/berlin/, img/rotterdam/ für die Galerien)
 video/                Videos und Poster-Bilder (video/berlin/, video/rotterdam/, video/awards/)
 sound/                Sounds
@@ -131,23 +134,25 @@ Nutzt die gleiche `php/config.php` und das gleiche Besucher-Cookie wie das Labub
 
 Ein Klick auf den Zähler oben rechts (Stern) öffnet die Übersicht aller Achievements: gefundene mit Beschreibung, offene mit einem Tipp. Gespeichert wird im Browser (localStorage). Sind alle gefunden, kann man sie dort mit «Achievements nochmal neu suchen» (mit Bestätigung) zurücksetzen. Beim Finden erscheint unten links eine Meldung und es spielt `sound/achievement.mp3`.
 
-| Easter Egg     | Wo                         | Auslöser                                                                 | Achievement  |
-| -------------- | -------------------------- | ------------------------------------------------------------------------ | ------------ |
-| Faahhhh-Button | Footer                     | Pinken Knopf «Nicht drücken» drücken                                     | FAAHHHH      |
-| Piep           | Jeder goldene Vogel        | Anklicken, jedes Piepen ist etwas anders hoch                            | –            |
-| Geheimfoto     | Jeder goldene Vogel        | Innerhalb von 1,5 Sekunden fünfmal anklicken                             | Geheimfoto   |
-| Ganz unten     | Ende der Seite             | Bis zum Footer scrollen                                                  | Ganz unten   |
-| Legacy         | Footer                     | Dreimal auf den Schriftzug «MMP PREMIUM» klicken, öffnet einen neuen Tab | Legacy       |
-| Jackpot        | seiten/legacy.html         | «Gewinnspiel hier drücken», Gewinnchance 1 %                             | Jackpot      |
-| Buttadawg      | seiten/legacy.html         | Bild rechts: darüberfahren und anklicken                                 | –            |
-| Labubuech      | Hero links und am Ende     | Am pinken Lesezeichen ziehen (Klick auf den Deckel lässt es wackeln)     | –            |
-| Flappy Spatz   | Pinker Spatz bei Rotterdam | Innerhalb von 1,5 Sekunden fünfmal anklicken, führt zum Spiel            | Flappy Spatz |
-| Vielflieger    | seiten/flappy.html         | 10 Punkte schaffen                                                       | Vielflieger  |
-| Daumen        | Finale (Award 2026)        | Knopf «Drück eus de Duume» drücken                                       | Daumen gedrückt |
-| Klick-Cursor   | ISE MAA (Featured)         | Maus auf den tippenden Pixel-Zeiger: rastet aus, mit Ton                 | –            |
-| Spatzi Clicker | Willkommens-Pop-up         | Beim Cookie-Hinweis auf «Mehr erfahren» klicken (Pop-up auch über «Cookies» im Footer) | Krümelmonster |
-| Millionär      | seiten/spatzi.html         | Eine Million Spatzen sammeln                                             | Spatzen-Millionär |
-| _weitere_      |                            |                                                                          |              |
+| Easter Egg     | Wo                         | Auslöser                                                                                             | Achievement       |
+| -------------- | -------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------- |
+| Faahhhh-Button | Footer                     | Pinken Knopf «Nicht drücken» drücken                                                                 | FAAHHHH           |
+| Piep           | Jeder goldene Vogel        | Anklicken, jedes Piepen ist etwas anders hoch                                                        | –                 |
+| Geheimfoto     | Jeder goldene Vogel        | Innerhalb von 1,5 Sekunden fünfmal anklicken                                                         | Geheimfoto        |
+| Ganz unten     | Ende der Seite             | Bis zum Footer scrollen                                                                              | Ganz unten        |
+| Legacy         | Footer                     | Dreimal auf den Schriftzug «MMP PREMIUM» klicken, öffnet einen neuen Tab                             | Legacy            |
+| Jackpot        | seiten/legacy.html         | «Gewinnspiel hier drücken», Gewinnchance 1 %                                                         | Jackpot           |
+| Buttadawg      | seiten/legacy.html         | Bild rechts: darüberfahren und anklicken                                                             | –                 |
+| Labubuech      | Hero links und am Ende     | Am pinken Lesezeichen ziehen (Klick auf den Deckel lässt es wackeln)                                 | –                 |
+| Flappy Spatz   | Pinker Spatz bei Rotterdam | Innerhalb von 1,5 Sekunden fünfmal anklicken, führt zum Spiel                                        | Flappy Spatz      |
+| Vielflieger    | seiten/flappy.html         | 10 Punkte schaffen                                                                                   | Vielflieger       |
+| Daumen         | Finale (Award 2026)        | Knopf «Drück eus de Duume» drücken                                                                   | Daumen gedrückt   |
+| Klick-Cursor   | ISE MAA (Featured)         | Maus auf den tippenden Pixel-Zeiger: rastet aus, mit Ton                                             | –                 |
+| Spatzi Clicker | Willkommens-Pop-up         | Beim Cookie-Hinweis auf «Mehr erfahren» klicken (Pop-up auch über «Cookies» im Footer)               | Krümelmonster     |
+| Millionär      | seiten/spatzi.html         | Eine Million Spatzen sammeln                                                                         | Spatzen-Millionär |
+| Regenbogenwurm | seiten/spatzi.html         | Taucht alle 1–3 Minuten auf: anklicken, 30 Sekunden lang zählt alles 10-mal (`?regenbogen` = sofort) | –                 |
+| Spatzolingo    | Berlin, Spatzenlingo-Karte | «Teste dein Spatzenlingo» und die Lektion mit mindestens einem Herz schaffen                         | Lingo-Spatz       |
+| _weitere_      |                            |                                                                                                      |                   |
 
 ## Learnings
 
