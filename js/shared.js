@@ -66,12 +66,88 @@ document.querySelectorAll(".site-header__actions").forEach((actions) => {
   actions.prepend(button);
 });
 
+/* ---------- Kurze Soundeffekte (Web Audio) ----------
+   Piepsen, Achievement-Ton und die Sounds in den Spielen. Jede Datei wird einmal geladen und
+   im Speicher gehalten, dann kostet jedes Abspielen fast nichts. Vorher wurde für jeden Piepser
+   ein neues <audio> erzeugt: Safari lädt die Datei dann jedes Mal neu, das liess die Spiele ruckeln.
+   Gebrauch: sfx.play("sound/peep.mp3", { volume: 0.6, rate: 1.2 }). Fragt selbst soundAllowed().
+   Lange Sounds mit Steuerung (Faahhhh, Tweaker) laufen weiter über <audio>. */
+const sfx = (() => {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let ctx = null;
+  const files = new Map(); // Pfad -> Promise mit den Rohdaten
+  const buffers = new Map(); // Pfad -> fertig dekodierter Ton
+
+  // Safari (vor allem iPhone) gibt Ton erst frei, wenn der Kontext in einem Klick/Tipp gestartet wird
+  function unlock() {
+    if (!AudioCtx) return;
+    if (!ctx) ctx = new AudioCtx();
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
+  }
+  ["pointerdown", "touchend", "keydown", "click"].forEach((type) =>
+    window.addEventListener(type, unlock, { capture: true, passive: true })
+  );
+
+  // Datei schon beim Laden der Seite holen, dekodiert wird nach dem ersten Klick
+  function load(path) {
+    if (!files.has(path)) {
+      files.set(
+        path,
+        fetch(asset(path))
+          .then((response) => response.arrayBuffer())
+          .catch(() => null)
+      );
+    }
+    return files.get(path);
+  }
+  async function buffer(path) {
+    if (buffers.has(path)) return buffers.get(path);
+    const data = await load(path);
+    if (!data || !ctx) return null;
+    // Rückruf-Form von decodeAudioData, die kann auch älteres Safari
+    const decoded = await new Promise((resolve) =>
+      ctx.decodeAudioData(data.slice(0), resolve, () => resolve(null))
+    );
+    if (decoded) buffers.set(path, decoded);
+    return decoded;
+  }
+  function start(decoded, volume, rate) {
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = decoded;
+    source.playbackRate.value = rate; // schneller = höher
+    gain.gain.value = volume;
+    source.connect(gain).connect(ctx.destination);
+    source.start();
+  }
+  function play(path, { volume = 1, rate = 1 } = {}) {
+    if (!soundOn || !AudioCtx) return;
+    unlock();
+    if (!ctx || ctx.state === "closed") return;
+    const go = () => {
+      const ready = buffers.get(path);
+      if (ready) start(ready, volume, rate);
+      else buffer(path).then((decoded) => decoded && start(decoded, volume, rate)); // erstes Mal: kurz dekodieren
+    };
+    if (ctx.state === "running") go();
+    else {
+      // Kontext startet gerade (erster Klick): kurz warten. Ohne Klick startet er nie,
+      // dann fällt der Ton weg, statt Minuten später nachzukommen.
+      const asked = performance.now();
+      ctx
+        .resume()
+        .then(() => performance.now() - asked < 300 && go())
+        .catch(() => {});
+    }
+  }
+  return { load, play, context: () => ctx };
+})();
+sfx.load("sound/peep.mp3");
+sfx.load("sound/achievement.mp3");
+
 // Kurzes Piepsen als Bestätigung (Willkommen, Ton wieder an)
 function playPeepOnce() {
-  if (!soundOn) return;
-  const peepSound = new Audio(asset("sound/peep.mp3"));
-  peepSound.volume = 0.6;
-  peepSound.play().catch(() => {});
+  sfx.play("sound/peep.mp3", { volume: 0.6 });
 }
 
 /* ---------- Pixel-Mauszeiger (Klick-Cursor bei ISE MAA, Spatzi Clicker) ----------
@@ -228,14 +304,9 @@ function unlock(key) {
   toast("Achievement gefunden", ACHIEVEMENTS[key].name, "achievement");
 }
 
-// Ton beim Finden
-const achievementSound = new Audio(asset("sound/achievement.mp3"));
-achievementSound.preload = "auto";
+// Ton beim Finden (Browser blockieren Ton ohne vorherigen Klick: dann eben still)
 function playAchievementSound() {
-  if (!soundOn) return;
-  const sound = achievementSound.cloneNode(); // mehrere kurz nacheinander dürfen sich überlagern
-  sound.volume = 0.7;
-  sound.play().catch(() => {}); // Browser blockiert Ton ohne vorherigen Klick: dann eben still
+  sfx.play("sound/achievement.mp3", { volume: 0.7 });
 }
 
 /* Meldung unten links. type "achievement": mit goldenem Stern und Name gross.

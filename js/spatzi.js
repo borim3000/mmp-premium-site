@@ -217,17 +217,12 @@ function hit(target, event) {
 }
 
 // Piepsen bei jedem Klick, etwas anders hoch. Höchstens alle 60 ms, sonst wird es bei Dauerklicken zu viel.
-const peepFile = new Audio(asset("sound/peep.mp3"));
-peepFile.preload = "auto";
+// sfx (shared.js) hält den Ton im Speicher, darum ruckelt auch Safari beim Dauerklicken nicht.
 let lastPeep = 0;
 function playPeep(pitch = 1) {
-  if (!soundAllowed() || performance.now() - lastPeep < 60) return;
+  if (performance.now() - lastPeep < 60) return;
   lastPeep = performance.now();
-  const sound = peepFile.cloneNode();
-  sound.preservesPitch = false;
-  sound.playbackRate = pitch * (0.85 + Math.random() * 0.4);
-  sound.volume = 0.5;
-  sound.play().catch(() => {});
+  sfx.play("sound/peep.mp3", { volume: 0.5, rate: pitch * (0.85 + Math.random() * 0.4) });
 }
 
 /* ---------- Handy: kleine Leiste unten ---------- */

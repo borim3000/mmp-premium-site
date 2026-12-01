@@ -48,6 +48,24 @@ function loadImage(src) {
 }
 const birdFly = loadImage(asset("img/vogel-fliegt.png"));
 const birdCrash = loadImage(asset("img/vogel-chillt.png"));
+
+// Den Spatz einmal klein vorzeichnen (958 px -> Spielgrösse). Das grosse Bild bei jedem Bild
+// zu verkleinern ist in Safari teuer und liess das Spiel ruckeln.
+const sprites = new Map();
+function sprite(img) {
+  if (sprites.has(img)) return sprites.get(img);
+  const scale = 3; // reicht auch für sehr scharfe Bildschirme
+  const w = BIRD.size * scale;
+  const h = Math.round((w * img.naturalHeight) / img.naturalWidth);
+  const small = document.createElement("canvas");
+  small.width = w;
+  small.height = h;
+  const c = small.getContext("2d");
+  c.imageSmoothingQuality = "high";
+  c.drawImage(img, 0, 0, w, h);
+  sprites.set(img, small);
+  return small;
+}
 const mountains = loadImage(asset("img/berge_clean_v2.jpg"));
 
 // Berge vorbereiten: einmal normal, einmal gespiegelt nebeneinander, so läuft der Hintergrund endlos
@@ -66,24 +84,19 @@ mountains.addEventListener("load", () => {
   bg.restore();
 });
 
-const peep = new Audio(asset("sound/peep.mp3"));
-const faah = new Audio(asset("sound/faahhhh.mp3"));
-function playSound(audio, { volume = 1, rate = 1 } = {}) {
-  if (!soundAllowed()) return; // Ton ausgeschaltet (Lautsprecher oben rechts)
-  const sound = audio.cloneNode();
-  sound.volume = volume;
-  sound.preservesPitch = false;
-  sound.playbackRate = rate;
-  sound.play().catch(() => {});
+// Sounds über sfx aus shared.js: einmal geladen, dann ohne Verzögerung (auch in Safari)
+const peep = "sound/peep.mp3";
+const faah = "sound/faahhhh.mp3";
+sfx.load(faah);
+function playSound(path, options) {
+  sfx.play(path, options); // fragt selbst, ob der Ton an ist
 }
 
-// Kurzer "Ding" für einen Punkt, mit der Web Audio API erzeugt
-let audioCtx = null;
+// Kurzer "Ding" für einen Punkt, mit der Web Audio API erzeugt (gleicher Kontext wie sfx)
 function ding() {
-  if (!soundAllowed()) return;
+  const audioCtx = sfx.context();
+  if (!soundAllowed() || !audioCtx || audioCtx.state !== "running") return;
   try {
-    audioCtx =
-      audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     const t = audioCtx.currentTime;
@@ -331,7 +344,7 @@ function drawBird() {
   ctx.save();
   ctx.translate(BIRD.x, bird.y);
   ctx.rotate(bird.rot);
-  ctx.drawImage(img, -w / 2, -h / 2, w, h);
+  ctx.drawImage(sprite(img), -w / 2, -h / 2, w, h);
   ctx.restore();
 }
 
@@ -354,11 +367,9 @@ function pill(label, y) {
 
 function drawOverlay() {
   if (state === "play" || state === "over" || state === "paused") {
-    ctx.save();
-    ctx.shadowColor = "rgba(33, 33, 33, 0.35)";
-    ctx.shadowBlur = 12;
+    // Schatten als zweite, versetzte Schrift. shadowBlur wäre in Safari bei jedem Bild sehr langsam.
+    text(String(score), W / 2 + 2, 77, `500 64px ${DISPLAY}`, "rgba(33, 33, 33, 0.3)");
     text(String(score), W / 2, 74, `500 64px ${DISPLAY}`, "#ffffff");
-    ctx.restore();
   }
   if (state === "ready" && performance.now() - pageOpened >= START_DELAY) {
     pill("Tippen oder Leertaste zum Starten", H - GROUND - 70);
@@ -372,13 +383,15 @@ function drawOverlay() {
     const cardH = 196;
     const x = W / 2 - cardW / 2;
     const y = H / 2 - cardH / 2 - 20;
-    ctx.save();
-    ctx.shadowColor = "rgba(33, 33, 33, 0.25)";
-    ctx.shadowBlur = 24;
+    // weicher Schatten ohne shadowBlur (in Safari zu langsam): zwei durchsichtige Flächen darunter
+    ctx.fillStyle = "rgba(33, 33, 33, 0.08)";
+    roundRect(x - 4, y + 2, cardW + 8, cardH + 12, 22);
+    ctx.fill();
+    roundRect(x - 1, y + 4, cardW + 2, cardH + 4, 19);
+    ctx.fill();
     ctx.fillStyle = "#ffffff";
     roundRect(x, y, cardW, cardH, 18);
     ctx.fill();
-    ctx.restore();
     text("Abgestürzt!", W / 2, y + 40, `500 30px ${DISPLAY}`, "#212121");
     text("Punkte", W / 2 - 58, y + 86, `600 13px ${BODY}`, "#5c5c5c");
     text("Rekord", W / 2 + 58, y + 86, `600 13px ${BODY}`, "#5c5c5c");

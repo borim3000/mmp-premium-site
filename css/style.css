@@ -3696,7 +3696,9 @@ h2,
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation; /* schnelles Tippen ohne Zoom */
+  -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none; /* iPhone: kein Menü "Bild sichern" beim langen Drücken */
   transition: transform 0.12s;
 }
 .spatzi__bird img {
@@ -3704,6 +3706,7 @@ h2,
   width: 100%;
   height: auto;
   pointer-events: none;
+  will-change: transform; /* eigene Ebene: Safari zeichnet den Schatten nicht bei jedem Bild neu */
   filter: drop-shadow(0 14px 18px rgba(33, 33, 33, 0.18));
   animation: spatzi-idle 3s ease-in-out infinite;
 }
@@ -3743,6 +3746,7 @@ h2,
   transform-origin: 36% 2%;
   animation: cursor-tap 3.6s ease-in-out infinite;
   pointer-events: none;
+  will-change: transform;
 }
 .spatzi__hand svg {
   display: block;
@@ -3807,6 +3811,9 @@ h2,
   }
 }
 .spatzi-mini__bird {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
   display: grid;
   place-items: center;
   width: 52px;
@@ -4068,6 +4075,7 @@ h2,
 }
 .welcome::backdrop {
   background: rgba(33, 33, 33, 0.55);
+  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
 @keyframes welcome-in {
