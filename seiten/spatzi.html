@@ -54,44 +54,51 @@
         Zurück zum Portfolio
       </a>
 
-      <section class="spatzi__game" aria-labelledby="spatzi-title">
-        <h1 id="spatzi-title">Spatzi-Clicker</h1>
-        <p class="spatzi__intro">
-        Du wolltest mehr über Cookies erfahren? Hier gibt es keine Cookies, nur
-        Spatzen. Klick auf den Spatz, sammle Spatzen und kauf dir damit Vögel und Futter.
-        </p>
-
-        <!-- Zähler: bleibt auf dem Handy oben stehen -->
-        <div class="spatzi__score">
-          <p class="spatzi__count">
-            <strong data-spatzi-count>0</strong>
-            <span data-spatzi-unit>Spatzen</span>
+      <!-- Spatz und die zwei Läden. Eigener Kasten, damit der Spatz auf dem Laptop
+           nur hier mitscrollt und nicht über den Text darunter rutscht. -->
+      <div class="spatzi__board">
+        <section class="spatzi__game" aria-labelledby="spatzi-title">
+          <h1 id="spatzi-title">Spatzi-Clicker</h1>
+          <p class="spatzi__intro">
+          Du wolltest mehr über Cookies erfahren? Hier gibt es keine Cookies, nur
+          Spatzen. Klick auf den Spatz, sammle Spatzen und kauf dir damit Vögel und Futter.
           </p>
-          <p class="spatzi__rates">
-            <span><b data-spatzi-sps>0</b> pro Sekunde</span>
-            <span><b data-spatzi-click>1</b> pro Klick</span>
-          </p>
-        </div>
 
-        <button class="spatzi__bird" type="button" data-spatzi-bird aria-label="Spatz anklicken">
-          <img src="../img/vogel.png" alt="" width="320" height="390" draggable="false" />
-          <!-- tippender Pixel-Zeiger, nur Deko (Klicks gehen auf den Spatz) -->
-          <span class="spatzi__hand" data-spatzi-hand aria-hidden="true"></span>
-        </button>
-        <div class="spatzi__pops" data-spatzi-pops aria-hidden="true"></div>
-      </section>
+          <!-- Zähler: bleibt auf dem Handy oben stehen -->
+          <div class="spatzi__score">
+            <p class="spatzi__count">
+              <strong data-spatzi-count>0</strong>
+              <span data-spatzi-unit>Spatzen</span>
+            </p>
+            <p class="spatzi__rates">
+              <span><b data-spatzi-sps>0</b> pro Sekunde</span>
+              <span><b data-spatzi-click>1</b> pro Klick</span>
+            </p>
+            <p class="spatzi__total">
+              Insgesamt gesammelt: <b data-spatzi-total>0</b> <span data-spatzi-total-unit>Spatzen</span>
+            </p>
+          </div>
 
-      <section class="spatzi-shop spatzi-shop--warte" aria-labelledby="warte-title">
-        <h2 id="warte-title">Vogelwarte</h2>
-        <p class="spatzi-shop__sub">Passiver Klicker: sammeln Spatzen für dich</p>
-        <ul class="spatzi-shop__list" data-shop="warte"></ul>
-      </section>
+          <button class="spatzi__bird" type="button" data-spatzi-bird aria-label="Spatz anklicken">
+            <img src="../img/vogel.png" alt="" width="320" height="390" draggable="false" />
+            <!-- tippender Pixel-Zeiger, nur Deko (Klicks gehen auf den Spatz) -->
+            <span class="spatzi__hand" data-spatzi-hand aria-hidden="true"></span>
+          </button>
+          <div class="spatzi__pops" data-spatzi-pops aria-hidden="true"></div>
+        </section>
 
-      <section class="spatzi-shop spatzi-shop--futter" aria-labelledby="futter-title">
-        <h2 id="futter-title">Vogelfutter</h2>
-        <p class="spatzi-shop__sub">Mehr Spatz pro Klick</p>
-        <ul class="spatzi-shop__list" data-shop="futter"></ul>
-      </section>
+        <section class="spatzi-shop spatzi-shop--warte" aria-labelledby="warte-title">
+          <h2 id="warte-title">Vogelwarte</h2>
+          <p class="spatzi-shop__sub">Passiver Klicker: sammeln Spatzen für dich</p>
+          <ul class="spatzi-shop__list" data-shop="warte"></ul>
+        </section>
+
+        <section class="spatzi-shop spatzi-shop--futter" aria-labelledby="futter-title">
+          <h2 id="futter-title">Vogelfutter</h2>
+          <p class="spatzi-shop__sub">Mehr Spatz pro Klick</p>
+          <ul class="spatzi-shop__list" data-shop="futter"></ul>
+        </section>
+      </div>
 
       <div class="spatzi__foot">
         <p>

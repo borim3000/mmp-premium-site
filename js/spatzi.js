@@ -247,6 +247,9 @@ const countEl = document.querySelector("[data-spatzi-count]");
 const unitEl = document.querySelector("[data-spatzi-unit]");
 const spsEl = document.querySelector("[data-spatzi-sps]");
 const clickEl = document.querySelector("[data-spatzi-click]");
+const totalEl = document.querySelector("[data-spatzi-total]");
+const totalUnitEl = document.querySelector("[data-spatzi-total-unit]");
+let shownTotal = "";
 let shown = "";
 let lastShop = 0;
 
@@ -260,6 +263,14 @@ function render(force = false) {
     unitEl.textContent = [...rest, Math.floor(state.spatzen) === 1 ? "Spatz" : "Spatzen"].join(" ");
     document.title = `${fmt(state.spatzen)} ${Math.floor(state.spatzen) === 1 ? "Spatz" : "Spatzen"} – Spatzi Clicker`;
     miniCount.textContent = fmt(state.spatzen);
+  }
+  // alle je gesammelten Spatzen, auch die schon ausgegebenen
+  const total = fmt(state.total, { long: true });
+  if (total !== shownTotal) {
+    shownTotal = total;
+    const [number, ...rest] = total.split(" ");
+    totalEl.textContent = number;
+    totalUnitEl.textContent = [...rest, Math.floor(state.total) === 1 ? "Spatz" : "Spatzen"].join(" ");
   }
   spsEl.textContent = fmt(perSecond(), { decimals: true });
   miniSps.textContent = spsEl.textContent;

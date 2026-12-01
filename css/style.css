@@ -3614,23 +3614,27 @@ h2,
 .page-spatzi .site-footer__brand {
   cursor: default; /* hier kein Easter Egg */
 }
-/* Handy: alles untereinander. Laptop: Vogelwarte | Spatz | Vogelfutter */
+/* Zurück-Link, dann der Spielkasten, dann der Text unten */
 .spatzi {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas:
-    "back back"
-    "game game"
-    "warte futter"
-    "foot foot";
-  gap: 28px 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
   max-width: 1280px;
   margin: 0 auto;
   padding: calc(var(--header-h) + 24px) var(--gutter) 64px;
 }
 .spatzi__back {
-  grid-area: back;
   justify-self: start;
+}
+/* Spielkasten. Handy: Spatz oben, darunter die Läden nebeneinander.
+   Laptop: Vogelwarte | Spatz | Vogelfutter */
+.spatzi__board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "game game"
+    "warte futter";
+  gap: 28px 14px;
 }
 .spatzi__game {
   grid-area: game;
@@ -3681,9 +3685,16 @@ h2,
   color: var(--ink-soft);
   font-size: 0.875rem;
 }
-.spatzi__rates b {
+.spatzi__rates b,
+.spatzi__total b {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+}
+.spatzi__total {
+  padding-top: 6px;
+  border-top: 1px solid rgba(33, 33, 33, 0.1);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
 }
 /* der Spatz selbst */
 .spatzi__bird {
@@ -3860,15 +3871,15 @@ h2,
 /* Laptop: drei Spalten, Mitte bleibt stehen (nach den Grundregeln, damit es sie überschreibt) */
 @media (min-width: 1000px) {
   .spatzi {
+    gap: 32px;
+  }
+  .spatzi__board {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-areas:
-      "back back back"
-      "warte game futter"
-      "foot foot foot";
+    grid-template-areas: "warte game futter";
     gap: 32px 40px;
     align-items: start;
   }
-  /* Spatz bleibt beim Scrollen durch die Läden sichtbar */
+  /* Spatz bleibt beim Scrollen durch die Läden sichtbar, aber nur bis zum Ende vom Spielkasten */
   .spatzi__game {
     position: sticky;
     top: calc(var(--header-h) + 16px);
@@ -3881,7 +3892,7 @@ h2,
     font-size: 0.9375rem;
   }
   .spatzi__bird {
-    width: clamp(160px, calc(100svh - 440px), 300px);
+    width: clamp(160px, calc(100svh - 470px), 300px);
   }
 }
 /* die zwei Läden */
@@ -3985,7 +3996,6 @@ h2,
   display: none;
 }
 .spatzi__foot {
-  grid-area: foot;
   display: grid;
   justify-items: center;
   gap: 12px;
