@@ -368,7 +368,13 @@ function pill(label, y) {
 function drawOverlay() {
   if (state === "play" || state === "over" || state === "paused") {
     // Schatten als zweite, versetzte Schrift. shadowBlur wäre in Safari bei jedem Bild sehr langsam.
-    text(String(score), W / 2 + 2, 77, `500 64px ${DISPLAY}`, "rgba(33, 33, 33, 0.3)");
+    text(
+      String(score),
+      W / 2 + 2,
+      77,
+      `500 64px ${DISPLAY}`,
+      "rgba(33, 33, 33, 0.3)"
+    );
     text(String(score), W / 2, 74, `500 64px ${DISPLAY}`, "#ffffff");
   }
   if (state === "ready" && performance.now() - pageOpened >= START_DELAY) {
@@ -461,19 +467,34 @@ new ResizeObserver(resize).observe(stage);
 
 const dialogOpen = () => document.querySelector("dialog[open]");
 
+// Wurde zuletzt mit Maus/Finger oder mit der Tastatur (Tab) bedient?
+// Nach einem Mausklick z. B. auf den Ton-Knopf bleibt dieser fokussiert. Ohne diese Unterscheidung
+// würde die Leertaste dann den Ton umschalten statt flattern.
+let usedPointer = false;
+window.addEventListener("pointerdown", () => (usedPointer = true), true);
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Tab") usedPointer = false;
+});
+
 window.addEventListener("keydown", (event) => {
   if (!["Space", "ArrowUp", "KeyW"].includes(event.code)) return;
-  const onControl =
+  if (dialogOpen()) return;
+  const control =
     event.target instanceof Element &&
     event.target.closest("a, button, input, textarea");
-  if (dialogOpen() || onControl) return; // Leertaste auf Links und Knöpfen normal lassen
+  if (control) {
+    // In Textfeldern immer normal tippen. Knöpfe und Links nur dann normal,
+    // wenn man mit Tab dorthin gekommen ist; nach einem Mausklick flattert die Leertaste.
+    if (control.matches("input, textarea") || !usedPointer) return;
+    control.blur();
+  }
   event.preventDefault(); // Leertaste soll nicht die Seite scrollen
   if (!event.repeat) flap();
 });
 canvas.addEventListener("pointerdown", (event) => {
-  event.preventDefault();
-  // Wer gerade den Namen getippt hat: Feld verlassen, sonst bleibt auf dem Handy die Tastatur offen
-  if (document.activeElement instanceof HTMLInputElement)
+  event.preventDefault(); // verhindert auch, dass der Fokus wechselt, darum selbst wegnehmen:
+  // z. B. vom Ton-Knopf oder vom Namensfeld (sonst bleibt auf dem Handy die Tastatur offen)
+  if (document.activeElement && document.activeElement !== document.body)
     document.activeElement.blur();
   flap();
 });
