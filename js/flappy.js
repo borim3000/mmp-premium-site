@@ -48,14 +48,24 @@ function loadImage(src) {
 }
 const birdFly = loadImage(asset("img/vogel-fliegt.png"));
 const birdCrash = loadImage(asset("img/vogel-chillt.png"));
+// K.-o.-Spatz am Boden nach dem Absturz. Den Kreis mit Vögeln und Sternen über dem Kopf
+// zeichnet drawKO() selbst, damit er sich drehen kann (im Bild ist er weggeschnitten).
+const birdKO = loadImage(asset("img/vogel-ko-flappy.png"));
+const KO = {
+  width: 130, // Breite im Spiel
+  // Kreis über dem Kopf, in Pixeln des Bildes (360 breit): Mitte, Radien, Neigung
+  ring: { x: 183, y: -22, rx: 124, ry: 34, tilt: -0.163 },
+  speed: 1.8, // Umdrehungen: so viel pro Sekunde (im Bogenmass)
+};
 
 // Den Spatz einmal klein vorzeichnen (958 px -> Spielgrösse). Das grosse Bild bei jedem Bild
 // zu verkleinern ist in Safari teuer und liess das Spiel ruckeln.
 const sprites = new Map();
-function sprite(img) {
-  if (sprites.has(img)) return sprites.get(img);
+function sprite(img, size = BIRD.size) {
+  const key = `${img.src} ${size}`;
+  if (sprites.has(key)) return sprites.get(key);
   const scale = 3; // reicht auch für sehr scharfe Bildschirme
-  const w = BIRD.size * scale;
+  const w = size * scale;
   const h = Math.round((w * img.naturalHeight) / img.naturalWidth);
   const small = document.createElement("canvas");
   small.width = w;
@@ -63,7 +73,7 @@ function sprite(img) {
   const c = small.getContext("2d");
   c.imageSmoothingQuality = "high";
   c.drawImage(img, 0, 0, w, h);
-  sprites.set(img, small);
+  sprites.set(key, small);
   return small;
 }
 const mountains = loadImage(asset("img/berge_clean_v2.jpg"));
@@ -126,6 +136,7 @@ let bgX = 0;
 let groundX = 0;
 let time = 0;
 let overAt = 0;
+let landedAt = null; // wann der abgestürzte Spatz am Boden liegt (dann kommt der K.-o.-Spatz)
 let shake = 0;
 
 try {
@@ -140,6 +151,7 @@ function reset() {
   pillars = [];
   score = 0;
   newBest = false;
+  landedAt = null;
   speed = PILLAR.speed;
   state = "ready";
 }
@@ -217,6 +229,7 @@ function update(dt) {
     bird.y = floor;
     bird.vy = 0;
     if (state === "play") crash();
+    if (state === "over" && landedAt === null) landedAt = time;
   }
   if (bird.y < BIRD.radius) {
     bird.y = BIRD.radius; // an der Decke stossen, aber weiterfliegen
@@ -337,6 +350,10 @@ function drawGround() {
 }
 
 function drawBird() {
+  if (landedAt !== null) {
+    drawKO();
+    return;
+  }
   const img = state === "over" ? birdCrash : birdFly;
   if (!img.complete || !img.naturalWidth) return;
   const w = BIRD.size;
@@ -345,6 +362,95 @@ function drawBird() {
   ctx.translate(BIRD.x, bird.y);
   ctx.rotate(bird.rot);
   ctx.drawImage(sprite(img), -w / 2, -h / 2, w, h);
+  ctx.restore();
+}
+
+// K.-o.-Spatz sitzt am Boden, über dem Kopf drehen sich kleine Spatzen und Sterne im Kreis.
+// Was hinten am Kreis ist, wird vor dem Spatz gezeichnet, was vorne ist, danach.
+function drawKO() {
+  if (!birdKO.complete || !birdKO.naturalWidth) return;
+  const k = KO.width / birdKO.naturalWidth; // Bild-Pixel -> Spiel
+  const w = KO.width;
+  const h = birdKO.naturalHeight * k;
+  const since = time - landedAt;
+  // beim Aufprall kurz platt gedrückt, dann federt er zurück
+  const squash = reduceMotion
+    ? 0
+    : Math.exp(-since * 9) * Math.cos(since * 24) * 0.2;
+  const groundY = H - GROUND + 3;
+  ctx.save();
+  ctx.translate(BIRD.x, groundY);
+  ctx.scale(1 + squash, 1 - squash);
+
+  const r = KO.ring;
+  const cx = (r.x - birdKO.naturalWidth / 2) * k;
+  const cy = r.y * k - h;
+  const rx = r.rx * k;
+  const ry = r.ry * k;
+  const turn = reduceMotion ? 0.6 : since * KO.speed;
+  const fade = reduceMotion ? 1 : Math.min(1, since * 3);
+  // 3 Spatzen und 3 Sterne abwechselnd auf dem Kreis
+  const things = Array.from({ length: 6 }, (_, i) => {
+    const a = turn + (i * Math.PI * 2) / 6;
+    const ex = Math.cos(a) * rx;
+    const ey = Math.sin(a) * ry;
+    return {
+      bird: i % 2 === 0,
+      a,
+      front: Math.sin(a) > 0,
+      x: cx + ex * Math.cos(r.tilt) - ey * Math.sin(r.tilt),
+      y: cy + ex * Math.sin(r.tilt) + ey * Math.cos(r.tilt),
+      depth: 0.8 + 0.2 * Math.sin(a), // hinten kleiner
+      i,
+    };
+  });
+  const ring = (from, to, alpha) => {
+    ctx.strokeStyle = `rgba(232, 185, 58, ${alpha * fade})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, r.tilt, from, to);
+    ctx.stroke();
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - 1, rx + 4, ry + 1.5, r.tilt, from + 0.4, to + 0.4);
+    ctx.stroke();
+  };
+  const drawThing = (t) => {
+    ctx.save();
+    ctx.globalAlpha = fade * (t.front ? 1 : 0.75);
+    ctx.translate(t.x, t.y);
+    if (t.bird) {
+      // fliegende Spatzen, schauen in Flugrichtung (hinten nach rechts, vorne nach links)
+      const size = 26 * t.depth;
+      const ih = (size * birdFly.naturalHeight) / birdFly.naturalWidth;
+      if (t.front) ctx.scale(-1, 1);
+      ctx.translate(0, Math.sin(since * 10 + t.i) * 1.2 - ih / 2); // flattern
+      if (birdFly.complete && birdFly.naturalWidth)
+        ctx.drawImage(sprite(birdFly, 26), -size / 2, 0, size, ih);
+    } else {
+      // Stern mit vier Zacken, funkelt
+      const s = (5.5 + Math.sin(since * 7 + t.i) * 1.3) * t.depth;
+      ctx.fillStyle = "#ffd84a";
+      ctx.beginPath();
+      ctx.moveTo(0, -s);
+      ctx.quadraticCurveTo(0, 0, s, 0);
+      ctx.quadraticCurveTo(0, 0, 0, s);
+      ctx.quadraticCurveTo(0, 0, -s, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -s);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  };
+
+  ring(Math.PI, Math.PI * 2, 0.55); // hintere Hälfte
+  things.filter((t) => !t.front).forEach(drawThing);
+  ctx.drawImage(sprite(birdKO, KO.width), -w / 2, -h, w, h);
+  ring(0, Math.PI, 0.9); // vordere Hälfte
+  things.filter((t) => t.front).forEach(drawThing);
   ctx.restore();
 }
 
@@ -388,7 +494,7 @@ function drawOverlay() {
     const cardW = 250;
     const cardH = 196;
     const x = W / 2 - cardW / 2;
-    const y = H / 2 - cardH / 2 - 20;
+    const y = H / 2 - cardH / 2 - 50; // etwas hoch, unten sitzt der K.-o.-Spatz
     // weicher Schatten ohne shadowBlur (in Safari zu langsam): zwei durchsichtige Flächen darunter
     ctx.fillStyle = "rgba(33, 33, 33, 0.08)";
     roundRect(x - 4, y + 2, cardW + 8, cardH + 12, 22);
