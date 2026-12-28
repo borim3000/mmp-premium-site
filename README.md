@@ -1,18 +1,15 @@
 # MMP Premium – Content Portfolio
-
-> Platzhalter: Diese README wird im Lauf des Projekts ausgefüllt. Alles in _kursiv_ ersetzen.
-
-Ein Scrollytelling-Portfolio für den Content von [MMP Premium](https://www.instagram.com/mmp_premium): ISE MAA, L.I.F.T, Berlin, Multimedia Awards 2025, Rotterdam, unsere Digezz-Projekte und die Nominierung für den Multimedia Award 2026, mit versteckten Easter Eggs, Achievements und dem Labubuech.
-
-**Team:** Naim de Amri, Robin Uliten
-**Modul:** Interaktive Medien 5, FH Graubünden, HS26
-**Live:** _URL eintragen_
+ 
+**Team:** Naim El Amri, Robin Luijten <br>
+**Modul:** Interaktive Medien 5, FH Graubünden, HS26 <br>
+**Live:** https://mmp-premium.ch/  <br>
 
 ![Screenshot der Startseite](img/berge.jpg)
 
 ## Kurzbeschreibung
 
-_Zwei bis drei Sätze: Was ist die Seite, für wen ist sie, was erlebt man beim Scrollen?_
+Die Webseite dient als eine Sammlung von Videos Bildern, welche wir im Laufe des Studiums erstellt haben. Davon sind primär die Digezz-Projekte enthalten. Nebenbei auch Content, die wir einfach so als Spass erstellt haben. Das Ziel der Seite ist, dass es für Freunde und Familie eine zentrale Sammlung unserer Inhalte gibt, da wir sonst alles auf Instagram und Youtube verteilt haben. Zusätzlich kann die Webseite auch als Portfolio für Bewerbungen dienen, falls es passt.
+Damit es nicht langweilig ist, durch die Webseite zu scrollen, entschieden wir uns dafür, Minigames und Easter Eggs einzubauen. Diese werden neben anderen hidden Features per den Achievements angezeigt. Wir wollten auch, dass die Minigames ein bisschen versteckt sind, um das Erlebnis besser zu machen. Einige Features sind auch gedacht, um die Community einzubauen.
 
 ## Aufbau der Seite
 
@@ -156,15 +153,19 @@ Ein Klick auf den Zähler oben rechts (Stern) öffnet die Übersicht aller Achie
 
 ## Learnings
 
-- _…_
+- Da wir den technischen Teil der Webseite primär mit Claude erstellten, war es sehr wichtig und hilfreich, zuerst sämtliche Features detailliert auf Figma aufzufassen. Das hilf uns, dass die KI keine Features halluzinierte und dass es dann auch so aussah, wie wir es uns vorstellten, anstatt ein Design der KI. Die KI war natürlich dafür ein sehr hilfreiches Tool, um die geplanten Features einfach und zeiteffizient einzubauen. Auch die Minigames wären ohne Nutzung von KI gar nicht möglich gewesen. Trotz der Nutzung von KI versuchten wir, den Code dennoch zu verstehen, damit wir wissen, was wir hier genau bauen. <br>
+Wir konnten die gelernten Skills aus vorherigen IM-Kursen gut wiederverwenden, vor allem bei dem Feature, das in Verbindung zur Datenbank stand.
 
 ## Schwierigkeiten
 
-- _…_
+- Das Schwierigste war, eine gute Reihenfolge der Feature-Implementation zu finden. Wir hatten am Anfang eine lange Liste von gewollten Features. Sobald wir ein Gerüst der Seite hatten und der technische Aspekt funktionierte, war es mehr oder weniger ein Abklappern dieser Liste, bis wir happy mit dem Produkt waren. <br>
+An einem Punkt in der Entwicklung konnte Robin mit Google Gemini keine Features mehr bauen, da die KI nur fehlerhaften Code oder Halluzinationen lieferte. Das machte die Entwicklung zuerst extrem holperig und dann etwas langsamer, sobald sich Robin mehr auf Quality Control, das Backend und das Design von Features fokussierte, während Naim mit Claude den Code erstellte.
 
 ## Verwendung von KI
 
-_Wofür ihr KI-Tools eingesetzt habt und was ihr selbst gemacht habt._
+Der Code wurde grösstenteils von Claude generiert. Wir haben den Code immer in Bausteinen aufgebaut und konnten so möglichst stark die Kontrolle über den Aufbau der Webseite in unserem Sinn behalten, ohne dass die KI etwas machte, was wir nicht wollten. Mehrere Revisionen und Anpassungen von minimen Details sorgten dafür, dass unsere Vision komplett entstanden ist. <br>
+Der wiederkehrende goldene Vogel ist auch KI-generiert. Dieser ist jedoch unser "Logo" seit längerem. <br>
+Claude schrieb parallel mit dem Code auch das ReadMe, um die Implementierung von Features zu tracken. Das ReadMe wurde jedoch von uns überprüft und angepasst, falls es nötig war. Die Kurzbeschreibung, Learnings, Schwierigkeiten und Verwendung von KI wurde komplett von uns selbst verfasst. 
 
 ## Ressourcen
 
