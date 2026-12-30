@@ -267,7 +267,7 @@ const ACHIEVEMENTS = {
   daumen: {
     name: "Daumen gedrückt",
     done: "Für Cuschinar Difficil die Daumen gedrückt.",
-    hint: "Ganz am Schluss kannst du uns noch helfen.",
+    hint: "Ganz am Schluss kannst du uns nachträglich die Daumen drücken.",
   }, // wird beim Finale (Multimedia Award 2026) freigeschaltet
   ende: {
     name: "Ganz unten",

@@ -910,11 +910,11 @@
               <span class="loop__badge">Recap + Voxpop · 3:41</span>
               <span class="loop__cta">Ganzes Reel auf Instagram</span>
             </a>
-            <!-- Ausblick als Ticket: verrät noch nicht, mit welchem Projekt (das kommt im Finale) -->
+            <!-- Ticket: ein Jahr später waren wir nominiert (wie es ausging, steht im Finale) -->
             <aside
               class="awards__ticket"
               data-reveal
-              aria-label="Ausblick: Multimedia Award 2026"
+              aria-label="Ein Jahr später: Multimedia Award 2026"
             >
               <img
                 class="bird bird--ticket"
@@ -929,8 +929,8 @@
                 <p class="ticket__kicker">Ein Jahr später</p>
                 <p class="ticket__title">Diesmal mit Projekt</p>
                 <p class="ticket__text">
-                  Nächstes Jahr stehen wir auf der anderen Seite der Bühne. Mit
-                  welchem Projekt? Das verraten wir ganz unten.
+                  2026 standen wir auf der anderen Seite der Bühne. Mit welchem
+                  Projekt und wie es ausging, steht ganz unten.
                 </p>
                 <dl class="ticket__facts">
                   <div>
@@ -942,7 +942,7 @@
                     <dd>THE HALL, Dübendorf</dd>
                   </div>
                 </dl>
-                <a class="ticket__link" href="#award-2026">Zum Finale ↓</a>
+                <a class="ticket__link" href="#award-2026">Wie es ausging ↓</a>
               </div>
             </aside>
           </div>
@@ -1560,9 +1560,8 @@
 
       <!-- ============ FINALE: MULTIMEDIA AWARD 2026 ============ -->
       <!-- Gepinnt: Ein Umschlag öffnet sich beim Scrollen und zeigt die Nominierung,
-           daneben Datum, Countdown und der Daumen-Knopf (php/daumen.php).
-           Nach der Verleihung: bei data-result "gewonnen" eintragen und die Texte
-           in .envelope__badge und .finale__status anpassen. -->
+           daneben wie der Abend war: Recap-Reel, Livestream und Dank fürs Daumendrücken
+           (Daumen-Knopf: php/daumen.php). -->
       <section
         class="finale is-static"
         id="award-2026"
@@ -1607,37 +1606,61 @@
             </div>
           </div>
 
+          <!-- Rechts: wie der Abend war, Recap, Livestream und Dank -->
           <div class="finale__info" data-finale-info>
-            <p class="finale__save">Save the Date</p>
-            <p class="finale__date">
-              <time datetime="2026-12-17T18:00+01:00">17.12.2026</time>
+            <p class="finale__save">17.12.2026 · THE HALL, Dübendorf</p>
+            <p class="finale__result">Nicht gewonnen, aber gefeiert.</p>
+            <p class="finale__text">
+              In der Kategorie Film, Video &amp; Animation hat es diesmal nicht
+              für den Award gereicht. Schon die Nominierung war für uns ein
+              Riesending, und der Abend in Dübendorf war einfach mega. Die
+              Highlights gibt es im Recap.
             </p>
-            <p class="finale__place">18.00 Uhr · THE HALL, Dübendorf</p>
-
-            <div
-              class="countdown"
-              data-countdown="2026-12-17T18:00:00+01:00"
-              role="timer"
-              aria-label="Zeit bis zur Verleihung"
-            >
-              <p><span data-unit="days">00</span><small>Tage</small></p>
-              <p><span data-unit="hours">00</span><small>Std.</small></p>
-              <p><span data-unit="minutes">00</span><small>Min.</small></p>
-              <p><span data-unit="seconds">00</span><small>Sek.</small></p>
+            <div class="finale__media">
+              <a
+                class="media media--reel loop finale__reel"
+                href="https://www.instagram.com/p/DhkSdlZRHQd/"
+                target="_blank"
+                rel="noopener"
+                data-loop
+                aria-label="Multimedia Award 2026, Recap (3:03): ganzes Reel auf Instagram ansehen (neuer Tab)"
+              >
+                <video
+                  src="video/awards/awards26-loop.mp4"
+                  poster="video/awards/awards26.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-hidden="true"
+                ></video>
+                <span class="loop__badge">Recap · 3:03</span>
+                <span class="loop__cta">Ganzes Reel</span>
+              </a>
+              <div class="finale__stream">
+                <p>
+                  Die ganze Verleihung gibt es auch noch als Livestream auf
+                  YouTube, falls es dich interessiert.
+                </p>
+                <a
+                  class="finale__stream-link"
+                  href="https://www.youtube.com/watch?v=9Kf0YDMcO-k&amp;t=1s"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Livestream der Verleihung auf YouTube ansehen (neuer Tab)"
+                  >Livestream ansehen</a
+                >
+              </div>
             </div>
-            <p
-              class="finale__status"
-              data-countdown-done
-              data-after="Die Verleihung ist vorbei. Das Resultat folgt hier."
-              hidden
-            >
-              Heute ist es so weit. Drückt die Daumen!
-            </p>
 
+            <!-- Dank fürs Daumendrücken; der Knopf zählt weiter (php/daumen.php) -->
             <div class="daumen" data-daumen>
+              <p class="daumen__thanks">
+                Merci an alle, die uns die Daumen gedrückt haben!
+              </p>
               <button class="daumen__btn" type="button" data-daumen-btn>
                 <span class="daumen__emoji" aria-hidden="true">🤞</span>
-                <span data-daumen-label>Drück eus de Duume</span>
+                <span data-daumen-label>Nachträglich Duume drücke</span>
               </button>
               <p class="daumen__count" data-daumen-count aria-live="polite"></p>
             </div>

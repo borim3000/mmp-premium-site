@@ -205,7 +205,6 @@ document
 
 // Pixelraster HAND und pixelSvg() stehen in shared.js (auch für den Spatzi Clicker)
 
-
 /* Ton zum Ausrasten: sound/tweakerbutton.mp3, läuft in Schlaufe, solange die Maus auf dem Zeiger ist.
    Hinweis: Manche Browser blockieren Ton, bis man einmal auf die Seite geklickt hat. Dann bleibt es
    eben still (das lässt sich nicht umgehen). Lautstärke: VOLUME (0 bis 1). */
@@ -235,33 +234,39 @@ window.addEventListener("sound-change", () => {
 });
 
 const clickCursors = [];
-document.querySelectorAll(".chapter--featured [data-episode]").forEach((card) => {
-  const media = card.querySelector("[data-youtube]");
-  if (!media || !isYouTubeId(media.dataset.youtube)) return; // nur Folgen, die schon online sind
-  const cursor = document.createElement("div");
-  cursor.className = "click-cursor";
-  cursor.setAttribute("aria-hidden", "true"); // der Knopf darunter hat schon "abspielen" als Namen
-  cursor.innerHTML = `
+document
+  .querySelectorAll(".chapter--featured [data-episode]")
+  .forEach((card) => {
+    const media = card.querySelector("[data-youtube]");
+    if (!media || !isYouTubeId(media.dataset.youtube)) return; // nur Folgen, die schon online sind
+    const cursor = document.createElement("div");
+    cursor.className = "click-cursor";
+    cursor.setAttribute("aria-hidden", "true"); // der Knopf darunter hat schon "abspielen" als Namen
+    cursor.innerHTML = `
     <span class="click-cursor__hand">
       <span class="click-cursor__tap">
         <span class="click-cursor__burst"><i></i><i></i><i></i></span>
         ${pixelSvg(HAND)}
       </span>
     </span>`;
-  media.after(cursor);
-  const hand = cursor.querySelector(".click-cursor__hand");
-  // Auf den Zeiger klicken spielt das Video ab (er liegt teils neben dem Bild)
-  hand.addEventListener("click", () => {
-    freakSound.stop();
-    media.querySelector(".yt")?.click();
+    media.after(cursor);
+    const hand = cursor.querySelector(".click-cursor__hand");
+    // Auf den Zeiger klicken spielt das Video ab (er liegt teils neben dem Bild)
+    hand.addEventListener("click", () => {
+      freakSound.stop();
+      media.querySelector(".yt")?.click();
+    });
+    // Maus drauf: rastet aus (CSS) und macht Lärm, Maus weg: Ruhe
+    hand.addEventListener("pointerenter", (event) => {
+      if (
+        event.pointerType === "mouse" &&
+        cursor.classList.contains("is-tapping")
+      )
+        freakSound.start();
+    });
+    hand.addEventListener("pointerleave", () => freakSound.stop());
+    clickCursors.push({ card, cursor, hand });
   });
-  // Maus drauf: rastet aus (CSS) und macht Lärm, Maus weg: Ruhe
-  hand.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse" && cursor.classList.contains("is-tapping")) freakSound.start();
-  });
-  hand.addEventListener("pointerleave", () => freakSound.stop());
-  clickCursors.push({ card, cursor, hand });
-});
 
 // Hereinpurzeln: von oben rechts, wild drehend, landet mit ein paar Hüpfern, dann gehts los mit Tippen
 function tumbleCursor(item) {
@@ -275,8 +280,18 @@ function tumbleCursor(item) {
   gsap
     .timeline({ onComplete: () => cursor.classList.add("is-tapping") })
     .set(hand, { autoAlpha: 1 })
-    .fromTo(hand, { x: () => window.innerWidth * 0.35, y: () => -window.innerHeight * 0.9 }, { x: 0, y: 0, duration: 0.9, ease: "bounce.out" }, 0)
-    .fromTo(hand, { rotation: 900, scale: 2.4 }, { rotation: 0, scale: 1, duration: 0.75, ease: "power3.out" }, 0);
+    .fromTo(
+      hand,
+      { x: () => window.innerWidth * 0.35, y: () => -window.innerHeight * 0.9 },
+      { x: 0, y: 0, duration: 0.9, ease: "bounce.out" },
+      0
+    )
+    .fromTo(
+      hand,
+      { rotation: 900, scale: 2.4 },
+      { rotation: 0, scale: 1, duration: 0.75, ease: "power3.out" },
+      0
+    );
 }
 // Zurück nach oben gescrollt: wieder verstecken, damit er beim nächsten Mal nochmals purzelt
 function hideCursor(item) {
@@ -962,7 +977,7 @@ if (hasGsap && !reduceMotion) {
   });
 
   // Finale (Multimedia Award 2026): Der Umschlag öffnet sich beim Scrollen.
-  // Laptop: gepinnt, danach erscheinen rechts Datum, Countdown und Daumen.
+  // Laptop: gepinnt, danach erscheint rechts, wie der Abend war (Recap, Livestream, Dank).
   // Handy: nicht gepinnt, der Umschlag öffnet sich, während er durchs Bild scrollt.
   const finale = document.querySelector("[data-finale]");
   if (finale) {
@@ -1017,8 +1032,8 @@ if (hasGsap && !reduceMotion) {
           onLeave: ensureVisible,
         },
       });
-      // Zeitplan: Umschlag auf und Karte heraus (0–2.3), ab 1.3 kommen rechts Datum,
-      // Countdown und Daumen, ab 2.4 fällt der Umschlag weg. Danach bleibt es stehen (HOLD).
+      // Zeitplan: Umschlag auf und Karte heraus (0–2.3), ab 1.3 kommt rechts der Text
+      // zum Abend, ab 2.4 fällt der Umschlag weg. Danach bleibt es stehen (HOLD).
       const HOLD = 1.2;
       openEnvelope(tl)
         .fromTo(
@@ -1105,46 +1120,6 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   });
 }
 
-/* ---------- Finale: Countdown bis zur Verleihung ----------
-   Datum steht in data-countdown. Am Tag selbst und danach erscheint statt der
-   Zahlen ein Satz (data-countdown-done). Nach der Verleihung den Satz in index.html anpassen. */
-
-const countdown = document.querySelector("[data-countdown]");
-if (countdown) {
-  const target = new Date(countdown.dataset.countdown).getTime();
-  const done = document.querySelector("[data-countdown-done]");
-  const units = {
-    days: 86400000,
-    hours: 3600000,
-    minutes: 60000,
-    seconds: 1000,
-  };
-  const fields = {};
-  Object.keys(units).forEach(
-    (key) => (fields[key] = countdown.querySelector(`[data-unit="${key}"]`))
-  );
-  const tick = () => {
-    let rest = target - Date.now();
-    if (rest <= 0) {
-      countdown.hidden = true;
-      done.hidden = false;
-      // 6 Stunden nach Beginn: Satz für "danach" (data-after)
-      if (rest < -6 * units.hours && done.dataset.after) {
-        done.textContent = done.dataset.after;
-        clearInterval(timer);
-      }
-      return;
-    }
-    Object.entries(units).forEach(([key, ms]) => {
-      const value = Math.floor(rest / ms);
-      rest -= value * ms;
-      fields[key].textContent = String(value).padStart(2, "0");
-    });
-  };
-  const timer = setInterval(tick, 1000);
-  tick();
-}
-
 /* ---------- Finale: Daumen drücken ----------
    Zählt pro Browser einmal (php/daumen.php, die Tabelle legt die PHP-Datei selbst an).
    Ohne PHP (z. B. lokal) funktioniert der Knopf trotzdem, nur ohne Zahl.
@@ -1164,12 +1139,14 @@ if (daumen) {
       count === 0
         ? "Sei die erste Person, die uns die Daumen drückt"
         : count === 1
-        ? "1 Person drückt uns die Daumen"
-        : `${count} Personen drücken uns die Daumen`;
+        ? "1 Person hat uns die Daumen gedrückt"
+        : `${count} Personen haben uns die Daumen gedrückt`;
   };
   const showPressed = (on) => {
     btn.classList.toggle("is-pressed", on);
-    label.textContent = on ? "Danke fürs Duume drücke!" : "Drück eus de Duume";
+    label.textContent = on
+      ? "Merci fürs Duume drücke!"
+      : "Nachträglich Duume drücke";
   };
   // Ob dieser Browser schon gedrückt hat, entscheidet der Server.
   // Nur wenn er nicht erreichbar ist (z. B. lokal ohne PHP), zählt die Erinnerung im Browser.
@@ -1256,7 +1233,10 @@ document.querySelector("[data-faah]").addEventListener("click", () => {
 // Piepen bei jedem Klick auf einen Vogel. Jedes Piepen ist etwas anders hoch.
 // Eigenen Sound verwenden: sound/peep.mp3 ersetzen.
 function playPeep() {
-  sfx.play("sound/peep.mp3", { volume: 0.6, rate: 0.94 + Math.random() * 0.14 }); // sfx: shared.js, leicht andere Tonhöhe
+  sfx.play("sound/peep.mp3", {
+    volume: 0.6,
+    rate: 0.94 + Math.random() * 0.14,
+  }); // sfx: shared.js, leicht andere Tonhöhe
 }
 
 const eggDialog = document.querySelector("[data-egg-dialog]");
@@ -1588,7 +1568,9 @@ function buildPages() {
   // Einleitung: Titel, kurzer Satz, drei Regeln, Hinweis auf die Schreibseite
   const intro = makePage("intro");
   intro.innerHTML = `
-    <img class="book-intro__bird" src="${asset("img/vogel.png")}" alt="" width="140" height="170" />
+    <img class="book-intro__bird" src="${asset(
+      "img/vogel.png"
+    )}" alt="" width="140" height="170" />
     <p class="book-intro__kicker">Gästebuch</p>
     <h3>Labubuech</h3>
     <p class="book-intro__lead">Schreib uns etwas Liebes, Lustiges oder Spatziges.</p>
@@ -1607,7 +1589,9 @@ function buildPages() {
   // Doppelseite: Einleitung muss links liegen. Bei ungerader Anzahl Einträge vorne eine leere Seite.
   if (twoPages.matches && list.length % 2 === 1) {
     const blank = makePage("blank");
-    blank.innerHTML = `<img src="${asset("img/vogel.png")}" alt="" width="90" height="110" />`;
+    blank.innerHTML = `<img src="${asset(
+      "img/vogel.png"
+    )}" alt="" width="90" height="110" />`;
     list.unshift(blank);
   }
   list.push(intro, buildWritePage());

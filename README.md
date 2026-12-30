@@ -1,8 +1,8 @@
 # MMP Premium – Content Portfolio
- 
+
 **Team:** Naim El Amri, Robin Luijten <br>
 **Modul:** Interaktive Medien 5, FH Graubünden, HS26 <br>
-**Live:** https://mmp-premium.ch/  <br>
+**Live:** https://mmp-premium.ch/ <br>
 
 ![Screenshot der Startseite](img/berge.jpg)
 
@@ -13,22 +13,22 @@ Damit es nicht langweilig ist, durch die Webseite zu scrollen, entschieden wir u
 
 ## Aufbau der Seite
 
-| Abschnitt                           | Inhalt                                                                                    | Scrollytelling                                                                                                                                                                     |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hero                                | Bergbild, Content Portfolio, zugeklapptes Labubuech                                       | Parallax, Vogel wechselt zum Flugbild und fliegt ein Stück weg                                                                                                                     |
-| Featured                            | ISE MAA, unser neues Format in 3 Folgen auf YouTube                                       | Pinker Vorhang geht auf, dann gepinnt: Folgen legen sich als Kartenstapel übereinander, Folgen-Navigation links                                                                    |
-| 01 L.I.F.T                          | Hopecore-Edit als eigenes MP4                                                             | Eigener Player in Pink (Play, Zeitleiste, Ton, Vollbild); stoppt beim Wegscrollen                                                                                                  |
-| 02 Berlin                           | Blockwoche, Recaps, Umfrage, Carousels, BTS, Spatzenlingo und das Projektvideo            | Gepinnt, Galerie fährt seitwärts; Reels als Schlaufe (Klick öffnet Instagram), Carousels zum Blättern                                                                              |
-| 03 Multimedia Awards 2025           | Dabei als Gäste: Recap + Voxpop als Reel (video/awards/)                                  | Pokal, Text und Reel fliegen beim Hineinscrollen ein; Link führt zum Finale                                                                                                        |
-| 04 Rotterdam                        | Trailer, 2 Recaps und 3 Carousels (Beachdays, Kochen für 20 Personen)                     | Gepinnt, Galerie fährt seitwärts; Reels als Schlaufe (Klick öffnet Instagram), Carousels zum Blättern; pinker Spatz → Flappy Spatz                                                 |
-| 05 Digezz                           | Cuschinar Difficil, 6 Folgen auf YouTube, mit Illustration pro Gericht                    | Gepinnt, Folgen fahren seitwärts, Illustrationen springen auf die Karten, Video stoppt beim Wegscrollen                                                                            |
-| Finale: Multimedia Award 2026       | Nominiert mit Cuschinar Difficil, Film, Video & Animation; 17.12.2026, THE HALL Dübendorf | Gepinnt: Umschlag öffnet sich, Karte kommt heraus; Countdown; Knopf «Drück eus de Duume» mit Zähler (php/daumen.php)                                                               |
-| Stay tuned                          | Ausblick                                                                                  | Satz fährt beim Scrollen durchs Bild                                                                                                                                               |
-| Labubuech                           | Gästebuch als Buch-Pop-up: mit Pfeilen blättern, 2 Minuten pro Tag schreiben              | Lesezeichen öffnet das Buch, Seiten klappen beim Blättern um                                                                                                                       |
-| Flappy Spatz (seiten/flappy.html)   | Minigame mit unserem Spatz, eigene Seite                                                  | Canvas-Spiel: pinke Säulen, Berge ziehen als Parallaxe vorbei, lokaler Rekord, Bestenliste (Top 10) mit Datenbank                                                                  |
-| Spatzi Clicker (seiten/spatzi.html) | Minigame à la Cookie Clicker, erreichbar über «Mehr erfahren» im Willkommens-Pop-up       | Spatz anklicken, Vogelwarte (10 Vögel sammeln von selbst) und Vogelfutter (10× mehr pro Klick), Spielstand im Browser, Vögel sammeln auch weiter, wenn die Seite zu ist (max. 8 h) |
-| Spatzolingo (seiten/lingo.html)     | Minigame zu unserem Spatzenlingo, Link auf der Spatzenlingo-Karte im Berlin-Kapitel       | 3 Runden: Verbinden, «Nur Spatzen wissen's» (eine von vier Übersetzungen ist echt), Satzbau mit Kärtchen; 3 Herzen, Zeit, Zertifikat mit Name, Bestzeit im Browser                 |
-| Willkommen (alle Seiten)            | Pop-up beim ersten Besuch: mit Ton, am besten auf dem Laptop, keine Tracking-Cookies      | Der Klick auf «Mit Ton» oder «Ohne Ton» erlaubt dem Browser den Ton; Lautsprecher oben rechts schaltet ihn später um                                                               |
+| Abschnitt                           | Inhalt                                                                                                    | Scrollytelling                                                                                                                                                                     |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero                                | Bergbild, Content Portfolio, zugeklapptes Labubuech                                                       | Parallax, Vogel wechselt zum Flugbild und fliegt ein Stück weg                                                                                                                     |
+| Featured                            | ISE MAA, unser neues Format in 3 Folgen auf YouTube                                                       | Pinker Vorhang geht auf, dann gepinnt: Folgen legen sich als Kartenstapel übereinander, Folgen-Navigation links                                                                    |
+| 01 L.I.F.T                          | Hopecore-Edit als eigenes MP4                                                                             | Eigener Player in Pink (Play, Zeitleiste, Ton, Vollbild); stoppt beim Wegscrollen                                                                                                  |
+| 02 Berlin                           | Blockwoche, Recaps, Umfrage, Carousels, BTS, Spatzenlingo und das Projektvideo                            | Gepinnt, Galerie fährt seitwärts; Reels als Schlaufe (Klick öffnet Instagram), Carousels zum Blättern                                                                              |
+| 03 Multimedia Awards 2025           | Dabei als Gäste: Recap + Voxpop als Reel (video/awards/)                                                  | Pokal, Text und Reel fliegen beim Hineinscrollen ein; Ticket «Ein Jahr später» führt zum Finale                                                                                    |
+| 04 Rotterdam                        | Trailer, 2 Recaps und 3 Carousels (Beachdays, Kochen für 20 Personen)                                     | Gepinnt, Galerie fährt seitwärts; Reels als Schlaufe (Klick öffnet Instagram), Carousels zum Blättern; pinker Spatz → Flappy Spatz                                                 |
+| 05 Digezz                           | Cuschinar Difficil, 6 Folgen auf YouTube, mit Illustration pro Gericht                                    | Gepinnt, Folgen fahren seitwärts, Illustrationen springen auf die Karten, Video stoppt beim Wegscrollen                                                                            |
+| Finale: Multimedia Award 2026       | Nominiert mit Cuschinar Difficil, Film, Video & Animation; 17.12.2026, THE HALL Dübendorf; nicht gewonnen | Gepinnt: Umschlag öffnet sich, Karte kommt heraus; daneben Recap-Reel (Instagram), Livestream (YouTube) und Dank; Knopf «Nachträglich Duume drücke» mit Zähler (php/daumen.php)    |
+| Stay tuned                          | Ausblick                                                                                                  | Satz fährt beim Scrollen durchs Bild                                                                                                                                               |
+| Labubuech                           | Gästebuch als Buch-Pop-up: mit Pfeilen blättern, 2 Minuten pro Tag schreiben                              | Lesezeichen öffnet das Buch, Seiten klappen beim Blättern um                                                                                                                       |
+| Flappy Spatz (seiten/flappy.html)   | Minigame mit unserem Spatz, eigene Seite                                                                  | Canvas-Spiel: pinke Säulen, Berge ziehen als Parallaxe vorbei, lokaler Rekord, Bestenliste (Top 10) mit Datenbank                                                                  |
+| Spatzi Clicker (seiten/spatzi.html) | Minigame à la Cookie Clicker, erreichbar über «Mehr erfahren» im Willkommens-Pop-up                       | Spatz anklicken, Vogelwarte (10 Vögel sammeln von selbst) und Vogelfutter (10× mehr pro Klick), Spielstand im Browser, Vögel sammeln auch weiter, wenn die Seite zu ist (max. 8 h) |
+| Spatzolingo (seiten/lingo.html)     | Minigame zu unserem Spatzenlingo, Link auf der Spatzenlingo-Karte im Berlin-Kapitel                       | 3 Runden: Verbinden, «Nur Spatzen wissen's» (eine von vier Übersetzungen ist echt), Satzbau mit Kärtchen; 3 Herzen, Zeit, Zertifikat mit Name, Bestzeit im Browser                 |
+| Willkommen (alle Seiten)            | Pop-up beim ersten Besuch: mit Ton, am besten auf dem Laptop, keine Tracking-Cookies                      | Der Klick auf «Mit Ton» oder «Ohne Ton» erlaubt dem Browser den Ton; Lautsprecher oben rechts schaltet ihn später um                                                               |
 
 ## Technologien
 
@@ -107,8 +107,6 @@ Die Tabelle `daumen` legt `php/daumen.php` beim ersten Aufruf selbst an. Soll si
 
 Jeder Browser zählt einmal. Ohne PHP (z. B. mit Live Server) funktioniert der Knopf trotzdem, nur ohne Zahl.
 
-Nach der Verleihung: in `index.html` beim Finale den Text bei `data-after` und das Badge «Nominiert» auf der Karte anpassen (z. B. «Gewonnen»).
-
 Zum Testen nochmals schreiben: im Browser die Cookies der Seite löschen, dann gilt man als neuer Besucher.
 
 ### Bestenliste bei Flappy Spatz
@@ -143,7 +141,7 @@ Ein Klick auf den Zähler oben rechts (Stern) öffnet die Übersicht aller Achie
 | Labubuech      | Hero links und am Ende     | Am pinken Lesezeichen ziehen (Klick auf den Deckel lässt es wackeln)                                 | –                 |
 | Flappy Spatz   | Pinker Spatz bei Rotterdam | Innerhalb von 1,5 Sekunden fünfmal anklicken, führt zum Spiel                                        | Flappy Spatz      |
 | Vielflieger    | seiten/flappy.html         | 10 Punkte schaffen                                                                                   | Vielflieger       |
-| Daumen         | Finale (Award 2026)        | Knopf «Drück eus de Duume» drücken                                                                   | Daumen gedrückt   |
+| Daumen         | Finale (Award 2026)        | Knopf «Nachträglich Duume drücke» drücken                                                            | Daumen gedrückt   |
 | Klick-Cursor   | ISE MAA (Featured)         | Maus auf den tippenden Pixel-Zeiger: rastet aus, mit Ton                                             | –                 |
 | Spatzi Clicker | Willkommens-Pop-up         | Beim Cookie-Hinweis auf «Mehr erfahren» klicken (Pop-up auch über «Cookies» im Footer)               | Krümelmonster     |
 | Millionär      | seiten/spatzi.html         | Eine Million Spatzen sammeln                                                                         | Spatzen-Millionär |
@@ -154,18 +152,18 @@ Ein Klick auf den Zähler oben rechts (Stern) öffnet die Übersicht aller Achie
 ## Learnings
 
 - Da wir den technischen Teil der Webseite primär mit Claude erstellten, war es sehr wichtig und hilfreich, zuerst sämtliche Features detailliert auf Figma aufzufassen. Das hilf uns, dass die KI keine Features halluzinierte und dass es dann auch so aussah, wie wir es uns vorstellten, anstatt ein Design der KI. Die KI war natürlich dafür ein sehr hilfreiches Tool, um die geplanten Features einfach und zeiteffizient einzubauen. Auch die Minigames wären ohne Nutzung von KI gar nicht möglich gewesen. Trotz der Nutzung von KI versuchten wir, den Code dennoch zu verstehen, damit wir wissen, was wir hier genau bauen. <br>
-Wir konnten die gelernten Skills aus vorherigen IM-Kursen gut wiederverwenden, vor allem bei dem Feature, das in Verbindung zur Datenbank stand.
+  Wir konnten die gelernten Skills aus vorherigen IM-Kursen gut wiederverwenden, vor allem bei dem Feature, das in Verbindung zur Datenbank stand.
 
 ## Schwierigkeiten
 
 - Das Schwierigste war, eine gute Reihenfolge der Feature-Implementation zu finden. Wir hatten am Anfang eine lange Liste von gewollten Features. Sobald wir ein Gerüst der Seite hatten und der technische Aspekt funktionierte, war es mehr oder weniger ein Abklappern dieser Liste, bis wir happy mit dem Produkt waren. <br>
-An einem Punkt in der Entwicklung konnte Robin mit Google Gemini keine Features mehr bauen, da die KI nur fehlerhaften Code oder Halluzinationen lieferte. Das machte die Entwicklung zuerst extrem holperig und dann etwas langsamer, sobald sich Robin mehr auf Quality Control, das Backend und das Design von Features fokussierte, während Naim mit Claude den Code erstellte.
+  An einem Punkt in der Entwicklung konnte Robin mit Google Gemini keine Features mehr bauen, da die KI nur fehlerhaften Code oder Halluzinationen lieferte. Das machte die Entwicklung zuerst extrem holperig und dann etwas langsamer, sobald sich Robin mehr auf Quality Control, das Backend und das Design von Features fokussierte, während Naim mit Claude den Code erstellte.
 
 ## Verwendung von KI
 
 Der Code wurde grösstenteils von Claude generiert. Wir haben den Code immer in Bausteinen aufgebaut und konnten so möglichst stark die Kontrolle über den Aufbau der Webseite in unserem Sinn behalten, ohne dass die KI etwas machte, was wir nicht wollten. Mehrere Revisionen und Anpassungen von minimen Details sorgten dafür, dass unsere Vision komplett entstanden ist. <br>
 Der wiederkehrende goldene Vogel ist auch KI-generiert. Dieser ist jedoch unser "Logo" seit längerem. <br>
-Claude schrieb parallel mit dem Code auch das ReadMe, um die Implementierung von Features zu tracken. Das ReadMe wurde jedoch von uns überprüft und angepasst, falls es nötig war. Die Kurzbeschreibung, Learnings, Schwierigkeiten und Verwendung von KI wurde komplett von uns selbst verfasst. 
+Claude schrieb parallel mit dem Code auch das ReadMe, um die Implementierung von Features zu tracken. Das ReadMe wurde jedoch von uns überprüft und angepasst, falls es nötig war. Die Kurzbeschreibung, Learnings, Schwierigkeiten und Verwendung von KI wurde komplett von uns selbst verfasst.
 
 ## Ressourcen
 
