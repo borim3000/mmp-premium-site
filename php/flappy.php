@@ -13,7 +13,7 @@
    - seit dem Start ist genug Zeit vergangen: für jede Säule braucht man mindestens ~0.9 s
    Ganz verhindern lässt sich Schummeln bei einem Spiel im Browser nie, aber so braucht es Geduld.
 
-   Nutzt die gleiche config.php wie Labubuech und Daumen (db_host, db_name, db_user, db_pass, salt).
+   Nutzt die gleiche config.php wie das Labubuech (db_host, db_name, db_user, db_pass, salt).
    Tabellenname: 'table_flappy' in config.php, sonst "flappy". Die Tabelle wird automatisch angelegt.
    Einen Eintrag ausblenden: in phpMyAdmin hidden auf 1 setzen.
    Testen: php/flappy.php im Browser öffnen -> {"top":[],"me":null}

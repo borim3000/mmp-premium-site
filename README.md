@@ -22,7 +22,7 @@ Damit es nicht langweilig ist, durch die Webseite zu scrollen, entschieden wir u
 | 03 Multimedia Awards 2025           | Dabei als Gäste: Recap + Voxpop als Reel (video/awards/)                                                  | Pokal, Text und Reel fliegen beim Hineinscrollen ein; Ticket «Ein Jahr später» führt zum Finale                                                                                    |
 | 04 Rotterdam                        | Trailer, 2 Recaps und 3 Carousels (Beachdays, Kochen für 20 Personen)                                     | Gepinnt, Galerie fährt seitwärts; Reels als Schlaufe (Klick öffnet Instagram), Carousels zum Blättern; pinker Spatz → Flappy Spatz                                                 |
 | 05 Digezz                           | Cuschinar Difficil, 6 Folgen auf YouTube, mit Illustration pro Gericht                                    | Gepinnt, Folgen fahren seitwärts, Illustrationen springen auf die Karten, Video stoppt beim Wegscrollen                                                                            |
-| Finale: Multimedia Award 2026       | Nominiert mit Cuschinar Difficil, Film, Video & Animation; 17.12.2026, THE HALL Dübendorf; nicht gewonnen | Gepinnt: Umschlag öffnet sich, Karte kommt heraus; daneben Recap-Reel (Instagram), Livestream (YouTube) und Dank; Knopf «Nachträglich Duume drücke» mit Zähler (php/daumen.php)    |
+| Finale: Multimedia Award 2026       | Nominiert mit Cuschinar Difficil, Film, Video & Animation; 17.12.2026, THE HALL Dübendorf; nicht gewonnen | Nicht gepinnt: Recap-Reel gross (Instagram), Livestream-Link (YouTube); ein kleiner Umschlag fliegt beim Scrollen durch und lässt die Nominierungs-Karte aufs Reel fallen          |
 | Stay tuned                          | Ausblick                                                                                                  | Satz fährt beim Scrollen durchs Bild                                                                                                                                               |
 | Labubuech                           | Gästebuch als Buch-Pop-up: mit Pfeilen blättern, 2 Minuten pro Tag schreiben                              | Lesezeichen öffnet das Buch, Seiten klappen beim Blättern um                                                                                                                       |
 | Flappy Spatz (seiten/flappy.html)   | Minigame mit unserem Spatz, eigene Seite                                                                  | Canvas-Spiel: pinke Säulen, Berge ziehen als Parallaxe vorbei, lokaler Rekord, Bestenliste (Top 10) mit Datenbank                                                                  |
@@ -72,7 +72,6 @@ sound/                Sounds
 php/
   config.example.php  Vorlage für config.php (Zugangsdaten, nicht im Repo)
   labubuech.php       Labubuech, Tabelle: labubuech.sql
-  daumen.php          Daumen-Zähler im Finale (legt seine Tabelle selbst an)
   flappy.php          Flappy-Bestenliste (legt ihre Tabelle selbst an)
 ```
 
@@ -80,7 +79,7 @@ Pfade in JavaScript immer mit `asset("img/…")` schreiben (aus `js/shared.js`).
 
 ## Lokal starten
 
-- Ohne Datenbank: Ordner in VS Code öffnen, `index.html` mit der Erweiterung «Live Server» starten. Labubuech, Daumen-Zahl und Bestenliste zeigen dann «nicht erreichbar», alles andere läuft.
+- Ohne Datenbank: Ordner in VS Code öffnen, `index.html` mit der Erweiterung «Live Server» starten. Labubuech und Bestenliste zeigen dann «nicht erreichbar», alles andere läuft.
 - Mit PHP: im Hauptordner `php -S localhost:8000` und `http://localhost:8000` öffnen. Für Labubuech und Co. braucht es zusätzlich eine MySQL-Datenbank und `php/config.php`.
 
 ## Labubuech (PHP und Datenbank)
@@ -98,14 +97,6 @@ Der Server prüft die Regeln, nicht der Browser:
 - gespeichert wird nur innerhalb von 2 Minuten ab dem ersten Buchstaben (mit 15 Sekunden Puffer)
 
 Einen Eintrag ausblenden: in phpMyAdmin bei diesem Eintrag `hidden` auf `1` setzen.
-
-### Daumen-Zähler im Finale
-
-Nutzt die gleiche `php/config.php` und das gleiche Besucher-Cookie wie das Labubuech.
-
-Die Tabelle `daumen` legt `php/daumen.php` beim ersten Aufruf selbst an. Soll sie anders heissen, in `config.php` zusätzlich `'table_daumen' => 'name'` eintragen.
-
-Jeder Browser zählt einmal. Ohne PHP (z. B. mit Live Server) funktioniert der Knopf trotzdem, nur ohne Zahl.
 
 Zum Testen nochmals schreiben: im Browser die Cookies der Seite löschen, dann gilt man als neuer Besucher.
 
@@ -141,7 +132,6 @@ Ein Klick auf den Zähler oben rechts (Stern) öffnet die Übersicht aller Achie
 | Labubuech      | Hero links und am Ende     | Am pinken Lesezeichen ziehen (Klick auf den Deckel lässt es wackeln)                                 | –                 |
 | Flappy Spatz   | Pinker Spatz bei Rotterdam | Innerhalb von 1,5 Sekunden fünfmal anklicken, führt zum Spiel                                        | Flappy Spatz      |
 | Vielflieger    | seiten/flappy.html         | 10 Punkte schaffen                                                                                   | Vielflieger       |
-| Daumen         | Finale (Award 2026)        | Knopf «Nachträglich Duume drücke» drücken                                                            | Daumen gedrückt   |
 | Klick-Cursor   | ISE MAA (Featured)         | Maus auf den tippenden Pixel-Zeiger: rastet aus, mit Ton                                             | –                 |
 | Spatzi Clicker | Willkommens-Pop-up         | Beim Cookie-Hinweis auf «Mehr erfahren» klicken (Pop-up auch über «Cookies» im Footer)               | Krümelmonster     |
 | Millionär      | seiten/spatzi.html         | Eine Million Spatzen sammeln                                                                         | Spatzen-Millionär |

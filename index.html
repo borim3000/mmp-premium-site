@@ -51,7 +51,7 @@
               d="M12 2.5l2.9 6.2 6.8.7-5.1 4.6 1.4 6.7L12 17.3l-6 3.4 1.4-6.7-5.1-4.6 6.8-.7z"
             />
           </svg>
-          <span data-achievement-count>0/12</span>
+          <span data-achievement-count>0/11</span>
         </button>
       </div>
       <div class="scroll-progress" aria-hidden="true">
@@ -1559,112 +1559,90 @@
       </section>
 
       <!-- ============ FINALE: MULTIMEDIA AWARD 2026 ============ -->
-      <!-- Gepinnt: Ein Umschlag öffnet sich beim Scrollen und zeigt die Nominierung,
-           daneben wie der Abend war: Recap-Reel, Livestream und Dank fürs Daumendrücken
-           (Daumen-Knopf: php/daumen.php). -->
+      <!-- Nicht gepinnt. Im Mittelpunkt das Recap-Reel. Beim Durchscrollen fliegt ein kleiner
+           Umschlag quer durch die Sektion, geht auf und lässt die Nominierungs-Karte aufs Reel
+           fallen (js/script.js). Ohne Animation steht die Karte einfach dort. -->
       <section
-        class="finale is-static"
+        class="finale"
         id="award-2026"
         data-finale
         aria-labelledby="finale-title"
       >
-        <div class="finale__pin">
-          <div class="finale__stage">
-            <p class="finale__kicker">Multimedia Award 2026</p>
-            <p class="finale__line" data-finale-line>
-              And the nominee is <span aria-hidden="true">…</span>
+        <div class="finale__inner">
+          <div class="finale__text">
+            <p class="finale__kicker">
+              Multimedia Award 2026 · 17.12.2026 · THE HALL, Dübendorf
             </p>
-            <div class="envelope" data-envelope>
-              <div class="envelope__back" aria-hidden="true"></div>
-              <div class="envelope__card" data-envelope-card>
-                <p class="envelope__badge">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z"
-                    />
-                  </svg>
-                  Nominiert
-                </p>
-                <h2 class="envelope__title" id="finale-title">
-                  Cuschinar Difficil
-                </h2>
-                <p class="envelope__category">Film, Video &amp; Animation</p>
-                <p class="envelope__note">
-                  Aus 54 Projekten von der Jury ausgewählt
-                </p>
-              </div>
-              <div class="envelope__front" aria-hidden="true"></div>
-              <div class="envelope__flap" data-envelope-flap aria-hidden="true">
-                <img
-                  class="envelope__seal"
-                  src="img/vogel.png"
-                  alt=""
-                  width="140"
-                  height="170"
-                />
-              </div>
-            </div>
-          </div>
-
-          <!-- Rechts: wie der Abend war, Recap, Livestream und Dank -->
-          <div class="finale__info" data-finale-info>
-            <p class="finale__save">17.12.2026 · THE HALL, Dübendorf</p>
-            <p class="finale__result">Nicht gewonnen, aber gefeiert.</p>
-            <p class="finale__text">
-              In der Kategorie Film, Video &amp; Animation hat es diesmal nicht
-              für den Award gereicht. Schon die Nominierung war für uns ein
-              Riesending, und der Abend in Dübendorf war einfach mega. Die
-              Highlights gibt es im Recap.
+            <h2 id="finale-title">Nicht gewonnen, aber gefeiert.</h2>
+            <p class="finale__lead">
+              Mit Cuschinar Difficil waren wir in der Kategorie Film, Video
+              &amp; Animation nominiert. Für den Award hat es diesmal nicht
+              gereicht, aber schon die Nominierung war für uns ein Riesending,
+              und der Abend in Dübendorf war einfach mega.
             </p>
-            <div class="finale__media">
+            <p class="finale__thanks">
+              Merci an alle, die mit uns mitgefiebert haben!
+            </p>
+            <div class="finale__stream">
+              <p>
+                Die ganze Verleihung gibt es auch noch als Livestream auf
+                YouTube, falls es dich interessiert.
+              </p>
               <a
-                class="media media--reel loop finale__reel"
-                href="https://www.instagram.com/p/DhkSdlZRHQd/"
+                class="finale__stream-link"
+                href="https://www.youtube.com/watch?v=9Kf0YDMcO-k&amp;t=1s"
                 target="_blank"
                 rel="noopener"
-                data-loop
-                aria-label="Multimedia Award 2026, Recap (3:03): ganzes Reel auf Instagram ansehen (neuer Tab)"
+                aria-label="Livestream der Verleihung auf YouTube ansehen (neuer Tab)"
+                >Livestream ansehen</a
               >
-                <video
-                  src="video/awards/awards26-loop.mp4"
-                  poster="video/awards/awards26.jpg"
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  aria-hidden="true"
-                ></video>
-                <span class="loop__badge">Recap · 3:03</span>
-                <span class="loop__cta">Ganzes Reel</span>
-              </a>
-              <div class="finale__stream">
-                <p>
-                  Die ganze Verleihung gibt es auch noch als Livestream auf
-                  YouTube, falls es dich interessiert.
-                </p>
-                <a
-                  class="finale__stream-link"
-                  href="https://www.youtube.com/watch?v=9Kf0YDMcO-k&amp;t=1s"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Livestream der Verleihung auf YouTube ansehen (neuer Tab)"
-                  >Livestream ansehen</a
-                >
-              </div>
-            </div>
-
-            <!-- Dank fürs Daumendrücken; der Knopf zählt weiter (php/daumen.php) -->
-            <div class="daumen" data-daumen>
-              <p class="daumen__thanks">
-                Merci an alle, die uns die Daumen gedrückt haben!
-              </p>
-              <button class="daumen__btn" type="button" data-daumen-btn>
-                <span class="daumen__emoji" aria-hidden="true">🤞</span>
-                <span data-daumen-label>Nachträglich Duume drücke</span>
-              </button>
-              <p class="daumen__count" data-daumen-count aria-live="polite"></p>
             </div>
           </div>
+
+          <div class="finale__media">
+            <a
+              class="media media--reel loop finale__reel"
+              href="https://www.instagram.com/p/DhkSdlZRHQd/"
+              target="_blank"
+              rel="noopener"
+              data-loop
+              aria-label="Multimedia Award 2026, Recap (3:03): ganzes Reel auf Instagram ansehen (neuer Tab)"
+            >
+              <video
+                src="video/awards/awards26-loop.mp4"
+                poster="video/awards/awards26.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+              ></video>
+              <span class="loop__badge">Recap · 3:03</span>
+              <span class="loop__cta">Ganzes Reel auf Instagram</span>
+            </a>
+            <!-- Nominierungs-Karte: landet aus dem Umschlag hier -->
+            <p class="finale__card" data-finale-card>
+              <span class="finale__badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z"
+                  />
+                </svg>
+                Nominiert
+              </span>
+              <strong>Cuschinar Difficil</strong>
+              <em>Film, Video &amp; Animation</em>
+            </p>
+          </div>
+        </div>
+
+        <!-- Fliegender Umschlag, nur Deko (die Karte oben ist das Echte) -->
+        <div class="finale__envelope" data-finale-envelope aria-hidden="true">
+          <span class="finale__envelope-back"></span>
+          <span class="finale__envelope-front"></span>
+          <span class="finale__envelope-flap" data-finale-flap>
+            <img src="img/vogel.png" alt="" width="140" height="170" />
+          </span>
         </div>
       </section>
 

@@ -976,92 +976,115 @@ if (hasGsap && !reduceMotion) {
     scrollTrigger: { ...outroScroll },
   });
 
-  // Finale (Multimedia Award 2026): Der Umschlag öffnet sich beim Scrollen.
-  // Laptop: gepinnt, danach erscheint rechts, wie der Abend war (Recap, Livestream, Dank).
-  // Handy: nicht gepinnt, der Umschlag öffnet sich, während er durchs Bild scrollt.
+  // Finale (Multimedia Award 2026): Ein kleiner Umschlag fliegt beim Scrollen von links
+  // durch die Sektion, geht über dem Reel auf, die Nominierungs-Karte fällt heraus und
+  // landet auf dem Reel, der Umschlag fliegt rechts oben davon. Kein Pinnen, nur Scrub.
   const finale = document.querySelector("[data-finale]");
   if (finale) {
-    const q = (sel) => finale.querySelector(sel);
-    const flap = q("[data-envelope-flap]");
-    const card = q("[data-envelope-card]");
-    const envelopeParts = finale.querySelectorAll(
-      ".envelope__back, .envelope__front, .envelope__flap"
-    );
-    finale.classList.remove("is-static");
-
-    // Gemeinsamer Ablauf: Umschlag ist zu (mit Siegel), Satz erscheint, Klappe auf, Karte heraus
-    const openEnvelope = (tl) => {
-      // fromTo mit festen Endwerten: bleibt auch nach einem Neuberechnen der Seite sichtbar
-      tl.fromTo(
-        q("[data-finale-line]"),
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 0.5 },
+    const envelope = finale.querySelector("[data-finale-envelope]");
+    const flap = finale.querySelector("[data-finale-flap]");
+    const card = finale.querySelector("[data-finale-card]");
+    finale.classList.add("has-flight");
+    // Lage der Karte in der Sektion, ohne ihre Animation (offsetLeft/Top statt Bildschirm-Box)
+    const cardBox = () => {
+      const s = finale.getBoundingClientRect();
+      const m = card.offsetParent.getBoundingClientRect();
+      return {
+        left: m.left - s.left + card.offsetLeft,
+        top: m.top - s.top + card.offsetTop,
+        w: card.offsetWidth,
+        h: card.offsetHeight,
+      };
+    };
+    // Wo der Umschlag (oben links in der Sektion) hin muss, damit er über der Karte steht
+    const target = () => {
+      const c = cardBox();
+      return {
+        x: c.left + c.w / 2 - envelope.offsetWidth / 2,
+        y: c.top - envelope.offsetHeight * 0.9,
+      };
+    };
+    // Abstand von der Karte zum Umschlag: von dort kommt sie heraus
+    const fromEnvelope = () => {
+      const t = target();
+      const c = cardBox();
+      return {
+        x: t.x + envelope.offsetWidth / 2 - (c.left + c.w / 2),
+        y: t.y + envelope.offsetHeight * 0.4 - (c.top + c.h / 2),
+      };
+    };
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: card.offsetParent, // das Reel: so passt es auch auf dem Handy, wo es weiter unten ist
+        start: "top 90%",
+        end: "center 45%",
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+        refreshPriority: order(finale),
+      },
+    });
+    tl.fromTo(
+      envelope,
+      {
+        x: -160,
+        y: () => Math.max(0, target().y - 260),
+        rotation: -24,
+        opacity: 1,
+      },
+      { x: () => target().x, duration: 1 },
+      0
+    )
+      // Bogen: erst hoch, dann runter zum Reel
+      .to(
+        envelope,
+        {
+          y: () => Math.max(24, target().y - 120),
+          duration: 0.5,
+          ease: "sine.out",
+        },
         0
       )
-        .to(flap, { rotationX: 180, duration: 0.8, ease: "power1.inOut" }, 0.6)
-        .to(q(".envelope__seal"), { opacity: 0, duration: 0.3 }, 0.6)
-        .set(flap, { zIndex: 0 }, 1.0) // Klappe hinter die Karte, sobald sie offen ist
-        .to(card, { yPercent: -64, duration: 0.9, ease: "power2.out" }, 1.4);
-      return tl;
-    };
-
-    mm.add("(min-width: 900px)", () => {
-      const line = q("[data-finale-line]");
-      const infoItems = [...q("[data-finale-info]").children];
-      // Sicherheitsnetz: ab 70 % ist alles sicher sichtbar, egal was der Browser vorher gemacht hat
-      const ensureVisible = () =>
-        [line, ...infoItems].forEach((el) => {
-          if (+getComputedStyle(el).opacity < 0.99)
-            gsap.set(el, { opacity: 1, x: 0, y: 0 });
-        });
-      const sticky = stickyPin(
-        q(".finale__pin"),
-        () => window.innerHeight * 2.4
-      );
-      const tl = gsap.timeline({
-        defaults: { ease: "power1.out" },
-        scrollTrigger: {
-          trigger: sticky.spacer,
-          start: "top top",
-          end: () => `+=${window.innerHeight * 2.4}`,
-          scrub: 0.5,
-          refreshPriority: order(finale),
-          onUpdate: (self) => {
-            if (self.progress > 0.7) ensureVisible();
-          },
-          onLeave: ensureVisible,
+      .to(
+        envelope,
+        { y: () => target().y, duration: 0.5, ease: "sine.in" },
+        0.5
+      )
+      .to(envelope, { rotation: 0, duration: 1, ease: "power1.out" }, 0)
+      .to(flap, { rotationX: 180, duration: 0.25 }, 1)
+      .set(flap, { zIndex: 0 }, 1.13)
+      .fromTo(
+        card,
+        {
+          x: () => fromEnvelope().x,
+          y: () => fromEnvelope().y,
+          scale: 0.35,
+          rotation: 0,
+          opacity: 0,
         },
-      });
-      // Zeitplan: Umschlag auf und Karte heraus (0–2.3), ab 1.3 kommt rechts der Text
-      // zum Abend, ab 2.4 fällt der Umschlag weg. Danach bleibt es stehen (HOLD).
-      const HOLD = 1.2;
-      openEnvelope(tl)
-        .fromTo(
-          infoItems,
-          { opacity: 0, x: 40 },
-          { opacity: 1, x: 0, duration: 0.5, stagger: 0.08 },
-          1.3
-        )
-        // Umschlag fällt weg, die Karte bleibt gross stehen
-        .to(envelopeParts, { yPercent: 40, opacity: 0, duration: 0.7 }, 2.4)
-        .to(card, { yPercent: -30, scale: 1.06, duration: 0.7 }, 2.4)
-        .to({}, { duration: HOLD }); // stehen bleiben
-      return () => sticky.undo();
-    });
-
-    mm.add("(max-width: 899px)", () => {
-      openEnvelope(
-        gsap.timeline({
-          scrollTrigger: {
-            trigger: q("[data-envelope]"),
-            start: "top 85%",
-            end: "bottom 35%",
-            scrub: 0.5,
-            refreshPriority: order(finale),
-          },
-        })
-      );
-    });
+        {
+          x: 0,
+          y: 0,
+          scale: 1,
+          rotation: -6,
+          opacity: 1,
+          duration: 0.45,
+          ease: "back.out(1.6)",
+        },
+        1.15
+      )
+      .to(
+        envelope,
+        {
+          x: () => finale.offsetWidth + 80,
+          y: () => Math.max(-40, target().y - finale.offsetHeight * 0.35),
+          rotation: 28,
+          duration: 0.8,
+          ease: "power1.in",
+        },
+        1.5
+      )
+      .to(envelope, { opacity: 0, duration: 0.2 }, 2.1);
   }
 
   // Nach Bildern und Schriften neu messen: Die Höhen ändern sich, sonst stimmen die Haltepunkte nicht
@@ -1117,96 +1140,6 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   stickers.forEach((sticker) => {
     sticker.closest(".gallery").classList.add("has-stickers");
     stickerObserver.observe(sticker.closest(".post")); // die ganze Karte zählt, nicht nur die Ecke
-  });
-}
-
-/* ---------- Finale: Daumen drücken ----------
-   Zählt pro Browser einmal (php/daumen.php, die Tabelle legt die PHP-Datei selbst an).
-   Ohne PHP (z. B. lokal) funktioniert der Knopf trotzdem, nur ohne Zahl.
-   Schaltet das Achievement "Daumen gedrückt" frei. */
-
-const daumen = document.querySelector("[data-daumen]");
-if (daumen) {
-  const API = asset("php/daumen.php");
-  const btn = daumen.querySelector("[data-daumen-btn]");
-  const label = daumen.querySelector("[data-daumen-label]");
-  const countText = daumen.querySelector("[data-daumen-count]");
-  const LOCAL_KEY = "mmp_daumen";
-
-  const showCount = (count) => {
-    if (typeof count !== "number") return;
-    countText.textContent =
-      count === 0
-        ? "Sei die erste Person, die uns die Daumen drückt"
-        : count === 1
-        ? "1 Person hat uns die Daumen gedrückt"
-        : `${count} Personen haben uns die Daumen gedrückt`;
-  };
-  const showPressed = (on) => {
-    btn.classList.toggle("is-pressed", on);
-    label.textContent = on
-      ? "Merci fürs Duume drücke!"
-      : "Nachträglich Duume drücke";
-  };
-  // Ob dieser Browser schon gedrückt hat, entscheidet der Server.
-  // Nur wenn er nicht erreichbar ist (z. B. lokal ohne PHP), zählt die Erinnerung im Browser.
-  let pressed = false;
-  let serverOk = false;
-  try {
-    pressed = localStorage.getItem(LOCAL_KEY) === "1";
-  } catch {}
-  showPressed(pressed);
-
-  fetch(API, { credentials: "same-origin" })
-    .then((res) => (res.ok ? res.json() : Promise.reject()))
-    .then((data) => {
-      serverOk = true;
-      showCount(data.count);
-      pressed = !!data.pressed;
-      showPressed(pressed);
-    })
-    .catch(() => {}); // kein PHP: Knopf geht trotzdem, nur ohne Zahl
-
-  // Ein paar Daumen fliegen vom Knopf weg
-  const fly = () => {
-    if (reduceMotion || typeof gsap === "undefined") return;
-    const box = btn.getBoundingClientRect();
-    for (let i = 0; i < 9; i++) {
-      const el = document.createElement("span");
-      el.className = "daumen__fly";
-      el.textContent = "🤞";
-      el.setAttribute("aria-hidden", "true");
-      el.style.left = `${box.left + box.width / 2 - 14}px`;
-      el.style.top = `${box.top}px`;
-      document.body.append(el);
-      gsap.to(el, {
-        x: gsap.utils.random(-160, 160),
-        y: gsap.utils.random(-260, -120),
-        rotation: gsap.utils.random(-60, 60),
-        opacity: 0,
-        duration: gsap.utils.random(0.9, 1.4),
-        ease: "power2.out",
-        onComplete: () => el.remove(),
-      });
-    }
-  };
-
-  btn.addEventListener("click", () => {
-    fly();
-    unlock("daumen");
-    if (pressed && serverOk) return; // schon gezählt (der Server zählt sowieso nur einmal)
-    pressed = true;
-    showPressed(true);
-    try {
-      localStorage.setItem(LOCAL_KEY, "1");
-    } catch {}
-    fetch(API, { method: "POST", credentials: "same-origin" })
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((data) => {
-        serverOk = true;
-        showCount(data.count);
-      })
-      .catch(() => {});
   });
 }
 

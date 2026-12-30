@@ -264,11 +264,6 @@ const ACHIEVEMENTS = {
     done: "Den Vogel so lange genervt, bis er etwas zeigt.",
     hint: "Der goldene Vogel mag Aufmerksamkeit.",
   },
-  daumen: {
-    name: "Daumen gedrückt",
-    done: "Für Cuschinar Difficil die Daumen gedrückt.",
-    hint: "Ganz am Schluss kannst du uns nachträglich die Daumen drücken.",
-  }, // wird beim Finale (Multimedia Award 2026) freigeschaltet
   ende: {
     name: "Ganz unten",
     done: "Bis ans Ende gescrollt.",
